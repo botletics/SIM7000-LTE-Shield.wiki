@@ -30,5 +30,6 @@ Some people like to use tape or sticky tack to temporarily hold the headers in p
 - Hold the board in your hand and gently squeeze the body of the header against the board
 - While gently pressing on the header, use your other hand to melt the solder on the pin. The header should now move to where it's supposed to be!
 - After ensuring the alignment is correct, fully solder a second pin (doesn't really matter which one)
-- Revisit the first pin and add more solder to it if needed
+- Revisit the first pin and add more solder to it if needed. If you're a pro you can do it all in one go and move the the header while the solder is still melted!
 - Note: if you try to add solder to the first pin before doing the second pin, the header will fall out! Don't be that guy to make that mistake!
+- Another note: if you are using male headers attached to the bottom of the LTE shield for attaching to an Arduino, it would be easiest to simply place the headers into the Arduino first, then put the LTE shield on top and solder all the pins on
