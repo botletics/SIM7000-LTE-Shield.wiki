@@ -13,7 +13,7 @@ The amazing part of all of this is that SIMCOM made it extremely easy to migrate
 
 ## What is LTE CAT-M?
 
-LTE CAT-M1 is considered the second-generation LTE technology and is lower-power and more suitable for IoT devices. NarrowBand IoT (NB-IoT) or "CAT-M2" technology is a Low-Power Wide Area Network (LPWAN) technology specifically designed for low-power IoT devices. It is a relatively new technology that is, unfortunately, not yet available in the US, although there are rumors that certain large companies like AT&T are working on testing and building the infrastructure. For IoT devices using radio technology (RF) there are several things to keep in mind:
+LTE CAT-M1 is considered the second-generation LTE technology and is lower-power and more suitable for IoT devices. NarrowBand IoT (NB-IoT) or "CAT-M2" technology is a Low-Power Wide Area Network (LPWAN) technology specifically designed for low-power IoT devices. It is a relatively new technology that is, unfortunately, not yet available in the US, although there are rumors that certain large companies like T-Mobile are working on testing and building the infrastructure. For IoT devices using radio technology (RF) there are several things to keep in mind:
 
 - Power consumption
 - Bandwidth
