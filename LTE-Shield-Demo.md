@@ -2,4 +2,10 @@ Go back to File -> Examples -> Adafruit FONA Library but choose the "FONAtest" e
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Serial%20Monitor%20Settings.PNG]]
 
+Try a command like "b" (without quotes) and you should get the battery voltage and percentage!
+
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/FONAtest%20Batt%20Example.PNG]]
+
+Pretty cool huh? Now have fun with the other commands!
+
 NOTE: Currently many features are still being tested or under development. Stay tuned for the latest updates!
