@@ -2,6 +2,7 @@
 If you haven't already, download and install the latest version of the Arduino IDE [here](https://www.arduino.cc/en/Main/Software).
 
 ## Installing Libraries
+### FONA Cellular Library
 To download the Arduino library go to the [main page](https://github.com/botletics/NB-IoT-Shield) of this Github repo and on the right hand side click "Clone or download" and "Download ZIP"
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Github%20Download%20ZIP.png]]
@@ -15,3 +16,6 @@ Rename this "Code" folder to something like "LTE_Shield" or something descriptiv
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Folder%20Screenshot%202.png]]
 
 Copy and paste this entire folder into your Arduino IDE library location, which by default is C:\Users\{USERNAME}\Documents\Arduino\libraries. If you had the [Adafruit FONA library](https://github.com/adafruit/Adafruit_FONA) installed previously, delete it first, or save a copy elsewhere. Restart Arduino IDE.
+
+### Temperature Sensor Library
+If you want to use the temperature sensor you will also have to download the [Adafruit MCP9808 Library](https://github.com/adafruit/Adafruit_MCP9808_Library) by also clicking "Download ZIP" but this time you can extract the file directly to the Arduino libraries folder.
