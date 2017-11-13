@@ -1,5 +1,5 @@
 ## Set Baud Rate Example
-Now it's time to get started with the initialization! Whenever you communicate with the SIM7000 you will need it to be powered with a LiPo battery (with a capacity of at least 500mAH) so go ahead and plug one into the JST connector!
+Now that you've set up the Arduino IDE it's time to set up the SIM7000 module itself! Whenever you communicate with the SIM7000 you will need it to be powered with a LiPo battery (with a capacity of at least 500mAH) so go ahead and plug one into the JST connector!
 
 In Arduino IDE navigate to File -> Examples -> Adafruit FONA Library -> FONA_LTE_setbaud and load the example sketch. Remember, the library itself is still called "Adafruit FONA Library", not "LTE_Shield" or whatever you named the folder containing the library.
 
