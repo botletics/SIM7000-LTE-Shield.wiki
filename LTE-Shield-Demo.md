@@ -3,4 +3,4 @@ Go back to File -> Examples -> Adafruit FONA Library but choose the "FONAtest" e
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Serial%20Monitor%20Settings.PNG]]
 
-NBOTE: Currently many features are still being tested or under development. Stay tuned for the latest updates!
+NOTE: Currently many features are still being tested or under development. Stay tuned for the latest updates!
