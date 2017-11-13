@@ -8,6 +8,8 @@
 # Software
 [[Arduino IDE Setup]]
 
+[[Set Baud Rate]]
+
 [[LTE Shield Demo]]
 
 # Improvements
