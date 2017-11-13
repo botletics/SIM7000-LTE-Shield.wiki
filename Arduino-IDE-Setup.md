@@ -14,7 +14,10 @@ Rename this "Code" folder to something like "LTE_Shield" or something descriptiv
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Folder%20Screenshot%202.png]]
 
-Copy and paste this entire folder into your Arduino IDE library location, which by default is C:\Users\{USERNAME}\Documents\Arduino\libraries. If you had the [Adafruit FONA library](https://github.com/adafruit/Adafruit_FONA) installed previously, delete it first, or save a copy elsewhere. Restart Arduino IDE and navigate to File -> Examples -> Adafruit FONA Library -> FONA_LTE_setbaud and load the example sketch. Remember, the library itself is still called "Adafruit FONA Library", not "LTE_Shield" or whatever you named the folder containing the library.
+Copy and paste this entire folder into your Arduino IDE library location, which by default is C:\Users\{USERNAME}\Documents\Arduino\libraries. If you had the [Adafruit FONA library](https://github.com/adafruit/Adafruit_FONA) installed previously, delete it first, or save a copy elsewhere. Restart Arduino IDE.
+
+## Set Baud Rate Example
+In Arduino IDE navigate to File -> Examples -> Adafruit FONA Library -> FONA_LTE_setbaud and load the example sketch. Remember, the library itself is still called "Adafruit FONA Library", not "LTE_Shield" or whatever you named the folder containing the library.
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Arduino%20IDE%20Example%20Screenshot.png]]
 
