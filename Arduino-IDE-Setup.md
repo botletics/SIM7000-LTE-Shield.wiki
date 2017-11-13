@@ -27,4 +27,4 @@ Select the appropriate board under Tools -> Board. In most cases it will be the 
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Arduino%20IDE%20Boards%20Screenshot.png]]
 
-If you are using the Shield with as a standalone module (not as a shield) or with a board other than Arduino UNO, please check the pin definitions at the top of the code. Once you have confirmed everything, press upload to load the sketch to your board! Open the serial monitor (Tools -> Serial Monitor) to see the code do its trick!
+If you are using the Shield with as a standalone module (not as a shield) or with a board other than Arduino UNO, please check the pin definitions at the top of the code. Once you have confirmed everything, press upload to load the sketch to your board! Open the serial monitor (Tools -> Serial Monitor) to see the code do its trick! If it was successful you should see "FONA is OK" and it should print out the module's IMEI number at the bottom.
