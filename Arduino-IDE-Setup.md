@@ -17,6 +17,8 @@ Rename this "Code" folder to something like "LTE_Shield" or something descriptiv
 Copy and paste this entire folder into your Arduino IDE library location, which by default is C:\Users\{USERNAME}\Documents\Arduino\libraries. If you had the [Adafruit FONA library](https://github.com/adafruit/Adafruit_FONA) installed previously, delete it first, or save a copy elsewhere. Restart Arduino IDE.
 
 ## Set Baud Rate Example
+Now it's time to get started with the initialization! Whenever you communicate with the SIM7000 you will need it to be powered with a LiPo battery (with a capacity of at least 500mAH) so go ahead and plug one into the JST connector!
+
 In Arduino IDE navigate to File -> Examples -> Adafruit FONA Library -> FONA_LTE_setbaud and load the example sketch. Remember, the library itself is still called "Adafruit FONA Library", not "LTE_Shield" or whatever you named the folder containing the library.
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Arduino%20IDE%20Example%20Screenshot.png]]
