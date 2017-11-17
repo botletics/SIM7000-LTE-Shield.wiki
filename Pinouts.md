@@ -36,6 +36,17 @@ The antenna also has 3M adhesive on the back if in case you want to stick it ont
 ## LED's
 The LTE Shield has LED's for the LiPo charging and the SIM7000 module:
 - **Battery Charging** - This red LED (labeled "CHG") is on when the LiPo battery is being charged via the Arduino's 5V derived from the USB port
+
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/CHG%20LED%20Closeup.jpg]]
+
 - **Charging Done** - This green LED (labeled "DONE") turns on when a LiPo battery is plugged in and fully charged
+
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/DONE%20LED%20Closeup.jpg]]
+
 - **SIM7000 Power** - This green LED (labeled "PWR") indicates the power state of the SIM7000 module. Just because this LED is off doesn't mean that the module doesn't have power, because you can command the SIM7000 to shut down.
+
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/PWR%20LED%20Closeup.jpg]]
+
 - **Network Status** - This blue LED indicates the cellular network connection status. Per the SIM7000 Hardware Design Document, 64ms ON/800ms OFF indicates no connection, 64ms ON/3000ms OFF indicates registered to network, 64ms ON/300ms OFF indicates transmission of data, and OFF indicates power-off or power-saving mode.
+
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/NET%20LED%20Closeup.jpg]]
