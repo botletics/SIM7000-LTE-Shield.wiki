@@ -25,8 +25,13 @@ The logic pins are the same as the host Arduino board but some are reserved for 
 
 ## Other
 - **Micro USB** - The micro USB connector is NOT used to charge the LiPo battery. It is solely for communication and debugging for the SIM7000 module.
-- **LTE Antenna** - On the right side of the board there is a standard uFL connector for the LTE antenna (included in the purchase of the shield). This is absolutely essential for proper operation so go ahead and snap the antenna on!
-- **GNSS Antenna** - This is another uFL connector but for the GNSS/GPS
+- **LTE/GNSS Antenna** - On the right side of the board there are two standard uFL connectors for the LTE antenna and GPS antenna. Both of these antennae are actually combined in a single dual LTE/GPS antenna that is included in the purchase of the shield. This is absolutely essential for proper operation so go ahead and snap the antenna on!
+
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Antenna%20Front.jpg]]
+
+The antenna also has 3M adhesive on the back if in case you want to stick it onto something.
+
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Antenna%20Back.jpg]]
 
 ## LED's
 The LTE Shield has LED's for the LiPo charging and the SIM7000 module:
