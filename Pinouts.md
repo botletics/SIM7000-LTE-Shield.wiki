@@ -25,6 +25,10 @@ The logic pins are the same as the host Arduino board but some are reserved for 
 
 ## Other
 - **Micro USB** - The micro USB connector is NOT used to charge the LiPo battery. It is solely for communication and debugging for the SIM7000 module.
+- **SIM Card Holder** - This SIM card holder accepts micro SIM cards only! Most SIM cards come in a standard SIM size but also allow you to break out a smaller size. Break out the intermediate size (you should still have a "nano" size inside the "micro" one you're using). Insert the SIM card into the holder as shown below, trying not to touch the metal connections with your fingers!
+
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/SIM%20Card%20Insertion.jpg]]
+
 - **LTE/GNSS Antenna** - On the right side of the board there are two standard uFL connectors for the LTE antenna and GPS antenna. Both of these antennae are actually combined in a single dual LTE/GPS antenna that is included in the purchase of the shield. This is absolutely essential for proper operation so go ahead and snap the antenna on!
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Antenna%20Front.jpg]]
