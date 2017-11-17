@@ -1,9 +1,9 @@
 # Hardware
 [[Home]]
 
-[[Assembly]]
-
 [[Pinouts]]
+
+[[Assembly]]
 
 # Software
 [[Arduino IDE Setup]]
