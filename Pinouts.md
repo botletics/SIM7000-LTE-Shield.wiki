@@ -3,7 +3,7 @@ The LTE Shield simply connects to the Arduino's (host board) pins and allows it 
 
 [[https://github.com/botletics/LTE-Shield/blob/master/Media/LTE%20Shield%20Pinout%20v2.JPG]]
 
-The complete setup needed to get this shield to work properly should look something like this:
+The complete setup needed to get this shield to work properly should look something like the picture below, with a SIM card, LiPo battery, and antenna connected:
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Complete%20Setup.jpg]]
 
