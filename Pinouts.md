@@ -3,6 +3,10 @@ The LTE Shield simply connects to the Arduino's (host board) pins and allows it 
 
 [[https://github.com/botletics/LTE-Shield/blob/master/Media/LTE%20Shield%20Pinout%20v2.JPG]]
 
+The complete setup needed to get this shield to work properly should look something like this:
+
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Complete%20Setup.jpg]]
+
 ## Power Pins
 The LTE Shield relies on a LiPo battery to power the SIM7000 module and is charged via the 5V rail on the Arduino that the shield is attached to. However, if you don't plan on plugging the shield into an Arduino board you can use it as a standalone module (i.e., if you are using an Arduino Micro or other board that isn't in the Arduino Uno form factor) by plugging in the LiPo battery, connecting GND to the microcontroller, and connecting the appropriate logic pins explained in the next section.
 - **GND** - Common ground for all logic and power
