@@ -1,5 +1,5 @@
 ## Set Baud Rate Example
-Now that you've set up the Arduino IDE it's time to set up the SIM7000 module itself! Whenever you communicate with the SIM7000 you will need it to be powered with a LiPo battery (with a capacity of at least 500mAH) so go ahead and plug one into the JST connector!
+Now that you've set up the Arduino IDE it's time to set up the SIM7000 module itself! Whenever you communicate with the SIM7000 you will need it to be powered with a LiPo battery (with a capacity of at least 500mAH) so go ahead and plug one into the JST connector! In this section we will be setting the serial baud rate to a lower rate. However, if you want to skip this you can go on to the next section because so far from my experimenting the module runs just fine on the default 115200 baud rate with the exception of strange letters appearing occasionally (for example, "A" could turn into "@" in the serial monitor). However, this anomaly doesn't seem to affect the code itself!
 
 In Arduino IDE navigate to File -> Examples -> Adafruit FONA Library -> FONA_LTE_setbaud and load the example sketch. Remember, the library itself is still called "Adafruit FONA Library", not "LTE_Shield" or whatever you named the folder containing the library.
 
