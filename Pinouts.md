@@ -55,10 +55,10 @@ The LTE Shield has LED's for the LiPo charging and the SIM7000 module:
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/DONE%20LED%20Closeup.jpg]]
 
-- **SIM7000 Power** - This green LED (labeled "PWR") indicates the power state of the SIM7000 module. Just because this LED is off doesn't mean that the module doesn't have power, because you can command the SIM7000 to shut down.
+- **SIM7000 Power** - This green LED (labeled "PWR") indicates the power state of the SIM7000 module. Just because this LED is off doesn't mean that the module doesn't have power, because you can command the SIM7000 to shut down. If you want to disable this LED you can cut the jumper trace next to it on the board using a razor blade.
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/PWR%20LED%20Closeup.jpg]]
 
-- **Network Status** - This blue LED indicates the cellular network connection status. Per the SIM7000 Hardware Design Document, 64ms ON/800ms OFF indicates no connection, 64ms ON/3000ms OFF indicates registered to network, 64ms ON/300ms OFF indicates transmission of data, and OFF indicates power-off or power-saving mode.
+- **Network Status** - This blue LED indicates the cellular network connection status. Per the SIM7000 Hardware Design Document, 64ms ON/800ms OFF indicates no connection, 64ms ON/3000ms OFF indicates registered to network, 64ms ON/300ms OFF indicates transmission of data, and OFF indicates power-off or power-saving mode. If you really don't want this LED (maybe for power-saving reasons) you can disable it with "AT+CNETLIGHT=0" or re-enable it with "AT+CNETLIGHT=1".
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/NET%20LED%20Closeup.jpg]]
