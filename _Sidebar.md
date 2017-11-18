@@ -14,5 +14,7 @@
 
 [[LTE Shield Demo]]
 
+[[AT Command Test]]
+
 # Improvements
 [[To Do List]]
