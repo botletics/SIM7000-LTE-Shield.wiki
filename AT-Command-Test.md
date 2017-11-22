@@ -13,3 +13,9 @@ When you type the commands it should look something like this:
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/AT%20Command%20Test.PNG]]
 
 The asterisks (***) indicate debug text and arrows (-->) indicate AT commands being sent to the module. Everything else is responses from the module.
+
+Here are some more AT commands that might be helpful to make sure your module is really connecting to the LTE network:
+
+- As usual, you can type in "AT" to make sure that your module is communicating. You should receive an "OK" reply.
+- Next enter "AT+CREG?" to see the network registration. What you want to see is "+CREG: 0,1"
+- Next type "AT+CPSI?" to see the network you're connected to. It should be either LTE CAT-M1 or LTE CAT-NB! If it's connected to either of these, you're good to go!
