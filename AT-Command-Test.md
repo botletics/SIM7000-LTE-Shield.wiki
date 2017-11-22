@@ -5,7 +5,7 @@ When using this sketch make sure the line "fona.begin(115200);" in setup() has t
 - Test an AT command by entering "AT". You should receive an "OK" from the module. Then try something like "ATI" to get the module identification number.
 - To turn off the module, type "OFF"
 - To reset the module, press "RESET"
-- To change the baud rate, type "BAUD<value>" where <value> is the baud rate. For example, if you want to switch to 4800 baud, enter "BAUD4800" and you should see this:
+- To change the baud rate, type "BAUD<value>" where <value> is the baud rate. For example, if you want to switch to 4800 baud, enter "BAUD4800" and you should see it enter an AT command.
 - Have fun playing around with the AT commands! For detailed descriptions on each AT command, view the [AT command manual](https://github.com/botletics/NB-IoT-Shield/tree/master/SIM7000%20Documentation). If it makes things any easier, AT commands are not case sensitive!
 
 When you type the commands it should look something like this:
