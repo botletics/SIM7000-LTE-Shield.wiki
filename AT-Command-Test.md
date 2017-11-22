@@ -6,6 +6,8 @@ When using this sketch make sure the line "fona.begin(115200);" in setup() has t
 - To turn off the module, type "OFF"
 - To reset the module, press "RESET"
 - To change the baud rate, type "BAUD<value>" where <value> is the baud rate. For example, if you want to switch to 4800 baud, enter "BAUD4800" and you should see it enter an AT command.
+- You can check the network registration with "AT+CREG?". What you want to see is "+CREG: 0,1"
+- Next type "AT+CPSI?" to see the network you're connected to. It should be either LTE CAT-M1 or LTE CAT-NB! If it's connected to either of these, you're good to go!
 - Have fun playing around with the AT commands! For detailed descriptions on each AT command, view the [AT command manual](https://github.com/botletics/NB-IoT-Shield/tree/master/SIM7000%20Documentation). If it makes things any easier, AT commands are not case sensitive!
 
 When you type the commands it should look something like this:
@@ -13,9 +15,3 @@ When you type the commands it should look something like this:
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/AT%20Command%20Test.PNG]]
 
 The asterisks (***) indicate debug text and arrows (-->) indicate AT commands being sent to the module. Everything else is responses from the module.
-
-Here are some more AT commands that might be helpful to make sure your module is really connecting to the LTE network:
-
-- As usual, you can type in "AT" to make sure that your module is communicating. You should receive an "OK" reply.
-- Next enter "AT+CREG?" to see the network registration. What you want to see is "+CREG: 0,1"
-- Next type "AT+CPSI?" to see the network you're connected to. It should be either LTE CAT-M1 or LTE CAT-NB! If it's connected to either of these, you're good to go!
