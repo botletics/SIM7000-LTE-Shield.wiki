@@ -14,5 +14,7 @@
 
 [[AT Command Test]]
 
+[[IoT Example]]
+
 # Improvements
 [[To Do List]]
