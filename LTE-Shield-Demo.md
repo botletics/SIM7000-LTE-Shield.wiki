@@ -14,12 +14,5 @@ Go back to File -> Examples -> Adafruit FONA Library but choose the "FONA_LTE_Te
 - Now it's time to test the GPS! Enable power to the GPS using "O"
 - Enter "L" to query the location data. Note that you might have to wait around 7-10s before it will get a fix on the location. You can keep entering "L" until it shows you some data!
 - Once it gives you data, copy and paste it into Microsoft Word or a text editor so that it's easier to read. You will see that the third number (the numbers are separated by commas) is the date and time, and the next three numbers are the latitude, longitude, and elevation (in meters) of your location! To check if it was accurate, go to [this online tool](http://www.mapcoordinates.net/en) and search your current location. It should give you the lat/long and altitude and compare these values with the one your GPS gave!
-- Have fun with the other commands and check out the example "IoT_Example" sketch for a cool example on how to send data to a free cloud API via LTE!
 
-Pretty cool huh? Now enter "O" (upper case) to turn on GPS. It will take a little time to establish connection with the GPS satellites, so be patient and enter "L" periodically. If successful you should see a bunch of numbers separated by commas. This particular data format is called "NMEA" and is used for GPS data. The output will also include a description of what value is what and copying/pasting the string into a text editor might be easier to read! You should see the time, date, latitude, longitude, elevation in meters, and much more! You can check to see if the latitude and longitude position is accurate by searching your location in Google maps, right-clicking on the location, then clicking "What's here?" to see the lat/long values on the bottom.
-
-To test out the web functionality, first enable GPRS by entering "G" then enter "w" (lower case) to read a webpage and enter "www.adafruit.com/testwifi/index.html" (the example). If you see the message, it works!
-
-Now have fun with other commands!
-
-NOTE: Currently many features are still being tested or under development. Stay tuned for the latest updates!
+Pretty cool huh? Now have fun with the other commands and check out the example "IoT_Example" sketch for a cool example on how to send data to a free cloud API via LTE!
