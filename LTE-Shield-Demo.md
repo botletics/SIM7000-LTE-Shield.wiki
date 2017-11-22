@@ -17,4 +17,7 @@ Go back to File -> Examples -> Adafruit FONA Library but choose the "FONA_LTE_Te
 - Enter "L" to query the location data. Note that you might have to wait around 7-10s before it will get a fix on the location. You can keep entering "L" until it shows you some data!
 - Once it gives you data, copy and paste it into Microsoft Word or a text editor so that it's easier to read. You will see that the third number (the numbers are separated by commas) is the date and time, and the next three numbers are the latitude, longitude, and elevation (in meters) of your location! To check if it was accurate, go to [this online tool](http://www.mapcoordinates.net/en) and search your current location. It should give you the lat/long and altitude and compare these values with the one your GPS gave!
 
-Pretty cool huh? Now have fun with the other commands and check out the example "IoT_Example" sketch for a cool example on how to send data to a free cloud API via LTE!
+Pretty cool huh?
+
+## IoT Example
+Now that you have verified that your module is working as expected, let's have some more fun with a practical example of how we can use the LTE shield to send data to the cloud! First open the ["IoT_Example" sketch](https://github.com/botletics/NB-IoT-Shield/tree/master/Code/examples/IoT_Example). This example sends GPS location and bearing data as well as temperature and battery level (percentage or voltage) to a free cloud API called [dweet.io](dweet.io). Upload the sketch and watch the serial monitor in amazement as the LTE shield works its magic!
