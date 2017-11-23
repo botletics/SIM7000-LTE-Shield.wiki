@@ -6,10 +6,6 @@ Go back to File -> Examples -> Adafruit FONA Library but choose the "FONA_LTE_Te
 The SIM7000's baud rate is 115200 by default but this is too high for software serial to operate on reliably. Therefore, in the setup() function of the example the baud rate is set to 4800 instead.
 
 ## Trying out Commands!
-- Try a command like "b" (without quotes) and you should get the battery voltage and percentage!
-
-[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/FONAtest%20Batt%20Example.PNG]]
-
 - Type "n" and press enter to check the network registration. You should see "Registered (home)". If not, check if your antenna is attached as well as your LiPo battery!
 - Check the network signal strength by entering "i". You should get an RSSI value; the higher this value the better! Mine was 31, which indicates the best signal strength bracket!
 - Now enter "G" to enable GPRS. This sets the APN and is crucial for getting your device connected to the web! If you see "ERROR" try turning GPRS off by using "g" then try again.
