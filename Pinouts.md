@@ -1,7 +1,7 @@
 ## Pinouts
 The LTE Shield simply connects to the Arduino's (host board) pins and allows it to communicate with the SIM7000 module and temperature sensor. The schematic pinouts are shown below:
 
-[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/LTE%20Shield%20Pinouts%20v2.PNG]]
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/LTE%20Shield%20Pinouts%20v3.JPG]]
 
 The complete setup needed to get this shield to work properly should look something like the picture below, with a SIM card, LiPo battery, and antenna connected:
 
