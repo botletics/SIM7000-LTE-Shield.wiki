@@ -2,6 +2,9 @@ Go back to File -> Examples -> Adafruit FONA Library but choose the "FONA_LTE_Te
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Serial%20Monitor%20Settings.PNG]]
 
+## Quick Note on Baud Rate
+The SIM7000's baud rate is 115200 by default but this is too high for software serial to operate on reliably. Therefore, in the setup() function of the example the baud rate is set to 4800 instead.
+
 ## Trying out Commands!
 - Try a command like "b" (without quotes) and you should get the battery voltage and percentage!
 
