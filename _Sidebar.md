@@ -1,7 +1,7 @@
 # Hardware
 [[Home]]
 
-[[Pinouts & Specs]]
+[[Pinouts]]
 
 [[Assembly]]
 
