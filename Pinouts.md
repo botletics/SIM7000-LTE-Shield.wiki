@@ -1,23 +1,19 @@
 ## Pinouts
-The LTE Shield simply connects to the Arduino's (host board) pins and allows it to communicate with the SIM7000 module and temperature sensor. The schematic pinouts are shown below:
+The LTE Shield simply connects to the Arduino's (host board) pins and allows it to communicate with the SIM7000 module and temperature sensor and is compatible with the Arduino Uno, Mega, and Leonardo and most other 5V microcontroller boards available if used as a standalone module (not as a "shield"). The schematic pinouts are shown below:
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/LTE%20Shield%20Pinouts%20v3.JPG]]
 
-The complete setup needed to get this shield to work properly should look something like the picture below, with a SIM card, LiPo battery, and antenna connected:
+The complete setup needed to get this shield to work properly should look something like the picture below, with a SIM card and antenna connected:
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Complete%20Setup.jpg]]
 
 ## Power Pins
-The LTE Shield relies on a LiPo battery plugged into the JST connector to power the SIM7000 module and is charged via the 5V rail on the Arduino that the shield is attached to.
-
-[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/JST%20Connector%20Closeup.jpg]]
-
-However, if you don't plan on plugging the shield into an Arduino board you can use it as a standalone module (i.e., if you are using an Arduino Micro or other board that isn't in the Arduino Uno form factor) by plugging in the LiPo battery, connecting GND to the microcontroller, and connecting the appropriate logic pins explained in the next section.
+The LTE Shield is powered by the 5V rail on the Arduino (or externally). This means that as long as your Arduino has adequate power the shield will be happy as well! However, if you don't plan on plugging the shield into an Arduino board you can use it as a standalone module (i.e., if you are using an Arduino Micro or other board that isn't in the Arduino Uno form factor) by plugging in the LiPo battery, connecting GND to the microcontroller, and connecting the appropriate logic pins explained in the next section.
 - **GND** - Common ground for all logic and power
 - **3.3V** - 3.3V from the Arduino's regulator. Use this just as you would on the Arduino unless you are using the LTE shield as a standalone module with a different microcontroller board. Note that if you use a 3.3V host board, you won't be able to charge the LiPo battery via the LTE shield board unless you can tie the 5V from the USB of the host board to the 5V pin on the LTE shield
 - **5V** - 5V from the Arduino (this 5V will most likely be derived from the Arduino's USB)
-- **VBAT*** - NOTE: This pin is normally unused on the Arduino! This pin is normally open but you can connect it to the LiPo battery voltage (VBAT) by soldering the jumper on the backside of the board
-- **VIN** - This pin is simply connected to the VIN pin on the Arduino
+- **EN*** - This is the 4V regulator's enable pin which controls the power to the SIM7000 module. This pin is normally pulled high to 5V via a pull-up resistor but you can choose to pull it low with a digital pin to cut off power to the module and the regulator, which saves a lot of energy for low-power applications! Note that this pin is NOT normally connected on the Arduino so if you want to use it you need to connect it to a digital pin with a jumper wire. Additionally, you can cut the normally-closed "EN" jumper to disconnect the pull-up resistor and simply pull the EN pin high or low with an Arduino digital pin. This eliminates the parasitic current (about 33uA) that would otherwise flow through the pull-up resistor when the EN pin is pulled low. However, please note that in this configuration the SIM7000 will not power on until you set the EN pin high!
+- **VIN** - This pin is simply connected to the VIN pin on the Arduino. You can power the Arduino as you normally would with 7-12V on this pin.
 
 
 ## Logic Pins
