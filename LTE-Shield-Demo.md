@@ -7,13 +7,37 @@ The SIM7000's baud rate is 115200 by default but this is too high for software s
 
 ## Trying out Commands!
 - Type "n" and press enter to check the network registration. You should see "Registered (home)". If not, check if your antenna is attached as well as your LiPo battery!
+
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Network%20Reg.JPG]]
+
 - Check the network signal strength by entering "i". You should get an RSSI value; the higher this value the better! Mine was 31, which indicates the best signal strength bracket!
+
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Signal%20Strength.JPG]]
+
 - Now enter "G" to enable GPRS. This sets the APN and is crucial for getting your device connected to the web! If you see "ERROR" try turning GPRS off by using "g" then try again.
+
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Enable%20GPRS.JPG]]
+
 - To test if you can actually do something with your module, enter "w". It will prompt you to enter the URL of the webpage you want to read, and copy/paste the example URL "www.adafruit.com/testwifi/index.html" and press enter. Shortly thereafter it should give you a test message like "if you see this then it works!"
+
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Read%20Webpage.JPG]]
+
 - Now let's test sending dummy data to [dweet.io](http://dweet.io/), a free cloud API by entering "2" in the serial monitor. You should see it run through some AT commands.
+
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Send%20to%20Dweet.JPG]]
+
 - To test if the data really got through, try "w" again and this time enter "http://dweet.io/get/latest/dweet/for/{deviceID}" without the brackets, where the device ID is the IMEI number of your device which should be printed at the very top of the serial monitor from the module initialization. You should see "succeeded" and a JSON response containing the data that you had just sent! (Note that the 87% battery is just a dummy number that is set in the code and may not be your actual battery level)
+
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Read%20Dweet.JPG]]
+
 - Now it's time to test the GPS! Enable power to the GPS using "O"
-- Enter "L" to query the location data. Note that you might have to wait around 7-10s before it will get a fix on the location. You can keep entering "L" until it shows you some data!
+
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Enable%20GPS.JPG]]
+
+- Enter "L" to query the location data. Note that you might have to wait a little bit before it will get a fix on the location and you may get a empty values (nothing) separate by commas like in the image below. You can keep entering "L" until it shows you some data!
+
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/GPS%20No%20Fix.JPG]]
+
 - Once it gives you data, copy and paste it into Microsoft Word or a text editor so that it's easier to read. You will see that the third number (the numbers are separated by commas) is the date and time, and the next three numbers are the latitude, longitude, and elevation (in meters) of your location! To check if it was accurate, go to [this online tool](http://www.mapcoordinates.net/en) and search your current location. It should give you the lat/long and altitude and compare these values with the one your GPS gave!
 
 Pretty cool huh?
