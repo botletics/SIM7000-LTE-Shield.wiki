@@ -40,6 +40,10 @@ The SIM7000's baud rate is 115200 by default but this is too high for software s
 
 - Once it gives you data, copy and paste it into Microsoft Word or a text editor so that it's easier to read. You will see that the third number (the numbers are separated by commas) is the date and time, and the next three numbers are the latitude, longitude, and elevation (in meters) of your location! To check if it was accurate, go to [this online tool](http://www.mapcoordinates.net/en) and search your current location. It should give you the lat/long and altitude and compare these values with the one your GPS gave!
 
+- If you don't need GPS you can turn it off with "o" (lower case!). This saves about 30mA so for low-power applications this is something you should definitely do!
+
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Disable%20GPS.JPG]]
+
 Pretty cool huh?
 
 ## IoT Example
