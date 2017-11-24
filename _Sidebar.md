@@ -10,7 +10,7 @@
 
 [[Temperature Sensor Test]]
 
-[[Set Baud Rate]]
+[[Baud Rate Setup]]
 
 [[LTE Shield Demo]]
 
