@@ -9,3 +9,5 @@ At first the Arduino will attempt to communicate with the SIM7000 at 115200 baud
 Next, the Arduino will attempt to communicate with the new baud rate and if successful you should see the module details printed out again at the bottom, this time with no weird characters!
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Set%20Baud%20Serial%20Monitor%202.PNG]]
+
+NOTE: For my particular unit I found that it didn't remember the 4800 setting. I will have to test with other units to verify, but it doesn't seem to retain it and goes back to 115200!
