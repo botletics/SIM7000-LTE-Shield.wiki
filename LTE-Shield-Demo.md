@@ -2,8 +2,8 @@ Go back to File -> Examples -> Adafruit FONA Library but choose the "FONA_LTE_Te
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Serial%20Monitor%20Settings.PNG]]
 
-## Quick Note on Baud Rate
-The SIM7000's baud rate is 115200 by default but this is too high for software serial to operate on reliably. Therefore, in the setup() function of the example the baud rate is set to 4800 instead.
+## Set the APN
+At the end of the setup() function you will see a line "fona.setGPRSNetworkSettings(F("m2m.com.attz"));" which sets the Access Point Name (APN). You will most likely need this line to access the web! The APN is specific to your SIM card and you should check its documentation. Usually you don't need a username and password, but again, that depends on your carrier and SIM card.
 
 ## Trying out Commands!
 - Type "n" and press enter to check the network registration. You should see "Registered (home)". If not, check if your antenna is attached as well as your LiPo battery!
