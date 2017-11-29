@@ -1,0 +1,31 @@
+## Module Variants
+An important thing to know when buying the LTE/NB-IoT shield is which one to buy! The shield comes in three version to cater to different parts of the world using the following SIM7000 module variations:
+
+- [SIM7000A](http://simcomm2m.com/En/module/detail.aspx?id=173)
+- [SIM7000C](http://m.simcomm2m.com/En/module/detail.aspx?id=167)
+- [SIM7000E](http://simcomm2m.com/En/module/detail.aspx?id=168)
+
+Generally speaking the suffix denotes the region. For example, "A" for "American", "C" for "Chinese", "E" for "European". These modules are catered to their respective region in terms of the LTE cellular frequency "bands" that are used in those countries. Different cell carriers may use different bands and it's important to know which ones they use in your country because you will want to match up the bands supported by the SIM7000 module and the bands used by certain carriers in your country. The following list shows the bands that each SIM7000 module supports:
+
+- SIM7000A: Quad-Band FDD-LTE **B2/B4/B12/B13**
+- SIM7000C: FDD-LTE **B1/B3/B5/B8**
+- SIM7000E: Tri-Band FDD-LTE **B3/B8/B20**
+
+
+## Country-Specific Bands
+Now to find which bands are widely used in your country you can use [this online tool](https://www.frequencycheck.com/countries) by selecting (or searching for) your country. Next, what we are interested in is the "LTE" section of the page. For example, the following image shows the LTE table that appears for the United States:
+
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/LTE%20Bands.JPG]]
+
+This table lists the major bands that are used and clicking on each one brings up more info on which regions and which carriers use that band. For example, AT&T uses B2.
+
+## Picking your Module!
+Now in order to choose the correct module variant you should check which carrier you will plan on using and see what band they use in your country. From there, see which SIM7000 variant supports those bands. For example, in the United States AT&T uses band B2 so the SIM7000A will work just fine! However, Malaysia uses B3 and B7 so the SIM7000C would be more appropriate (supports B3), whereas in Russia the SIM7000E would be more suitable because they use B3/B7/B20.
+
+## NB-IoT Support
+Not all countries support NB-IoT so you should investigate whether your country has it or not since I'm not aware of any "magic map" that shows exact coverage since many carriers are in the process of implementing it and it's rapidly changing. For example, in the United States NB-IoT is expected to be fully deployed sometime in 2018 so for now we have to stick to LTE CAT-M1 alone.
+ 
+
+You can order any of the above versions [on my website](https://www.botletics.com/products/lte-shield).
+
+NOTE: This section is meant to be supplementary information only and I leave it up to you to make the final decision on which version to order. I am not liable for any operation failure resulting in selecting an incorrect module and you are fully responsible for researching what works best for you!
