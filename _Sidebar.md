@@ -1,6 +1,8 @@
 # Hardware
 [[Home]]
 
+[[Board Versions]]
+
 [[Pinouts]]
 
 [[Assembly]]
