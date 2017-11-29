@@ -16,5 +16,7 @@
 
 [[AT Command Test]]
 
+[[Current Consumption]]
+
 # Improvements
 [[To Do List]]
