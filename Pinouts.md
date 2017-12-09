@@ -1,9 +1,11 @@
+**NOTE:** Documentation is being updated with the release of a new board version that removes the need for a LiPo battery!
+
 ## Pinouts
 The LTE Shield simply connects to the Arduino's (host board) pins and allows it to communicate with the SIM7000 module and temperature sensor and is compatible with the Arduino Uno, Mega, and Leonardo and most other 5V microcontroller boards available if used as a standalone module (not as a "shield"). You can view the full schematic [here](https://github.com/botletics/NB-IoT-Shield/tree/master/Schematics) but the pinouts are shown below:
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/LTE%20Shield%20Pinouts%20v3.1.JPG]]
 
-The complete setup needed to get this shield to work properly should look something like the picture below, with a SIM card and antenna connected (NOTE: the new version of this shield does not need a LiPo battery!):
+The complete setup needed to get this shield to work properly should look something like the picture below, with a SIM card and antenna connected:
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Complete%20Setup.jpg]]
 
