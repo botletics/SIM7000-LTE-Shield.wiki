@@ -34,7 +34,7 @@ The logic pins are the same as the host Arduino board but some are reserved for 
 Software serial is used in place of hardware serial for cases in which there is only a single hardware serial used for debugging (like the Arduino Uno) or when hardware serial is otherwise not available. Software serial emulates hardware serial by using two digital pins and interrupts. However, there are limitations to using software serial, including a lower maximum baud rate (57600 on Arduino Uno) which means that you will need to set the default 115200 baud rate of the SIM7000 module to a lower value in order to communicate reliably using software serial. Moreover, on some Arduino boards (like Arduino Mega and Leonardo) software serial is only available on certain pins for RX. Fortunately the LTE shield (version 3.1 and later) is designed to use RX on pin 10 for compatibility with these boards. You can find more information about the library [here](https://www.arduino.cc/en/Reference/SoftwareSerial).
 
 ## Connectors
-- **Micro USB** - The micro USB connector is NOT used to charge the LiPo battery. It is solely for communication and debugging for the SIM7000 module.
+- **Micro USB** - The micro USB connector is for communication and debugging for the SIM7000 module.
 - **SIM Card Holder** - This SIM card holder accepts micro SIM cards only! Most SIM cards come in a standard SIM size but also allow you to break out a smaller size. Break out the intermediate size (you should still have a "nano" size inside the "micro" one you're using). Insert the SIM card into the holder as shown below, trying not to touch the metal connections with your fingers!
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/SIM%20Card%20Insertion.jpg]]
