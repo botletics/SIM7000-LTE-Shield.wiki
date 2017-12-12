@@ -33,7 +33,7 @@ Software serial is used in place of hardware serial for cases in which there is 
 
 ## Connectors
 - **Micro USB** - The micro USB connector is for communication and debugging for the SIM7000 module.
-- **SIM Card Holder** - This SIM card holder accepts micro SIM cards only! Most SIM cards come in a standard SIM size but also allow you to break out a smaller size. Break out the intermediate size (you should still have a "nano" size inside the "micro" one you're using). Insert the SIM card into the holder as shown below, trying not to touch the metal connections with your fingers!
+- **SIM Card Holder** - This SIM card holder accepts micro SIM cards only! Most SIM cards come in a standard SIM size but also allow you to break out a smaller size. Break out the intermediate size (you should still have a "nano" size inside the "micro" one you're using). Insert the SIM card into the holder as shown below while the Arduino is off, trying not to touch the metal connections with your fingers!
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/SIM%20Card%20Insertion.jpg]]
 
