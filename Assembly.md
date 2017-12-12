@@ -13,8 +13,8 @@ NOTE: If you're using the LTE shield as a "shield", that is, as an add-on attach
 
 [[https://github.com/botletics/Reflowdiuno/blob/master/Media/Female%20Header.jpg]]
 
-### Stackable Female Headers
-Stackable female headers are the same as the standard female headers above except with much longer pins. This enables them to stick out below the board they're mounted on so that another "host" board with standard female headers can attach to the first board from below. This is why most Arduino shields use these pins, and they are included as a loose (not assembled) kit with the LTE shield.
+### Stacking Female Headers
+Stacking female headers are the same as the standard female headers above except with much longer pins. This enables them to stick out below the board they're mounted on so that another "host" board with standard female headers can attach to the first board from below. This is why most Arduino shields use these pins, and they are included as a loose (not assembled) kit with the LTE shield. Note that depending on the quality of the headers on your Arduino (or clone) board, the pins of the stacking headers might be a bit loose when inserted into the Arduino. To fix this, simply tin (or "coat") the pins with a little solder, making it a bit larger for a tighter fit and better connection.
 
 [[https://github.com/botletics/Reflowdiuno/blob/master/Media/Stacking%20Female%20Header.jpg]]
 
