@@ -2,6 +2,10 @@ Go back to File -> Examples -> Adafruit FONA Library but choose the "FONA_LTE_Te
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Serial%20Monitor%20Settings.PNG]]
 
+## Note on Baud Rate
+By default the SIM7000 runs at 115200 baud but this is too fast for software serial to reliably operate on and characters might randomly appear as square boxes or other odd symbols (for example, an "A" could show as "@"). In order to fix this I've added baud rate setup in the setup() function of the example sketches that starts at 115200 (default baud) then configures the module to 4800 baud. Unfortunately the module seems not to remember the new baud rate setting if it's powered off then back on, but that's OK since it always resets to 115200 and we can easily set it back to a lower rate. If you didn't power cycle the device you can bypass waiting for the initialization at 115200 baud to scroll through the serial monitor simply by pressing the reset button on the Arduino. This usually will power cycle the SIM7000 as well, making it reset to 115200 so that the Arduino immediately finds it.
+Note that if you are using hardware serial (like if you are externally wiring the SIM7000 board to another board) you most likely won't have to deal with the baud rate reset issue since you can simply use the default 115200. However, it's good just to be aware of this! Also, hats off to anyone who can figure out why the module won't retain the baud rate setting!
+
 ## Set the APN
 At the end of the setup() function you will see a line "fona.setGPRSNetworkSettings(F("m2m.com.attz"));" which sets the Access Point Name (APN). You will most likely need this line to access the web! The APN is specific to your SIM card and you should check its documentation. Usually you don't need a username and password, but again, that depends on your carrier and SIM card.
 
