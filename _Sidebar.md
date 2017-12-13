@@ -12,8 +12,6 @@
 
 [[Temperature Sensor Test]]
 
-[[Baud Rate Setup]]
-
 [[LTE Shield Demo]]
 
 [[AT Command Test]]
