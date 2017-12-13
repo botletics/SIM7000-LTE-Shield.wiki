@@ -15,6 +15,10 @@ The LTE Shield is powered by the 5V rail on the Arduino (or externally). This me
 - **EN** - This is the 3.6V regulator's enable pin which controls the power to the SIM7000 module. This pin is normally pulled high to 5V via a pull-up resistor but you can choose to pull it low with a digital pin to cut off power to the module and the regulator, which saves a lot of energy for low-power applications! Note that this pin is NOT normally connected on the Arduino so if you want to use it you need to connect it to a digital pin with a jumper wire. Additionally, you can cut the normally-closed "EN" jumper to disconnect the pull-up resistor and simply pull the EN pin high or low with an Arduino digital pin. This eliminates the parasitic current (about 33uA) that would otherwise flow through the pull-up resistor when the EN pin is pulled low. However, please note that in this configuration the SIM7000 will not power on until you set the EN pin high!
 - **VIN** - This pin is simply connected to the VIN pin on the Arduino. You can power the Arduino as you normally would with 7-12V on this pin.
 
+Here's a picture of what the setup might look like powering the Arduino and LTE shield via the USB cable:
+
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Arduino%20Assembly%20with%20Cable.jpg]]
+
 
 ## Logic Pins
 The logic pins are the same as the host Arduino board but some are reserved for the SIM7000 module so you should not use them for other purposes:
