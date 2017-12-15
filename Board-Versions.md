@@ -11,7 +11,7 @@ Generally speaking the suffix denotes the region. For example, "A" for "American
 - SIM7000C: FDD-LTE **B1/B3/B5/B8**
 - SIM7000E: Tri-Band FDD-LTE **B3/B8/B20**
 
-It should be noted that the SIM7000A version only supports 4G, whereas SIM7000C and SIM7000E are backward-compatible with 2.5G (EDGE) and 2G (GSM).
+It should be noted that the SIM7000A version only supports 4G, whereas SIM7000C and SIM7000E are backward-compatible with 2.5G (EDGE) and 2G (GSM/GPRS).
 
 
 ## Country-Specific Bands
