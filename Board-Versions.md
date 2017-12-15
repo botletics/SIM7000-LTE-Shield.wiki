@@ -11,6 +11,8 @@ Generally speaking the suffix denotes the region. For example, "A" for "American
 - SIM7000C: FDD-LTE **B1/B3/B5/B8**
 - SIM7000E: Tri-Band FDD-LTE **B3/B8/B20**
 
+It should be noted that the SIM7000A version only supports 4G, whereas SIM7000C and SIM7000E are backward-compatible with 2.5G (EDGE) and 2G (GSM).
+
 
 ## Country-Specific Bands
 Now to find which bands are widely used in your country you can use [this online tool](https://www.frequencycheck.com/countries) by selecting (or searching for) your country. Next, what we are interested in is the "LTE" section of the page. For example, the following image shows the LTE table that appears for the United States:
