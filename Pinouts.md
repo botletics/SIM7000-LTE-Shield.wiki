@@ -1,4 +1,4 @@
-**NOTE:** Version 4 (with voice/audio support) is coming soon, so stay tuned for updated documentation!
+**NOTE:** Version 4 (with voice/audio support) is coming soon, so stay tuned for updated documentation! However, with this update there will no longer be an extra I2C header on version 4.
 
 ## Pinouts
 The LTE Shield simply connects to the Arduino's (host board) pins and allows it to communicate with the SIM7000 module and temperature sensor and is compatible with the Arduino Uno, Mega, and Leonardo and most other 5V microcontroller boards available if used as a standalone module (not as a "shield"). You can view the full schematic [here](https://github.com/botletics/NB-IoT-Shield/tree/master/Schematics) but the pinouts are shown below:
