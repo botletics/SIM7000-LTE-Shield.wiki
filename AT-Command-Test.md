@@ -1,6 +1,6 @@
 You can also freely play with AT commands with the example sketch named "AT_Command_Test.ino". This sketch allows you to enter AT commands into the serial monitor and is great for seeing the module's responses to different commands!
 
-NOTE: Perhaps an easier method (for Windows users) is to install the Windows drivers detailed in [this section](https://github.com/botletics/NB-IoT-Shield/wiki/SIM7000-USB-Drivers) and test AT commands by using the shield's micro USB port instead!
+**NOTE:** Perhaps an easier method (for Windows users) is to install the Windows drivers detailed in [this section](https://github.com/botletics/NB-IoT-Shield/wiki/SIM7000-USB-Drivers) and test AT commands by using the shield's micro USB port instead!
 
 When using this sketch make sure the line "fona.begin(115200);" in setup() has the correct baud rate, otherwise you can't talk to the module to begin with! 115200 is the default so chance are it will work, and if you don't remember if you changed the baud rate try 4800.
 - Make sure you have "No line ending" select at the bottom of the serial monitor
