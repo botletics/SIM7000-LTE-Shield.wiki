@@ -16,6 +16,8 @@
 
 [[AT Command Test]]
 
+[[USB Debugging]]
+
 [[Current Consumption]]
 
 # Improvements
