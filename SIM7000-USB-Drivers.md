@@ -12,7 +12,7 @@ SIMCom has provided some Windows drivers for the SIM7000 modules. Here are the s
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Update%20Driver.png]]
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Driver%20Update%20Success.png]]
 
-* Now if you look under the "Ports" section in Device Manager you should see several different COM ports appear:
+* Now if you look under the "Ports" section in Device Manager you should see several different COM ports appear. If you don't see all the ports appear, try unplugging and plugging the USB back in. I had to do this on my unit because it was only showing the "Audio" port.
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Driver%20Update%20Success%20COM%20Port.png]]
 
