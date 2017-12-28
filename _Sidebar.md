@@ -16,7 +16,7 @@
 
 [[AT Command Test]]
 
-[[USB Debugging]]
+[[SIM7000 Drivers]]
 
 [[Current Consumption]]
 
