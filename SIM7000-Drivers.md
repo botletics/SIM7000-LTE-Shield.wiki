@@ -12,8 +12,10 @@ SIMCom has provided some Windows drivers for the SIM7000 modules. Here are the s
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Update%20Driver.png]]
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Driver%20Update%20Success.png]]
 
-* Now if you look under the "Ports" section in Device Manager you should see "SimTech HS-USB Audio 9001" appear as a COM port
+* Now if you look under the "Ports" section in Device Manager you should see several different COM ports appear:
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Driver%20Update%20Success%20COM%20Port.png]]
 
-* 
+* To send AT commands to the module directly you can use a terminal program like [PuTTY](http://www.putty.org/) to connect to the AT COM port (in my case, COM9) at any baud rate (although try to use standard ones like 9600 or 115200). You should then be able to send AT commands to it! To test if it responds simply type "AT" and press Enter and see if it replies with "OK". If it does, you're good to go!
+
+[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/USB%20AT%20Commands%20Putty.PNG]]
