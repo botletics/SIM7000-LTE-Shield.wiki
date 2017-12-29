@@ -20,5 +20,7 @@
 
 [[Current Consumption]]
 
-# FAQ
+# Other
 [[FAQ]]
+
+[[Improvements]]
