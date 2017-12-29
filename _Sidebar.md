@@ -20,5 +20,5 @@
 
 [[Current Consumption]]
 
-# Improvements
-[[To Do List]]
+# FAQ
+[[FAQ]]
