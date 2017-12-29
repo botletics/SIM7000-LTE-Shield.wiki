@@ -2,7 +2,7 @@ Here is a list of commonly-asked questions and issues:
 
 **_Q: My shield isn't turning on when I power my Arduino. What's going on?_**
 
-A: This is perfectly normal! The shield only turns on when the PWRKEY pin (pin D6 on the Arduino) is pulsed LOW. This is taken care of in the example sketches I provide, so after you upload and run the code the shield should turn on shortly thereafter!
+A: This is perfectly normal! The shield only turns on when the PWRKEY pin (pin D6 on the Arduino) is pulsed LOW. This is taken care of in the example sketches I provide, so after you upload and run the code the shield should turn on shortly thereafter! If the green power LED on the shield doesn't turn on shortly after running the example sketch, see the next section. The shield must be on in order for the Arduino to find and communicate with it!
 
 **_Q: The shield still isn't turning on, even after running the example sketch._**
 
