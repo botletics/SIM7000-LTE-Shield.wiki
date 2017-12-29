@@ -11,3 +11,7 @@ A: It might be that the physical connection between the stacking female headers 
 **_Q: The shield always measures about 3600mV regardless of my battery level. Why is that?_**
 
 A: The SIM7000 module operates on a regulated 3.6V and therefore the supply voltage it measures will always be around 3600mV. If you need to measure the battery level itself, I would suggest using the Arduino to measure that.
+
+**_Q: My shield isn't connecting to LTE and a SIM card is inserted. How do I fix this?_**
+
+A: The first thing you should do is make sure your SIM card is activated online. After that's done, run the "FONA_LTE_Test" sketch and enter the command "n" to see the network registration. If it says "Searching" wait a little bit and see if it connects. If it doesn't, try power cycling the Arduino and try again. Some SIM cards are simply not supported and I cannot guarantee that this shield will work with all SIM cards. I can confirm that the Hologram SIM card works on the Verizon network in the USA, and the AT&T Trio SIM card also works in the USA. Anything other than Verizon or AT&T is not guaranteed to work but please let me know if you did get another carrier working!
