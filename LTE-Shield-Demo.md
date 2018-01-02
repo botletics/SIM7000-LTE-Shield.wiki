@@ -54,4 +54,6 @@ Pretty cool huh?
 ## IoT Example
 Now that you have verified that your module is working as expected, let's have some more fun with a practical example of how we can use the LTE shield to send data to the cloud! First open the ["IoT_Example" sketch](https://github.com/botletics/NB-IoT-Shield/tree/master/Code/examples/IoT_Example). This example sends GPS location and bearing data as well as temperature and supply voltage to a free cloud API called [dweet.io](dweet.io). Upload the sketch and watch the serial monitor in amazement as the LTE shield works its magic!
 
-Check out [this Instructable](https://www.instructables.com/id/Arduino-LTE-Shield-GPS-Tracking-Freeboardio/) I made on how to turn your shield into a GPS tracker!
+Check out the following Instructables I made on how to turn your shield into a GPS tracker!
+* [LTE Arduino GPS Tracker Tutorial Part 1](https://www.instructables.com/id/Arduino-LTE-Shield-GPS-Tracking-Freeboardio/)
+* [LTE Arduino GPS Tracker Tutorial Part 2](https://www.instructables.com/id/LTE-Arduino-GPS-Tracker-IoT-Dashboard-Part-2/)
