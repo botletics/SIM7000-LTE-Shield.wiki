@@ -51,7 +51,7 @@ Revision v5 and later include voice and audio support so you can call a friend (
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/SIM%20Card%20Insertion.jpg]]
 
-- **LTE/GNSS Antenna** - On the right side of the board there are two standard uFL connectors for the LTE antenna and GPS antenna. Both of these antennae are actually combined in a single dual LTE/GPS antenna that is included in the purchase of the shield. This is absolutely essential for proper operation so go ahead and snap the antenna on!
+- **LTE/GNSS Antenna** - On the right side of the board there are two standard uFL connectors for the LTE antenna and GPS antenna. Both of these antennas are actually combined in a single dual LTE/GPS antenna that is included in the purchase of the shield. This is absolutely essential for proper operation so go ahead and snap the antenna on!
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Antenna%20Front.jpg]]
 
