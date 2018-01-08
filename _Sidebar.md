@@ -14,11 +14,11 @@
 
 [[LTE Shield Demo]]
 
+[[Sending & Receiving SMS]]
+
 [[AT Command Test]]
 
 [[SIM7000 USB Drivers]]
-
-[[Sending & Receiving SMS]]
 
 [[Current Consumption]]
 
