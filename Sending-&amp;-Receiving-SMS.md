@@ -17,7 +17,8 @@ Simply enter the message you want to send to the SIM7000 shield and press Send!
 Using the same "LTE_Demo" sketch, enter the command "R" to read all SMS messages. You should see the test message appear! To delete it so that you don't stockpile messages, use the command "d" and enter the one you want to delete.
 
 ## Automated SMS Replies
-One thing that might be cool is to send an automated reply to a message. You can find an [example sketch here](https://github.com/botletics/SIM7000-LTE-Shield/tree/master/Code/examples/SMS_Response) that I've created based on an example sketch from Adafruit that allows you to send a canned response to an incoming text. Whenever the shield receives an SMS it will reply with a canned response (which I've made a sensor reading instead to make it more interesting) to the originator of the SMS.
+One thing that might be cool is to send an automated reply to a message. Upload the [example sketch here](https://github.com/botletics/SIM7000-LTE-Shield/tree/master/Code/examples/SMS_Response) that I've created based on an example sketch from Adafruit that allows you to send a canned response to an incoming text. Whenever the shield receives an SMS it will reply with a canned response (which I've made a sensor reading instead to make it more interesting) to the originator of the SMS.
+
 To test it out, go to the same Hologram Dashboard and this time enter your phone number in the second field, including your country code (no special characters or spaces!).
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Send%20SMS%20from%20Hologram.PNG]]
