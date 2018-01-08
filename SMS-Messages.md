@@ -30,9 +30,9 @@ Another thing you can try is not including the return phone number in the SMS th
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Hologram%20Console%20Data.PNG]]
 
-Now that the data is being sent to the cloud instead of to your phone you can do some interesting things with it. Under the "Routes" tab you can set up email or SMS alerts, send an HTTP POST request to a URL of your choice, interface with IFFFT for even more options, etc. etc.! As you can see you can do a lot of cool stuff with this!
+Now that the data is being sent to the cloud instead of to your phone you can do some interesting things with it. Under the "Routes" tab you can set up email or SMS alerts, send an HTTP POST request to a URL of your choice, interface with IFFFT for even more options, etc. etc.! As you can see you can do a lot of cool stuff with this! One practical example would be if you want your device to send you an email every once in a while when it reads data from a sensor. Normally with AT commands this would be tricky to implement if not impossible. However, by creating a route on Hologram you can simply make the device text Hologram (check for this number in serial monitor when your device sends a text to Hologram) or do an HTTP POST request to the [Hologram REST API](https://hologram.io/docs/reference/cloud/http/) and it can handle the email for you!
 
-First of all, full documentation for Hologram Dashboard features can be found [here](https://hologram.io/docs/guide/cloud/data-router/#route-components) but I'll attempt to summarize.
+First of all I should mention that full documentation for Hologram Dashboard features can be found [here](https://hologram.io/docs/guide/cloud/data-router/#route-components) but I'll attempt to summarize.
 
 Let's begin by adding a new route under the Console tab. Enter a descriptive name like "Email alerts" or something. Now it's time to select a "topic" which is essentially where data is coming from. By selecting topics you are telling the route to listen to those data sources and perform the actions of the route you are creating. For now let's just choose our SIM7000 device, although note that there are more options that might be worth investigating!
 
