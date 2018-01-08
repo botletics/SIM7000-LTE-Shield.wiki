@@ -14,7 +14,7 @@
 
 [[LTE Shield Demo]]
 
-[[Sending & Receiving SMS]]
+[[SMS Messages]]
 
 [[AT Command Test]]
 
