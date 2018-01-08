@@ -44,4 +44,4 @@ Send a text to the shield using the dashboard's SMS feature without specifying a
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Hologram%20Route%20Email%20Example.PNG]]
 
-Now experiment away and share your cool projects!
+Pretty cool huh? Now experiment away and share your cool projects! Also please let me know if you would like me to show you how to do something specific. I'm sure I will have more tutorials coming soon illustrating some practical examples!
