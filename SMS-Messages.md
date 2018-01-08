@@ -40,4 +40,8 @@ Next up is to insert an operation if required. For example, you can add a "Heart
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Hologram%20Route%20Email%20Fields.PNG]]
 
-Send a text to the shield using the dashboard's SMS feature without specifying a return number. Shortly after sending you should see a new sensor reading pop up in the Console and you should receive an email with the data in it! Now experiment away and share your cool projects!
+Send a text to the shield using the dashboard's SMS feature without specifying a return number. Shortly after sending you should see a new sensor reading pop up in the Console and you should receive an email with the data in it!
+
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Hologram%20Route%20Email%20Example.PNG]]
+
+Now experiment away and share your cool projects!
