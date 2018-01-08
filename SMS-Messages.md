@@ -23,4 +23,4 @@ To test it out, go to the same Hologram Dashboard and this time enter your phone
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Send%20SMS%20from%20Hologram.PNG]]
 
-This time when you send the SMS the shield will know where it's supposed to reply to and send a reply to the phone number you specified!
+This time when you send the SMS the shield will know where it's supposed to reply to and send the sensor data to the phone number you specified! Using your imagination you can make some pretty cool stuff with this, like special devices that require a certain text password to unlock, remote sensors that wake up to the SMS and send data to you, etc. More tutorials to come that show some practical uses for this technology!
