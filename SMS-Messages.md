@@ -24,3 +24,10 @@ To test it out, go to the same Hologram Dashboard and this time enter your phone
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Send%20SMS%20from%20Hologram.PNG]]
 
 This time when you send the SMS the shield will know where it's supposed to reply to and send the sensor data to the phone number you specified! Now send "OPEN SESAME!" and you should get a text "Treasure chest unlocked!" because your text matches the password exactly. You can also try sending "123 OPEN SESAME!" and it should now respond with "Opening secret door!" because the text message included the password but had other stuff in it. Lastly, try anything that doesn't have the password and it should text your phone with the sensor data!
+
+## Hologram Dashboard "Routes"
+Another thing you can try is not including the return phone number in the SMS that you send from the Hologram Dashboard. In this case, instead of sending a reply to your phone it will send it back to the cloud. So if you send "testing 123" to the shield without specifying a return phone number, the shield will send the "Sensor reading: 349.25" to the cloud and you can see the value under the "Console" tab on the left hand side of the Hologram Dashboard.
+
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Hologram%20Console%20Data.PNG]]
+
+Now that the data is being sent to the cloud instead of to your phone you can do some interesting things with it. Under the "Routes" tab you can set up email or SMS alerts, send an HTTP POST request to a URL of your choice, interface with IFFFT for even more options, etc. etc.! As you can see you can do a lot of cool stuff with this!
