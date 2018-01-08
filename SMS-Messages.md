@@ -44,4 +44,4 @@ Send a text to the shield using the dashboard's SMS feature without specifying a
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Hologram%20Route%20Email%20Example.PNG]]
 
-Pretty cool huh? Now experiment away and share your cool projects! Also please let me know if you would like me to show you how to do something specific. I'm sure I will have more tutorials coming soon illustrating some practical examples!
+Pretty cool huh? Now experiment away and share your cool projects! For example, you could program your device to text the Hologram API, connect it to IFTTT via a route, and then have IFTTT turn on your smart lights in your home or something crazy! Also please let me know if you would like me to show you how to do something specific. I'm sure I will have more tutorials coming soon illustrating some practical examples!
