@@ -18,6 +18,8 @@
 
 [[SIM7000 USB Drivers]]
 
+[[Sending & Receiving SMS]]
+
 [[Current Consumption]]
 
 # Other
