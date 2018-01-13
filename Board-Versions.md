@@ -5,7 +5,7 @@ An important thing to know when buying the LTE/NB-IoT shield is which one to buy
 - [SIM7000C](http://m.simcomm2m.com/En/module/detail.aspx?id=167)
 - [SIM7000E](http://simcomm2m.com/En/module/detail.aspx?id=168)
 
-Generally speaking the suffix denotes the region. For example, "A" for "American", "C" for "Chinese", "E" for "European". These regions are called ITU regions and correspond to the geographical locations shown in the map below:
+Generally speaking the suffix denotes the region. For example, "A" for "American", "C" for "Chinese", "E" for "European". These regions are called ITU regions and correspond to the highlighted geographical locations shown in the map below:
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/ITU%20Regions.png]]
 
