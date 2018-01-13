@@ -9,7 +9,7 @@ Generally speaking the suffix denotes the region. For example, "A" for "American
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/ITU%20Regions.png]]
 
-Photo credit: Map above is from en.wikipedia.org
+_Photo credit: Map above is from en.wikipedia.org_
 
 These modules are catered to their respective regions in terms of the LTE cellular frequency "bands" that are used in those countries. Different cell carriers may use different bands and it's important to know which ones they use in your country because you will want to match up the bands supported by the SIM7000 module and the bands used by certain carriers in your country. The following list shows the bands that each SIM7000 module supports:
 
