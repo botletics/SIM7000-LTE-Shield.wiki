@@ -5,7 +5,13 @@ An important thing to know when buying the LTE/NB-IoT shield is which one to buy
 - [SIM7000C](http://m.simcomm2m.com/En/module/detail.aspx?id=167)
 - [SIM7000E](http://simcomm2m.com/En/module/detail.aspx?id=168)
 
-Generally speaking the suffix denotes the region. For example, "A" for "American", "C" for "Chinese", "E" for "European". These modules are catered to their respective regions in terms of the LTE cellular frequency "bands" that are used in those countries. Different cell carriers may use different bands and it's important to know which ones they use in your country because you will want to match up the bands supported by the SIM7000 module and the bands used by certain carriers in your country. The following list shows the bands that each SIM7000 module supports:
+Generally speaking the suffix denotes the region. For example, "A" for "American", "C" for "Chinese", "E" for "European". These regions are called ITU regions and correspond to the geographical locations shown in the map below:
+
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/ITU%20Regions.png]]
+
+Photo credit: Map above is from en.wikipedia.org
+
+These modules are catered to their respective regions in terms of the LTE cellular frequency "bands" that are used in those countries. Different cell carriers may use different bands and it's important to know which ones they use in your country because you will want to match up the bands supported by the SIM7000 module and the bands used by certain carriers in your country. The following list shows the bands that each SIM7000 module supports:
 
 - SIM7000A: Quad-Band FDD-LTE **B2/B4/B12/B13**
 - SIM7000C: FDD-LTE **B1/B3/B5/B8**
