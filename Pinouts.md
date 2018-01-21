@@ -19,6 +19,10 @@ Here's a picture of what the setup might look like powering the Arduino and LTE 
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Arduino%20Assembly%20with%20Cable.jpg]]
 
+## Logic Voltage Selection
+By default the logic voltage is set to 5V but this can be changed by cutting the existing trace shown below with an X-ACTO knife or razor blade and bridging the other side of the jumper with solder. You can then supply a logic voltage anywhere between 1.8V and 5V across the VCC/GND header. This is perfect if you want to interface the board with a lower-voltage microcontroller!
+
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Logic%20Voltage%20Cut%20Trace.JPG]]
 
 ## Logic Pins
 The logic pins are the same as the host Arduino board but some are reserved for the SIM7000 module so you should not use them for other purposes:
@@ -38,7 +42,7 @@ Software serial is used in place of hardware serial for cases in which there is 
 ## Voice & Audio
 NOTE: Voice support is still under development and I am communicating with SIMCom engineers about this. Stay tuned for more updates on this! I'm also developing a completely separate shield for high-speed LTE that will include audio!
 
-Revision v5 and later include voice and audio support so you can call a friend (or your own phone if you're like me) from your Arduino! On the board there is a four-pin header split up into two sections: two pins for the microphone and two pins for the speaker.
+Revision v5 and later may include voice and audio support so you can call a friend (or your own phone if you're like me) from your Arduino! On the board there is a four-pin header split up into two sections: two pins for the microphone and two pins for the speaker.
 
 [[]]
 
