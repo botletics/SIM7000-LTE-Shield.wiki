@@ -1,3 +1,5 @@
+**NOTE:** My Indiegogo campaign is launching on Feb 1st! [Take a peek at the cool offers](https://www.indiegogo.com/projects/open-source-nb-iot-shield-for-arduino/coming_soon) exclusive to the campaign, including free Hologram SIM cards and $40 free Hologram credit for every order!
+
 ## Overview
 The LTE/NB-IoT shield uses SIMCOM's SIM7000-series cellular modules, which are low-power 4G LTE/NB-IoT modules that support the new LTE CAT-M and NB-IoT technology and also have integrated GNSS (GPS, GLONASS and BeiDou/Compass, Galileo, QZSS standards) for location tracking. There are multiple SIM7000-series modules that cater to different regions around the world, and luckily SIMCOM has made it really easy to identify: SIM7000A (American), SIM7000E (European), and SIM7000C (Chinese). Currently NB-IoT is supported in many countries around the world but unfortunately not in the US, although it's scheduled to be launched by major providers by 2018.
 
