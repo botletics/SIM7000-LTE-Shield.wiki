@@ -18,3 +18,6 @@ When you type the commands it should look something like this:
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/AT%20Command%20Test.PNG]]
 
 The asterisks (***) indicate debug text and arrows (-->) indicate AT commands being sent to the module. Everything else is responses from the module.
+
+### Factory Reset
+If you happen to do anything super weird and can't remember the configuration it was in before, you can use the command "AT&F0" to factory reset the module.
