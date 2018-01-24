@@ -26,7 +26,7 @@ By default the logic voltage is set to 5V but this can be changed by cutting the
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Logic%20Voltage%20Cut%20Trace.JPG]]
 
-However, it should be noted that supplying your own logic voltage will also switch the temperature sensor to that new logic voltage, but since the temperature sensor operates from 2.7-5.5V you won't be able to use the temperature sensor if the voltage is too low. However, you can still use the shield down to 1.8V.
+However, it should be noted that supplying your own logic voltage will also switch the temperature sensor to that new logic voltage, but since the temperature sensor operates from 2.7-5.5V you won't be able to use the temperature sensor if the voltage is too low. However, you can still communicate with the SIM7000 down to 1.8V as long as it has an adequate power supply on the 5V pin (see previous section).
 
 ## Logic Pins
 The logic pins are the same as the host Arduino board but some are reserved for the SIM7000 module so you should not use them for other purposes:
