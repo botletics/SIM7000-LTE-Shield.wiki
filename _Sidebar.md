@@ -20,8 +20,6 @@
 
 [[SIM7000 USB Drivers]]
 
-[[GPS Tutorial]]
-
 [[Current Consumption]]
 
 # Other
