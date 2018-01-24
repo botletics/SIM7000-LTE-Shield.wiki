@@ -3,7 +3,7 @@ The LTE Shield simply connects to the Arduino's (host board) pins and allows it 
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/LTE%20Shield%20Pinouts%20v4.JPG]]
 
-Note that in the beta version there was no option of logic voltage selection and therefore the extra header was permanently tied to 5V (which includes the temperature sensor and voltage translator).
+**Note:** In the beta version there was no option of logic voltage selection and therefore the extra header was permanently tied to 5V (which includes the temperature sensor and voltage translator).
 
 The complete setup needed to get this shield to work properly should look something like the picture below, with a SIM card and antenna connected:
 
