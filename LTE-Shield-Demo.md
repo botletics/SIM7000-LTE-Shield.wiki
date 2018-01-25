@@ -25,11 +25,11 @@ At the end of the setup() function you will see a line like "fona.setGPRSNetwork
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Network%20Info.JPG]]
 
-- If you're using 2G/3G, enter "G" to enable GPRS. This sets the APN and is crucial for getting your device connected to the web! If you see "ERROR" try turning GPRS off by using "g" then try again. If this command was successful you should see the NET LED start to blink more rapidly.
+- To enable GPRS or 4G, enter "G" to enable GPRS. This sets the APN and is crucial for getting your device connected to the web! If you see "ERROR" try turning GPRS off by using "g" then try again. If this command was successful you should see the NET LED start to blink more rapidly.
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Enable%20GPRS.JPG]]
 
-- Note that if you're using 4G LTE you can use the command "4" instead for a more minimalist approach and is recommended for the SIM7000 shield (unless you have the 7000C or 7000E version and are using GPRS). This eliminates some of the unnecessary GPRS commands that aren't needed for 4G connection and might be slightly better. However, "G" will still work.
+- Note that if you're only using 4G LTE you can open Adafruit_FONA.cpp (located in the Adafruit FONA library folder) and go to the "enableGPRS" function at line 1168 (approx) and uncomment the if statements that automatically determines if you're using an LTE module and will eliminate unnecessary AT commands. Save the file and re-upload the sketch.
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Enable%20GPRS%20LTE.JPG]]
 
