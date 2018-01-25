@@ -21,7 +21,7 @@ At the end of the setup() function you will see a line like "fona.setGPRSNetwork
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Signal%20Strength.JPG]]
 
-- Now that you're connected, let's see some more details about the connection by using the "1" command. The following example shows that we are currently connected to LTE CAT-M1 on band 13. Check the command "AT+CPSI" in the AT command manual for more info on the other values listed there.
+- Now that you're connected, let's see some more details about the connection by using the "1" command. (If you're not connected, try the next command first, then return to this). The following example shows that we are currently connected to LTE CAT-M1 on band 13. Check the command "AT+CPSI" in the AT command manual for more info on the other values listed there.
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/UE%20System%20Info.JPG]]
 
