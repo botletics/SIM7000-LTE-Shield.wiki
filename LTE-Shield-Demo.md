@@ -57,7 +57,7 @@ At the end of the setup() function you will see a line like "fona.setGPRSNetwork
 
 Pretty cool huh?
 
-## IoT Example
+## IoT Example: GPS Tracking!
 Now that you have verified that your module is working as expected, let's have some more fun with a practical example of how we can use the LTE shield to send data to the cloud! First open the ["IoT_Example" sketch](https://github.com/botletics/NB-IoT-Shield/tree/master/Code/examples/IoT_Example). This example sends GPS location and bearing data as well as temperature and supply voltage to a free cloud API called [dweet.io](dweet.io) or alternatively, to a free IoT dashboard service called [ThingsBoard.io](https://thingsboard.io/). Upload the sketch and watch the serial monitor in amazement as the LTE shield works its magic!
 
 Check out the following Instructables I made on how to turn your shield into a GPS tracker!
