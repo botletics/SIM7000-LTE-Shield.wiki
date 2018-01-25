@@ -21,9 +21,9 @@ At the end of the setup() function you will see a line like "fona.setGPRSNetwork
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Signal%20Strength.JPG]]
 
-- Now that you're connected, let's see some more details about the connection by using the "1" command. (If you're not connected, try the next command first, then return to this). The following example shows that we are currently connected to LTE CAT-M1 on band 13. Check the command "AT+CPSI" in the AT command manual for more info on the other values listed there.
+- Now that you're connected, let's see some more details about the connection by using the "1" command. (If you're not connected, try the next command first, then return to this). The following example shows that we are currently connected to LTE CAT-M1 on band 13. Check the command "AT+CPSI" in the AT command manual for more info on the other values listed there. The second command ("AT+COPS?") gives you the current mode and carrier name. Since I'm using a Hologram SIM card it shows "Verizon Wireless Hologram" and the number 8 after it also indicates that it's LTE CAT-M1.
 
-[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/UE%20System%20Info.JPG]]
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Network%20Info.JPG]]
 
 - Now enter "G" to enable GPRS. This sets the APN and is crucial for getting your device connected to the web! If you see "ERROR" try turning GPRS off by using "g" then try again. If this command was successful you should see the NET LED start to blink more rapidly.
 
