@@ -24,5 +24,3 @@
 
 # Other
 [[FAQ]]
-
-[[Improvements]]
