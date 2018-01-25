@@ -27,6 +27,10 @@ At the end of the setup() function you will see a line like "fona.setGPRSNetwork
 
 - Now enter "G" to enable GPRS. This sets the APN and is crucial for getting your device connected to the web! If you see "ERROR" try turning GPRS off by using "g" then try again. If this command was successful you should see the NET LED start to blink more rapidly.
 
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Enable%20GPRS%20LTE.JPG]]
+
+- Note that using the AT commands above is the minimalist approach with LTE. If you need to use GPRS then you should use the following commands (you can go to the "enableGPRS()" function in Adafruit_FONA.cpp and comment out the if statements that are marked there.
+
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Enable%20GPRS.JPG]]
 
 - To test if you can actually do something with your module, enter "w". It will prompt you to enter the URL of the webpage you want to read, and copy/paste the example URL "www.adafruit.com/testwifi/index.html" and press enter. Shortly thereafter it should give you a test message like "if you see this then it works!"
