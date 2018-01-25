@@ -21,6 +21,12 @@ At the end of the setup() function you will see a line like "fona.setGPRSNetwork
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Signal%20Strength.JPG]]
 
+- Now that you're connected, let's see some more details about the connection by using the "1" command:
+
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/UE%20System%20Info.JPG]]
+
+The example above means that we are currently connected to LTE CAT-M1 on band 13. Check the command "AT+CPSI" in the AT command manual for more info on the other values listed there.
+
 - Now enter "G" to enable GPRS. This sets the APN and is crucial for getting your device connected to the web! If you see "ERROR" try turning GPRS off by using "g" then try again. If this command was successful you should see the NET LED start to blink more rapidly.
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Enable%20GPRS.JPG]]
