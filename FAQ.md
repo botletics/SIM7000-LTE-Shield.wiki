@@ -1,5 +1,24 @@
 Here is a list of commonly-asked questions and issues:
 
+## General Questions
+**_Q: What boards is this shield compatible with?_**
+
+A: This shield is directly compatible with 5V Arduino boards that have the standard Arduino header configuration and software serial RX support on pin 10. This includes Arduino Uno, Mega, and Leonardo. However, feel free to manually wire up the board instead of using it as a "shield" (in the sense of the term) to make use of the additional hardware serial ports on many Arduino boards including Arduino Mega, Due, Zero, and many more. This will allow you to use a higher baud rate (115200) without changing the default baud of the SIM7000 module. Please refer to the [inout documentation](https://github.com/botletics/SIM7000-LTE-Shield/wiki/Pinouts)
+
+**_Q: Does this shield work with Raspberry Pi?_**
+
+A: Certainly! You just have to wire it up externally and I've included [full documentation of the shield's pinouts](https://github.com/botletics/SIM7000-LTE-Shield/wiki/Pinouts). Note that since the Raspberry Pi runs on 3.3V logic you will need to follow the instructions on how to supply your own logic voltage by using the solder jumper on the back of the board.
+
+**_Q: I live in <fill in the blank>. Which version should I choose?_**
+
+A: There are three versions of the shield and it's important that you select the right one! For help on how to check which LTE bands are used in your country and how to select the appropriate shield version, please visit this [Github wiki page](https://github.com/botletics/SIM7000-LTE-Shield/wiki/Board-Versions).
+
+**_Q: Does the SIM7000 shield have audio support?_**
+
+A: Unfortunately, no, this shield doesn't currently have audio support. However, I'm planning on making a new high-speed LTE shield right after this one that does have audio so stay tuned! Also, voice over LTE (VoLTE) seems to be under development by SIMCom engineers.
+
+## Common Problems and Issues
+
 **_Q: My shield isn't turning on when I power my Arduino. What's going on?_**
 
 A: This is perfectly normal! The shield only turns on when the PWRKEY pin (pin D6 on the Arduino) is pulsed LOW. This is taken care of in the example sketches I provide, so after you upload and run the code the shield should turn on shortly thereafter! If the green power LED on the shield doesn't turn on shortly after running the example sketch, see the next section. The shield must be on in order for the Arduino to find and communicate with it!
