@@ -10,7 +10,7 @@ UPDATE: Apparently users of the SIM7000E have indicated that the baud rate actua
 Note that if you are using hardware serial (like if you are externally wiring the SIM7000 board to another board) you most likely won't have to deal with the baud rate reset issue since you can simply use the default 115200. However, it's good just to be aware of this! Also, hats off to anyone who can figure out why the module won't retain the baud rate setting!
 
 ## Set the APN
-At the end of the setup() function you will see a line like "fona.setGPRSNetworkSettings(F("m2m.com.attz"));" which sets the Access Point Name (APN). You will most likely need this line to access the web! The APN is specific to your SIM card and carrier and you should check its documentation. Usually you don't need a username and password, but again, that depends on your carrier and SIM card.
+At the end of the setup() function you will see a line like "fona.setGPRSNetworkSettings(F("hologram"));" which sets the Access Point Name (APN). You will need this line to access the web! However, keep in mind that you must first run the command "G" (see next section) in order for the APN to actually get set. The APN is specific to your SIM card and carrier and you should check its documentation. Usually you don't need a username and password, but again, that depends on your carrier and SIM card.
 
 ## Trying out Commands!
 - Type "n" and press enter to check the network registration. You should see "Registered (home)". If not, check if your antenna is attached as well as your LiPo battery! You may also need to run the "G" command (described below) first in order to set the APN.
@@ -27,7 +27,7 @@ At the end of the setup() function you will see a line like "fona.setGPRSNetwork
 
 - Now enter "G" to enable GPRS. This sets the APN and is crucial for getting your device connected to the web! If you see "ERROR" try turning GPRS off by using "g" then try again. If this command was successful you should see the NET LED start to blink more rapidly.
 
-[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Enable%20GPRS%20LTE.JPG]]
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Enable%20GPRS.JPG]]
 
 - To test if you can actually do something with your module, enter "w". It will prompt you to enter the URL of the webpage you want to read, and copy/paste the example URL "www.adafruit.com/testwifi/index.html" and press enter. Shortly thereafter it should give you a test message like "if you see this then it works!"
 
