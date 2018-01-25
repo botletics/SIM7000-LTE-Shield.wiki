@@ -21,11 +21,9 @@ At the end of the setup() function you will see a line like "fona.setGPRSNetwork
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Signal%20Strength.JPG]]
 
-- Now that you're connected, let's see some more details about the connection by using the "1" command:
+- Now that you're connected, let's see some more details about the connection by using the "1" command. The following example shows that we are currently connected to LTE CAT-M1 on band 13. Check the command "AT+CPSI" in the AT command manual for more info on the other values listed there.
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/UE%20System%20Info.JPG]]
-
-The example above means that we are currently connected to LTE CAT-M1 on band 13. Check the command "AT+CPSI" in the AT command manual for more info on the other values listed there.
 
 - Now enter "G" to enable GPRS. This sets the APN and is crucial for getting your device connected to the web! If you see "ERROR" try turning GPRS off by using "g" then try again. If this command was successful you should see the NET LED start to blink more rapidly.
 
@@ -35,7 +33,7 @@ The example above means that we are currently connected to LTE CAT-M1 on band 13
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Read%20Webpage.JPG]]
 
-- Now let's test sending dummy data to [dweet.io](http://dweet.io/), a free cloud API by entering "2" in the serial monitor. You should see it run through some AT commands.
+- Now let's test sending dummy data to [dweet.io](http://dweet.io/), a free cloud API by entering "2" in the serial monitor. You should see it run through some AT commands. You should get a "200" status code and the AT commands should run smoothly. If you get a 601 code please check if you actually initialized the 4G connection with the command "G", and if you get 404 make sure your URL is correct!
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Send%20to%20Dweet.JPG]]
 
