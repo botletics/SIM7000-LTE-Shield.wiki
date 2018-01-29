@@ -24,6 +24,12 @@ The asterisks (***) indicate debug text and arrows (-->) indicate AT commands be
 ### Factory Reset
 If you happen to do something super weird and can't remember the configuration it was in before, you can use the command "AT&F0" to factory reset the module and save yourself from impending doom.
 
+### Get Network Info
+You can see the "AT+CPSI?" to see some really cool info like the mode you're using (CAT-M1, NB-IoT, etc), as well as the cellular band and all sorts of other stuff. This is included in the "1" command in the LTE_Demo code.
+
+### Check network name
+With the "AT+COPS?" command you can check the name of the cell carrier and mode of operation. For my Hologram SIM card it was "Verizon Wireless Hologram". This is also included in the "1" command in the LTE_Demo code.
+
 ### Set GSM/LTE Preference
 You can choose to use only GSM, only LTE, or both, or an automatic mode with the "AT+CNMP=<mode>" command.
 
