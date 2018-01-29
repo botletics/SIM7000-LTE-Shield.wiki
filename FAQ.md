@@ -37,4 +37,4 @@ A: The first thing you should do is make sure your SIM card is activated online.
 
 **_Q: When I use a different SIM card my shield seems to be restarting constantly. What's causing this?_**
 
-A: Some users have indicated that certain SIM cards cause the SIM7000 to reboot over and over again. However, if you use a Hologram SIM card this is not an issue. This is a SIM card or network issue and it's not certain what is causing this at the moment. All shields during or after the Indiegogo campaign on 1 Feb 2018 ship with a free Hologram SIM card.
+A: Some users in Europe have indicated that certain SIM cards cause the SIM7000 to reboot over and over again. However, if you use a Hologram SIM card this is not an issue. This is a SIM card or network issue and it's not certain what is causing this at the moment. All shields during or after the Indiegogo campaign on 1 Feb 2018 ship with a free Hologram SIM card.
