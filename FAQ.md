@@ -17,7 +17,7 @@ A: There are three versions of the shield and it's important that you select the
 
 A: Unfortunately, no, this shield doesn't currently have audio support. However, I'm planning on making a new high-speed LTE shield right after this one that does have audio so stay tuned! Also, voice over LTE (VoLTE) seems to be under development by SIMCom engineers.
 
-## Problem Debugging
+## Troubleshooting
 
 **_Q: My shield isn't turning on when I power my Arduino. What's going on?_**
 
