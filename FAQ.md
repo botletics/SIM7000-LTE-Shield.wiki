@@ -9,7 +9,7 @@ A: This shield is directly compatible with 5V Arduino boards that have the stand
 
 A: Certainly! You just have to wire it up externally and I've included [full documentation of the shield's pinouts](https://github.com/botletics/SIM7000-LTE-Shield/wiki/Pinouts). Note that since the Raspberry Pi runs on 3.3V logic you will need to follow the instructions on how to supply your own logic voltage by using the solder jumper on the back of the board. Note: This feature is only implemented for boards during or after 1 Feb 2018.
 
-**_Q: I live in <fill in the blank>. Which version should I choose?_**
+**_Q: I live in ________________. Which version should I choose?_**
 
 A: There are three versions of the shield and it's important that you select the right one! For help on how to check which LTE bands are used in your country and how to select the appropriate shield version, please visit this [Github wiki page](https://github.com/botletics/SIM7000-LTE-Shield/wiki/Board-Versions).
 
