@@ -2,15 +2,23 @@ Go back to File -> Examples -> Adafruit FONA Library but choose the "LTE_Demo" e
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Serial%20Monitor%20Settings.PNG]]
 
+## Set the APN
+At the end of the setup() function you will see a line like "fona.setGPRSNetworkSettings(F("hologram"));" which sets the Access Point Name (APN). You will need this line to access the web! However, keep in mind that you must first run the command "G" (see two sections ahead) in order for the APN to actually get set. The APN is specific to your SIM card and carrier and you should check its documentation. Usually you don't need a username and password, but again, that depends on your carrier and SIM card.
+
 ## Note on Baud Rate
-By default the SIM7000 runs at 115200 baud but this is too fast for software serial to reliably operate on and characters might randomly appear as square boxes or other odd symbols (for example, an "A" could show as "@"). In order to fix this I've added baud rate setup in the setup() function of the example sketches that starts at 115200 (default baud) then configures the module to 4800 baud. Unfortunately the module seems not to remember the new baud rate setting if it's powered off then back on, but that's OK since it always resets to 115200 and we can easily set it back to a lower rate. If you didn't power cycle the device you can bypass waiting for the initialization at 115200 baud to scroll through the serial monitor simply by pressing the reset button on the Arduino. This usually will power cycle the SIM7000 as well, making it reset to 115200 so that the Arduino immediately finds it.
+By default the SIM7000 runs at 115200 baud but this is too fast for software serial to reliably operate on and characters might randomly appear as square boxes or other odd symbols (for example, an "A" could show as "@"). In order to fix this I've added baud rate setup in the setup() function of the example sketches that starts at 115200 (default baud) then configures the module to 4800 baud. Unfortunately the module seems not to remember the new baud rate setting if it's powered off then back on, but that's OK since it always resets to 115200 and we can easily set it back to a lower rate. If you didn't power cycle the device you can bypass waiting for the initialization at 115200 baud to scroll through the serial monitor simply by pressing the reset button on the Arduino. This usually will power cycle the SIM7000 as well, making it reset to 115200 so that the Arduino immediately finds it. When the sketch first starts it should look like this:
+
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Set%20Baud%20Serial%20Monitor%201.PNG]]
+
+then it will set the baud rate to 4800:
+
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Set%20Baud%20Serial%20Monitor%202.PNG]]
+
+and that's it! You should see the IMEI number and then following that will be a giant list of command options to try out!
 
 UPDATE: Apparently users of the SIM7000E have indicated that the baud rate actually is permanent, even after power cycling. If you happen to have a module like this, then go you! You can simply comment out the 115200 baud rate stuff after initializing the baud rate the first time.
 
 Note that if you are using hardware serial (like if you are externally wiring the SIM7000 board to another board) you most likely won't have to deal with the baud rate reset issue since you can simply use the default 115200. However, it's good just to be aware of this! Also, hats off to anyone who can figure out why the module won't retain the baud rate setting!
-
-## Set the APN
-At the end of the setup() function you will see a line like "fona.setGPRSNetworkSettings(F("hologram"));" which sets the Access Point Name (APN). You will need this line to access the web! However, keep in mind that you must first run the command "G" (see next section) in order for the APN to actually get set. The APN is specific to your SIM card and carrier and you should check its documentation. Usually you don't need a username and password, but again, that depends on your carrier and SIM card.
 
 ## Trying out Commands!
 - Type "n" and press enter to check the network registration. You should see "Registered (home)". If not, check if your antenna is attached as well as your LiPo battery! You may also need to run the "G" command (described below) first in order to set the APN.
