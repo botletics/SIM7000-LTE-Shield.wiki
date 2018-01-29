@@ -19,5 +19,19 @@ When you type the commands it should look something like this:
 
 The asterisks (***) indicate debug text and arrows (-->) indicate AT commands being sent to the module. Everything else is responses from the module.
 
+## Potentially Useful AT Commands
+
 ### Factory Reset
 If you happen to do something super weird and can't remember the configuration it was in before, you can use the command "AT&F0" to factory reset the module and save yourself from impending doom.
+
+### Set GSM/LTE Preference
+You can choose to use only GSM, only LTE, or both, or an automatic mode with the "AT+CNMP=<mode>" command.
+
+### Set CAT-M/NB-IoT Preference
+You can choose to set the preferred mode of operation to LTE CAT-M only, NB-IoT only, or both CAT-M and NB-IoT with the "AT+CMNB=<mode>" command
+
+### Set Band Preference
+You probably won't have to use this, but for power users you can customize the band preference with the "AT+CNBP=<mode>,<lte_mode>" command.
+
+### Check Network System Mode
+It might be helpful to check the current system mode (GSM/EGPRS/CAT-M1/NB-IoT) using the "AT+CNSMOD?" command.
