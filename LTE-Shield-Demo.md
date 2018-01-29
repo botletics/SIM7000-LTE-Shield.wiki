@@ -10,7 +10,7 @@ By default the SIM7000 runs at 115200 baud but this is too fast for software ser
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Set%20Baud%20Serial%20Monitor%201.PNG]]
 
-then it will set the baud rate to 4800:
+Notice how there will most likely be some weird characters that should be something else, but don't fret! This is because software serial can't handle 115200 baud rate. The next thing the Arduino will do is set the baud rate to 4800:
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Set%20Baud%20Serial%20Monitor%202.PNG]]
 
