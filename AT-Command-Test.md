@@ -4,7 +4,7 @@ You can also freely play with AT commands with the example sketch named "AT_Comm
 
 When using this sketch make sure the line "fona.begin(115200);" in setup() has the correct baud rate, otherwise you can't talk to the module to begin with! 115200 is the default so chance are it will work, and if you don't remember if you changed the baud rate try 4800.
 - Make sure you have "No line ending" select at the bottom of the serial monitor
-- To turn on the module, type "ON" and press Enter. Do this if the module was off because you can't communicate with it otherwise!
+- The module should turn on by itself, but if you need it later you can type "ON" and press Enter. Do this if the module was off because you can't communicate with it otherwise!
 - Test an AT command by entering "AT". You should receive an "OK" from the module. Then try something like "ATI" to get the module identification number.
 - To turn off the module, type "OFF"
 - To reset the module, press "RESET"
