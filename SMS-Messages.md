@@ -5,6 +5,8 @@ The easiest way to send a test text message is to load the "LTE_Demo" sketch [as
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Send%20SMS.PNG]]
 
+NOTE: For Hologram SIM cards sending texts is $0.19/message per the [Hologram pricing page](https://hologram.io/pricing/details/). However, incoming texts are totally free! To avoid the outgoing SMS charges, consider using data to send the messages through the Hologram API instead!
+
 ## Manually Receiving Texts
 Now to test receiving a text, let's first go to the [Hologram Dashboard](https://dashboard.hologram.io) and click on the "Devices" tab on the left hand side. Click the device you're interested in and then click on the "SMS" tab:
 
