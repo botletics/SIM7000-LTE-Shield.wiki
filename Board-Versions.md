@@ -62,4 +62,4 @@ Based on your needs you may want to choose one or the other!
 ## Additional Notes
 You can order any of the above versions [on my website](https://www.botletics.com/products/lte-shield).
 
-NOTE: This tutorial is meant to be supplementary information only and I leave it up to you to make the final decision on which version to order. I am not liable for any operation failure resulting in selecting an incorrect module and you are fully responsible for researching if this module will work for you! That being said, I do offer prompt technical support and try my best to resolve any issues!
+NOTE: This tutorial is meant to be supplementary information only and I leave it up to you to make the final decision on which version to order. I am not liable for any operation failure resulting in selecting an incorrect module and you are fully responsible for researching if this module will work for you! That being said, I do offer prompt technical support and try my best to resolve any issues. I can also pretty much guarantee that the SIM7000A version will work in the United States because it works on both AT&T and Verizon CAT-M1 networks flawlessly!
