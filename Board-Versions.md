@@ -22,14 +22,14 @@ It should be noted that the SIM7000A version only supports LTE CAT-M1 and NB-IoT
 ## LTE CAT-M1 vs NB-IoT
 There are inherent differences between the two types. I am not going to write an essay about what those differences are and I don't claim to be an expert on them but here is what I understand:
 
-LTE CAT-M1:
+**LTE CAT-M1:**
 - Uses the existing LTE infrastructure so it's easier for carriers to implement
 - Uses less bandwidth and therefore less power than traditional LTE CAT-1, 3, 4, 6, etc.
 - Has transfer speeds of about 3x that of NB-IoT
 - Has great mobility and supports hand-over and therefore is suitable for asset tracking, fleet management, etc.
 - Can support VoLTE (voice over LTE), unlike NB-IoT. However, this has yet to be implemented in the SIM7000 module
 
-NB-IoT:
+**NB-IoT:**
 - Uses less power than CAT-M1 while sleeping, great for transmitting once in a while
 - Also uses less bandwidth for very minimal data transmission
 - Great building wall penetration
