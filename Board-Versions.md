@@ -26,7 +26,7 @@ LTE CAT-M1:
 - Uses the existing LTE infrastructure so it's easier for carriers to implement
 - Uses less bandwidth and therefore less power than traditional LTE CAT-1, 3, 4, 6, etc.
 - Has transfer speeds of about 3x that of NB-IoT
-- Has great mobility and can switch from cell site to site easily so is suitable for asset tracking, fleet management, etc.
+- Has great mobility and supports hand-over and therefore is suitable for asset tracking, fleet management, etc.
 - Can support VoLTE (voice over LTE), unlike NB-IoT. However, this has yet to be implemented in the SIM7000 module
 
 NB-IoT:
