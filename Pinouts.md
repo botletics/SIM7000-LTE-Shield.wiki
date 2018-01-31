@@ -5,7 +5,7 @@
 ## Pinouts
 The LTE Shield simply connects to the Arduino's (host board) pins and allows it to communicate with the SIM7000 module and temperature sensor and is compatible with the Arduino Uno, Mega, and Leonardo and most other 5V microcontroller boards available if used as a standalone module (not as a "shield"). You can view the full schematic [here](https://github.com/botletics/NB-IoT-Shield/tree/master/Schematics) but the pinouts are shown below:
 
-[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/LTE%20Shield%20Pinouts%20v4.JPG]]
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000%20Shield%20Pinouts%20v5.PNG]]
 
 **Note:** In the beta version (units sold before Indiegogo campaign) there was no option of logic voltage selection and therefore the extra header was permanently tied to 5V (which includes the temperature sensor and voltage translator).
 
