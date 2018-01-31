@@ -11,7 +11,7 @@ Generally speaking the suffix denotes the region. For example, "A" for "American
 
 _Photo credit: Map above is from en.wikipedia.org_
 
-So generally speaking, if you live in Australia you would pick the SIM7000C; if you live in Greenland you would choose the SIM7000A; and if you live in Norway or Russia you would select the SIM7000E. However, you should also make sure that you have LTE CAT-M1 coverage in your area by checking with the operators in your area:
+So generally speaking, if you live in Australia you would pick the SIM7000C; if you live in Greenland you would choose the SIM7000A; and if you live in Norway or Russia you would select the SIM7000E. However, you should also make sure that you have LTE CAT-M1 coverage in your area by checking with the operators in your area. The following map shows some major operators that support CAT-M1 or NB-IoT or both, as of June 2017:
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/CAT-M_NB_Operator%20Map.jpg]]
 
