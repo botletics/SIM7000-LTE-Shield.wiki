@@ -68,7 +68,7 @@ The antenna also has 3M adhesive on the back if in case you want to stick it ont
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Antenna%20Back.jpg]]
 
 ## LED's
-- **Done Charging LED** - This green LED lights up when you power the shield. Normally it will be solidly on, indicating that the voltage being supplied to the module is around 4.2V. If you don't have the battery plugged in you might see this LED start flashing. This is because it's meant to charge a LiPo battery and if it's not there, the voltage dipping because of current draw spikes from the cellular module can trick it into thinking that the battery is not fully-charged. This is by no means a matter of concern unless the module starts rebooting, in which case you'll want to attach a LiPo battery.
+- **Done Charging LED** - This green LED lights up if the battery if fully-charged, or in the case where you don't have a battery connected, is normally on when you power the shield. This LED indicates that the voltage being supplied to the module is around 4.2V. If you don't have the battery plugged in you might see this LED start flashing, especially during data transmission. This is because it's meant to charge a LiPo battery and if it's not there, the voltage dipping because of current draw spikes from the cellular module can trick it into thinking that the battery is not fully-charged. This is by no means a matter of concern unless the module starts rebooting, in which case you'll want to attach a LiPo battery. In fact, it's actually quite cool because you can see when the module is drawing more current!
 
 [[]]
 
