@@ -17,7 +17,7 @@ So generally speaking, if you live in Australia you would pick the SIM7000C; if 
 - SIM7000C: FDD-LTE **B1/B3/B5/B8**
 - SIM7000E: Tri-Band FDD-LTE **B3/B8/B20**
 
-It should be noted that the SIM7000A version only supports 4G, whereas SIM7000C and SIM7000E are backward-compatible with 2.5G (EDGE) and 2G (GSM/GPRS).
+It should be noted that the SIM7000A version only supports LTE CAT-M1 and NB-IoT, whereas SIM7000C and SIM7000E are backward-compatible with 2.5G (EDGE) and 2G (GSM/GPRS), although this mode is still being tested by users in Europe and Asia.
 
 
 ## Country-Specific Bands
