@@ -39,6 +39,6 @@ NB-IoT:
 Based on your needs you may want to choose one or the other! Not all countries support NB-IoT so you should investigate whether your country has it or not since I'm not aware of any "magic map" that shows exact coverage since many carriers are in the process of implementing it and it's rapidly changing. For example, in the United States T-Mobile announced that it will launch NB-IoT nation-wide sometime in 2018.
 
 ## Additional Notes
-You can order any of the above versions [on my website](https://www.botletics.com/products/lte-shield).
+You can order any of the above versions [on my website](https://www.botletics.com/products/sim7000-shield).
 
 NOTE: This tutorial is meant to be supplementary information only and I leave it up to you to make the final decision on which version to order. I am not liable for any operation failure resulting in selecting an incorrect module and you are fully responsible for researching if this module will work for you! That being said, I do offer prompt technical support and try my best to resolve any issues. I can also pretty much guarantee that the SIM7000A version will work in the United States right away with my example code because it has worked on both AT&T and Verizon CAT-M1 networks flawlessly!
