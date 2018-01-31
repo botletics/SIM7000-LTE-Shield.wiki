@@ -34,7 +34,9 @@ Now to find which bands are widely used in your country you can use [this online
 This table lists the major bands that are used and clicking on each one brings up more info on which regions and which carriers use that band. For example, AT&T uses B2.
 
 ## Picking your Module!
-Now in order to choose the correct module variant you should check which carrier you will plan on using and see what band they use in your country. From there, see which SIM7000 variant supports those bands. For example, in the United States AT&T uses band B2 so the SIM7000A will work just fine! However, Malaysia uses B3 and B7 so the SIM7000C would be more appropriate (supports B3), whereas in Russia the SIM7000E would be more suitable because they use B3/B7/B20.
+Now in order to choose the correct module variant you should check which carrier you will plan on using and see what band they use in your country. From there, see which SIM7000 variant supports those bands. For example, in the United States AT&T uses band B2 so the SIM7000A should work just fine! However, Malaysia uses B3 and B7 so the SIM7000C would be more appropriate (supports B3), whereas in Russia the SIM7000E would be more suitable because they use B3/B7/B20.
+
+**Note that this is just traditional LTE though, so you have to further investigate if LTE CAT-M is supported in your area to be sure it will work!**
 
 ## NB-IoT Support
 Not all countries support NB-IoT so you should investigate whether your country has it or not since I'm not aware of any "magic map" that shows exact coverage since many carriers are in the process of implementing it and it's rapidly changing. For example, in the United States NB-IoT is expected to be fully deployed sometime in 2018 so for now we have to stick to LTE CAT-M1 alone.
