@@ -11,7 +11,7 @@ Generally speaking the suffix denotes the region. For example, "A" for "American
 
 _Photo credit: Map above is from en.wikipedia.org_
 
-So generally speaking, if you live in Australia you would pick the SIM7000C; if you live in Greenland you would choose the SIM7000A; and if you live in Norway or Russia you would select the SIM7000E. However, you should also make sure that you have LTE CAT-M1 coverage in your area by checking with the operators in your area. The following map shows some major operators that support CAT-M1 or NB-IoT or both, as of June 2017:
+So generally speaking, if you live in Australia you would pick the SIM7000C; if you live in Canada you would choose the SIM7000A; and if you live in the Netherlands you would select the SIM7000E. However, you should further also make sure that you have LTE CAT-M1 or NB-IoT coverage in your area by checking with the operators in your area because the SIM7000 does not operate on traditional LTE. The following map shows some major operators that support CAT-M1 or NB-IoT or both, as of June 2017:
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/CAT-M_NB_Operator%20Map.jpg]]
 
@@ -38,9 +38,6 @@ Now in order to choose the correct module variant you should check which carrier
 
 **Note that this is just traditional LTE though, so you have to further investigate if LTE CAT-M is supported in your area to be sure it will work!**
 
-## NB-IoT Support
-Not all countries support NB-IoT so you should investigate whether your country has it or not since I'm not aware of any "magic map" that shows exact coverage since many carriers are in the process of implementing it and it's rapidly changing. For example, in the United States NB-IoT is expected to be fully deployed sometime in 2018 so for now we have to stick to LTE CAT-M1 alone.
-
 ## LTE CAT-M1 vs NB-IoT
 There are inherent differences between the two types. I am not going to write an essay about what those differences are and I don't claim to be an expert on them but here is what I understand:
 
@@ -57,7 +54,7 @@ NB-IoT:
 - Great for stationary equipment but not good for things like long-distance GPS tracking, etc.
 - Has latency time that can vary up to 10s
 
-Based on your needs you may want to choose one or the other!
+Based on your needs you may want to choose one or the other! Not all countries support NB-IoT so you should investigate whether your country has it or not since I'm not aware of any "magic map" that shows exact coverage since many carriers are in the process of implementing it and it's rapidly changing. For example, in the United States T-Mobile announced that it will launch NB-IoT nation-wide sometime in 2018.
 
 ## Additional Notes
 You can order any of the above versions [on my website](https://www.botletics.com/products/lte-shield).
