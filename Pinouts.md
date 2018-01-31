@@ -1,9 +1,13 @@
+**NOTE:** The newest version (revision v5) will have LiPo battery support. There were reports from European users that the SIM7000E would keep rebooting due to high GSM current draw for some SIM cards. This issue will be fixed by providing a JST connector for a LiPo battery (500mAH capacity or greater). SIM7000A users can simply use the shield without a battery since the SIM7000A doesn't support GSM, or if you know you will not need GSM but are using the SIM7000C or SIM7000E versions you can also leave out the battery.
+
+***
+
 ## Pinouts
 The LTE Shield simply connects to the Arduino's (host board) pins and allows it to communicate with the SIM7000 module and temperature sensor and is compatible with the Arduino Uno, Mega, and Leonardo and most other 5V microcontroller boards available if used as a standalone module (not as a "shield"). You can view the full schematic [here](https://github.com/botletics/NB-IoT-Shield/tree/master/Schematics) but the pinouts are shown below:
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/LTE%20Shield%20Pinouts%20v4.JPG]]
 
-**Note:** In the beta version there was no option of logic voltage selection and therefore the extra header was permanently tied to 5V (which includes the temperature sensor and voltage translator).
+**Note:** In the beta version (units sold before Indiegogo campaign) there was no option of logic voltage selection and therefore the extra header was permanently tied to 5V (which includes the temperature sensor and voltage translator).
 
 The complete setup needed to get this shield to work properly should look something like the picture below, with a SIM card and antenna connected:
 
