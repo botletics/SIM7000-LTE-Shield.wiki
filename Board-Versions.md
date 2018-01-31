@@ -23,8 +23,7 @@ Moreover, these modules are catered to their respective regions in terms of the 
 - SIM7000C: FDD-LTE **B1/B3/B5/B8**
 - SIM7000E: Tri-Band FDD-LTE **B3/B8/B20**
 
-It should be noted that the SIM7000A version only supports LTE CAT-M1 and NB-IoT, whereas SIM7000C and SIM7000E are backward-compatible with 2.5G (EDGE) and 2G (GSM/GPRS), although this mode is still being tested by users in Europe and Asia.
-
+It should be noted that the SIM7000A version only supports LTE CAT-M1 and NB-IoT, whereas SIM7000C and SIM7000E are backward-compatible with 2.5G (EDGE) and 2G (GSM/GPRS), although this mode is still being tested by users in Europe and Asia. If you are buying this shield you're probably only using CAT-M1 or NB-IoT anyway. I am planning on launching another shield soon that supports traditional LTE and audio.
 
 ## Country-Specific Bands
 Now to find which bands are widely used in your country you can use [this online tool](https://www.frequencycheck.com/countries) by selecting (or searching for) your country. Next, what we are interested in is the "LTE" section of the page. For example, the following image shows the LTE table that appears for the United States:
@@ -46,6 +45,7 @@ LTE CAT-M1:
 - Uses less bandwidth and therefore less power than traditional LTE CAT-1, 3, 4, 6, etc.
 - Has transfer speeds of about 3x that of NB-IoT
 - Has great mobility and can switch from cell site to site easily so is suitable for asset tracking, fleet management, etc.
+- Can support VoLTE (voice over LTE), unlike NB-IoT. However, this has yet to be implemented in the SIM7000 module
 
 NB-IoT:
 - Uses less power than CAT-M1 while sleeping, great for transmitting once in a while
