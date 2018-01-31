@@ -33,6 +33,10 @@ Note that if you are using hardware serial (like if you are externally wiring th
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Network%20Info.JPG]]
 
+- If you have a LiPo battery connected you can also check the voltage and fill percentage of the battery with the command "b". Note that if there is no battery it will always read around 4200mV and say the battery is at 100%:
+
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/FONAtest%20Batt%20Example.PNG]]
+
 - To enable GPRS or 4G, enter "G" to enable GPRS. This sets the APN and is crucial for getting your device connected to the web! If you see "ERROR" try turning GPRS off by using "g" then try again. If this command was successful you should see the NET LED start to blink more rapidly.
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Enable%20GPRS.JPG]]
