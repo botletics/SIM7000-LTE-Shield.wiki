@@ -1,4 +1,4 @@
-**NOTE:** The newest version (revision v5) will have LiPo battery support. There were reports from European users that the SIM7000E would keep rebooting due to high GSM current draw for some SIM cards. This issue will be fixed by providing a JST connector for a LiPo battery (500mAH capacity or greater). SIM7000A users can simply use the shield without a battery since the SIM7000A doesn't support GSM, or if you know you will not need GSM but are using the SIM7000C or SIM7000E versions you can also leave out the battery.
+**NOTE:** The newest version (revision v5) will have LiPo battery support. There were reports from European users that the SIM7000E would keep rebooting due to high GSM current draw for some SIM cards. This issue is fixed by providing a JST connector for a LiPo battery (500mAH capacity or greater). SIM7000A users can simply use the shield without a battery since the SIM7000A doesn't support GSM anyway, or if you know you will not need GSM but are using the SIM7000C or SIM7000E versions you can also leave out the battery.
 
 ***
 
