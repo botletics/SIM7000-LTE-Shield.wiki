@@ -18,8 +18,10 @@ The LTE Shield is powered by the 5V rail on the Arduino (or externally). This me
 - **GND** - Common ground for all logic and power
 - **3.3V** - 3.3V from the Arduino's regulator. Use this just as you would on the Arduino!
 - **5V** - This 5V from the Arduino is used to power the SIM7000 and is the logic voltage for the I2C and level shifting. Note that if you use the LTE module as a standalone module you can power it via this pin with 4-6V. Also note that if you use a 3.3V host board you won't be able to power the shield unless you can tie the 5V power rail from the USB of the host board to the 5V pin on the shield.
-- **EN** - This is the 3.6V regulator's enable pin which controls the power to the SIM7000 module. This pin is normally pulled high to 5V via a pull-up resistor but you can choose to pull it low with a digital pin to cut off power to the module and the regulator, which saves a lot of energy for low-power applications! Note that this pin is NOT normally connected on the Arduino so if you want to use it you need to connect it to a digital pin with a jumper wire. Additionally, you can cut the normally-closed "EN" jumper to disconnect the pull-up resistor and simply pull the EN pin high or low with an Arduino digital pin. This eliminates the parasitic current (about 33uA) that would otherwise flow through the pull-up resistor when the EN pin is pulled low. However, please note that in this configuration the SIM7000 will not power on until you set the EN pin high!
+- **VBAT** - This grants access to the LiPo battery voltage and is normally not connected to anything on the Arduino so you are free to use it as you wish! It's also the same as the input voltage of the SIM7000 module. If you're thinking about measuring and monitoring this voltage, check out the "b" command in the [demo tutorial](https://github.com/botletics/SIM7000-LTE-Shield/wiki/LTE-Shield-Demo) which measures the voltage and displays the battery percentage!
 - **VIN** - This pin is simply connected to the VIN pin on the Arduino. You can power the Arduino as you normally would with 7-12V on this pin.
+
+- **For revision v4 (beta version) only:** **EN** - This is the 3.6V regulator's enable pin which controls the power to the SIM7000 module. This pin is normally pulled high to 5V via a pull-up resistor but you can choose to pull it low with a digital pin to cut off power to the module and the regulator, which saves a lot of energy for low-power applications! Note that this pin is NOT normally connected on the Arduino so if you want to use it you need to connect it to a digital pin with a jumper wire. Additionally, you can cut the normally-closed "EN" jumper to disconnect the pull-up resistor and simply pull the EN pin high or low with an Arduino digital pin. This eliminates the parasitic current (about 33uA) that would otherwise flow through the pull-up resistor when the EN pin is pulled low. However, please note that in this configuration the SIM7000 will not power on until you set the EN pin high!
 
 Here's a picture of what the setup might look like powering the Arduino and LTE shield via the USB cable:
 
@@ -50,17 +52,8 @@ Software serial is used in place of hardware serial for cases in which there is 
 ## Hardware Serial Note
 If you are using hardware serial you will need to wire up TX and RX of the hardware serial port on the microcontroller to the RX/TX pins on the shield (D11/D10). On Arduino Leonardo the hardware serial port is pins 0 and 1 and therefore you will have to wire up the shield externally. Also, if the microcontroller has multiple hardware serial ports, please keep them straight! For example, using the Arduino Leonardo "Serial" is reserved for the USB interface (serial monitor) whereas you should use "Serial1" for the actual communication with the shield. So use "Serial" to print out your debug messages but use "Serial1" for executing AT commands, etc.
 
-## Voice & Audio
-**NOTE:** Voice support is still under development and I am communicating with SIMCom engineers about this. Stay tuned for more updates on this! I'm also developing a completely separate shield for high-speed LTE that will include audio!
-
-The other shield will include voice and audio support so you can call a friend (or your own phone if you're like me) from your Arduino! On the board there is a four-pin header split up into two sections: two pins for the microphone and two pins for the speaker.
-
-[[]]
-
-- **Microphone** - The shield kit includes an electret microphone which can be soldered directly to the "MIC-" and "MIC+" pins on the shield (the polarity/orientation does not matter). Use this to capture your beautiful voice over the cell towers!
-- **Speaker** - You can use just about any small 8-Ohm speaker or a headset or pair of earbuds with two 16-Ohm speakers in parallel (8-Ohms total). Perhaps the quickest and easiest option is to get a pair of old earbuds or headphones, cut the audio jack off, and strip the two wires and solder them directly to the shield. The audio codec is capable of directly driving an 8-Ohm speaker up to about 0.4 Watts. Perhaps a better solution for those of a more refined palate is to get a 4-pole audio jack, solder the four wires to the LTE shield, then plug a headset with built-in microphone into the audio jack. (For headsets and earbuds polarity usually doesn't matter) However, do what suits you best; you can always use a speaker with a built-in amplifier if you're too manly for making phone calls with earbuds!
-
 ## Connectors
+- **JST Battery Connector** - This connector is meant for standard single-cell, 3.7V LiPo batteries with a JST connector, like the ones found at Sparkfun and Adafruit. The battery is used to prevent the module from rebooting under high-current modes like 2G and 2.5G where the module might constantly reboot due to voltage drops from the current spikes. For SIM7000A users this is not needed since the rebooting only occurs with GSM (which the SIM7000A module does not support anyway). However, for the SIM7000C and SIM7000E versions it is a good idea to use a LiPo battery of at least 500mAH capacity (1AH or more is ideal) to prevent this issue, especially if GSM will be used. However, if only LTE CAT-M1 or NB-IoT is used then it is possible to avoid using a LiPo battery by setting the proper AT commands so that the module only operates in CAT-M1 or NB-IoT modes, for example.
 - **Micro USB** - The micro USB connector is for communication and debugging for the SIM7000 module.
 - **SIM Card Holder** - This SIM card holder accepts micro SIM cards only! Most SIM cards come in a standard SIM size but also allow you to break out a smaller size. Break out the intermediate size (you should still have a "nano" size inside the "micro" one you're using). Insert the SIM card into the holder as shown below while the Arduino is off, trying not to touch the metal connections with your fingers!
 
@@ -75,7 +68,10 @@ The antenna also has 3M adhesive on the back if in case you want to stick it ont
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Antenna%20Back.jpg]]
 
 ## LED's
-The LTE Shield has two LED's for the SIM7000 module:
+- **Done Charging LED** - This green LED lights up when you power the shield. Normally it will be solidly on, indicating that the voltage being supplied to the module is around 4.2V. If you don't have the battery plugged in you might see this LED start flashing. This is because it's meant to charge a LiPo battery and if it's not there, the voltage dipping because of current draw spikes from the cellular module can trick it into thinking that the battery is not fully-charged. This is by no means a matter of concern unless the module starts rebooting, in which case you'll want to attach a LiPo battery.
+
+[[]]
+
 - **SIM7000 Power** - This green LED (labeled "PWR") indicates the power state of the SIM7000 module. Just because this LED is off doesn't mean that the module doesn't have power, because you can command the SIM7000 to shut down. If you want to disable this LED you can cut the jumper trace next to it on the board using a razor blade.
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/PWR%20LED%20Closeup.jpg]]
@@ -83,3 +79,13 @@ The LTE Shield has two LED's for the SIM7000 module:
 - **Network Status** - This blue LED indicates the cellular network connection status. Per the SIM7000 Hardware Design Document, 64ms ON/800ms OFF indicates no connection, 64ms ON/3000ms OFF indicates registered to network, 64ms ON/300ms OFF indicates transmission of data, and OFF indicates power-off or power-saving mode. If you really don't want this LED (maybe for power-saving reasons) you can disable it with "AT+CNETLIGHT=0" or re-enable it with "AT+CNETLIGHT=1".
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/NET%20LED%20Closeup.jpg]]
+
+## Voice & Audio
+**NOTE:** Voice support is still under development and I am communicating with SIMCom engineers about this. Stay tuned for more updates on this! I'm also developing a completely separate shield for high-speed LTE that will include audio!
+
+The other shield will include voice and audio support so you can call a friend (or your own phone if you're like me) from your Arduino! On the board there is a four-pin header split up into two sections: two pins for the microphone and two pins for the speaker.
+
+[[]]
+
+- **Microphone** - The shield kit includes an electret microphone which can be soldered directly to the "MIC-" and "MIC+" pins on the shield (the polarity/orientation does not matter). Use this to capture your beautiful voice over the cell towers!
+- **Speaker** - You can use just about any small 8-Ohm speaker or a headset or pair of earbuds with two 16-Ohm speakers in parallel (8-Ohms total). Perhaps the quickest and easiest option is to get a pair of old earbuds or headphones, cut the audio jack off, and strip the two wires and solder them directly to the shield. The audio codec is capable of directly driving an 8-Ohm speaker up to about 0.4 Watts. Perhaps a better solution for those of a more refined palate is to get a 4-pole audio jack, solder the four wires to the LTE shield, then plug a headset with built-in microphone into the audio jack. (For headsets and earbuds polarity usually doesn't matter) However, do what suits you best; you can always use a speaker with a built-in amplifier if you're too manly for making phone calls with earbuds!
