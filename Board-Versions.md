@@ -38,8 +38,26 @@ Now in order to choose the correct module variant you should check which carrier
 
 ## NB-IoT Support
 Not all countries support NB-IoT so you should investigate whether your country has it or not since I'm not aware of any "magic map" that shows exact coverage since many carriers are in the process of implementing it and it's rapidly changing. For example, in the United States NB-IoT is expected to be fully deployed sometime in 2018 so for now we have to stick to LTE CAT-M1 alone.
- 
 
+## LTE CAT-M1 vs NB-IoT
+There are inherent differences between the two types. I am not going to write an essay about what those differences are and I don't claim to be an expert on them but here is what I understand:
+
+LTE CAT-M1:
+- Uses the existing LTE infrastructure so it's easier for carriers to implement
+- Uses less bandwidth and therefore less power than traditional LTE CAT-1, 3, 4, 6, etc.
+- Has transfer speeds of about 3x that of NB-IoT
+- Has great mobility and can switch from cell site to site easily so is suitable for asset tracking, fleet management, etc.
+
+NB-IoT:
+- Uses less power than CAT-M1 while sleeping, great for transmitting once in a while
+- Also uses less bandwidth for very minimal data transmission
+- Great building wall penetration
+- Great for stationary equipment but not good for things like long-distance GPS tracking, etc.
+- Has latency time that can vary up to 10s
+
+Based on your needs you may want to choose one or the other!
+
+## Additional Notes
 You can order any of the above versions [on my website](https://www.botletics.com/products/lte-shield).
 
-NOTE: This section is meant to be supplementary information only and I leave it up to you to make the final decision on which version to order. I am not liable for any operation failure resulting in selecting an incorrect module and you are fully responsible for researching what works best for you!
+NOTE: This tutorial is meant to be supplementary information only and I leave it up to you to make the final decision on which version to order. I am not liable for any operation failure resulting in selecting an incorrect module and you are fully responsible for researching if this module will work for you! That being said, I do offer prompt technical support and try my best to resolve any issues!
