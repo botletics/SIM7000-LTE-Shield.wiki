@@ -3,7 +3,7 @@ Here is a list of commonly-asked questions and issues:
 ## General Questions
 **_Q: What boards is this shield compatible with?_**
 
-A: This shield is directly compatible with 5V Arduino boards that have the standard Arduino header configuration and software serial RX support on pin 10. This includes Arduino Uno, Mega, and Leonardo. However, feel free to manually wire up the board instead of using it as a "shield" (in the sense of the term) to make use of the additional hardware serial ports on many Arduino boards including Arduino Mega, Due, Zero, and many more. This will allow you to use a higher baud rate (115200) without changing the default baud of the SIM7000 module. Please refer to the [inout documentation](https://github.com/botletics/SIM7000-LTE-Shield/wiki/Pinouts)
+A: This shield is directly compatible with 5V Arduino boards that have the standard Arduino header configuration and software serial RX support on pin 10. This includes Arduino Uno, Mega, and Leonardo. However, feel free to manually wire up the board instead of using it as a "shield" (in the sense of the term) to make use of the additional hardware serial ports on many Arduino boards including Arduino Mega, Due, Zero, and many more. This will allow you to use a higher baud rate (115200) without changing the default baud of the SIM7000 module. Please refer to the [pinout documentation](https://github.com/botletics/SIM7000-LTE-Shield/wiki/Pinouts)
 
 **_Q: Does this shield work with Raspberry Pi?_**
 
@@ -11,25 +11,29 @@ A: Certainly! You just have to wire it up externally and I've included [full doc
 
 **_Q: I live in XXXXXXXXXX. Which version should I choose?_**
 
-A: There are three versions of the shield and it's important that you select the right one! For help on how to check which LTE bands are used in your country and how to select the appropriate shield version, please visit this [Github wiki page](https://github.com/botletics/SIM7000-LTE-Shield/wiki/Board-Versions).
+A: There are three versions of the shield and it's important that you select the right one! For help on this please visit this [Github wiki page](https://github.com/botletics/SIM7000-LTE-Shield/wiki/Board-Versions). Note that this shield does *not* work on traditional LTE like CAT-1, 3, 5, 6, etc., so make sure you have CAT-M1 or NB-IoT in your area, or in the case of SIM7000C and SIM7000E, you can also use 2G or 2.5G fallback.
 
 **_Q: Does the SIM7000 shield have audio support?_**
 
 A: Unfortunately, no, this shield doesn't currently have audio support. However, I'm planning on making a new high-speed LTE shield right after this one that does have audio so stay tuned! Also, voice over LTE (VoLTE) seems to be under development by SIMCom engineers.
 
+**_Q: Do I need a LiPo battery for my shield?_**
+
+A: SIM7000A shields run perfectly fine without a LiPo battery and the battery was really only introduced so that the SIM7000C and SIM7000E shields can operate on GSM which draws a lot of power (about 4-5 times more than CAT-M1). However, SIM7000A doesn't support GSM so you shouldn't run into any issues. So bottom line, if you're a SIM7000A user you can disregard the battery and just power up the Arduino and everything should run just fine, but if you're using the SIM7000C or SIM7000E version it would be best to get use a LiPo battery. However, if you're not using GSM it can be circumvented via AT commands to make it only operate on CAT-M and NB-IoT modes.
+
 ## Troubleshooting
 
-**_Q: My shield isn't turning on when I power my Arduino. What's going on?_**
+**_Q: The SIM7000 power LED isn't turning on when I power my Arduino. Is that normal?_**
 
-A: This is perfectly normal! The shield only turns on when the PWRKEY pin (pin D6 on the Arduino) is pulsed LOW. This is taken care of in the example sketches I provide, so after you upload and run the code the shield should turn on shortly thereafter! If the green power LED on the shield doesn't turn on shortly after running the example sketch, see the next section. The shield must be on in order for the Arduino to find and communicate with it!
+A: This is perfectly normal! The power LED only turns on when the PWRKEY pin is pulsed LOW. This is taken care of in the example sketches I provide, so after you upload and run the code the shield should turn on shortly thereafter! If the LED on the shield doesn't turn on shortly after running the example sketch, see the next section. The shield must be on in order for the Arduino to find and communicate with it!
 
 **_Q: The shield still isn't turning on, even after running the example sketch._**
 
-A: It might be that the physical connection between the stacking female headers and the Arduino headers isn't very secure. To debug the problem, try using a male-to-male jumper wire to temporarily connect pin D6 to GND for about half a second or so and see if the shield turns on. If it does, the physical connection of the headers might be an issue. To remedy this, tin the stacking female header contacts (mainly 5V/GND, D6, D10, and D11 pins) with a small amount of solder to make the connection more secure and see if that helps.
+A: In rare cases the physical connection between the stacking female headers and the Arduino headers may not be entirely secure. To debug the problem, try using a male-to-male jumper wire to temporarily connect the PWRKEY pin to GND for less than half a second or so and see if the shield turns on. If it does, the physical connection of the headers might be an issue. To remedy this, tin the stacking female header contacts (mainly 5V/GND, TX/RX, and PWRKEY pin) with a small amount of solder to make the connection more secure and see if that helps.
 
-**_Q: The shield always measures about 3600mV regardless of my battery level. Why is that?_**
+**_Q: The shield always measures about 3600mV (or 4200 for v5 shields) regardless of my battery level. Why is that?_**
 
-A: The SIM7000 module operates on a regulated 3.6V and therefore the supply voltage it measures will always be around 3600mV. If you need to measure the battery level itself, I would suggest using the Arduino to measure that.
+A: If you don't have a battery connected to the shield The SIM7000 module will operate on a fixed voltage and therefore the supply voltage it measures will always be around the same value.
 
 **_Q: My shield isn't connecting to the network with a SIM card is inserted. How do I fix this?_**
 
