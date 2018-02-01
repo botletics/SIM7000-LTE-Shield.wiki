@@ -40,5 +40,8 @@ You can choose to set the preferred mode of operation to LTE CAT-M only, NB-IoT 
 ### Set Band Preference
 You probably won't have to use this, but for power users you can customize the band preference with the "AT+CNBP=<mode>,<lte_mode>" command.
 
+### Config CAT-M or NB-IoT Band
+You can also lock in the operating bands of the module with "AT+CBANDCFG"
+
 ### Check Network System Mode
 It might be helpful to check the current system mode (GSM/EGPRS/CAT-M1/NB-IoT) using the "AT+CNSMOD?" command.
