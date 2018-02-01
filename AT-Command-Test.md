@@ -21,6 +21,7 @@ When you type the commands it should look something like this:
 The asterisks (***) indicate debug text and arrows (-->) indicate AT commands being sent to the module. Everything else is responses from the module.
 
 ## Potentially Useful AT Commands
+You should always check the [AT command manual](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/SIM7000%20Documentation/SIM7000%20Series_AT%20Command%20Manual_V1.02.pdf) for more info about the following AT commands! This is by no means a comprehensive list and I've just listed some potentially-useful ones.
 
 ### Factory Reset
 If you happen to do something super weird and can't remember the configuration it was in before, you can use the command "AT&F0" to factory reset the module and save yourself from impending doom.
@@ -41,7 +42,7 @@ You can choose to set the preferred mode of operation to LTE CAT-M only, NB-IoT 
 You probably won't have to use this, but for power users you can customize the band preference with the "AT+CNBP=<mode>,<lte_mode>" command.
 
 ### Config CAT-M or NB-IoT Band
-You can also lock in the operating bands of the module with "AT+CBANDCFG"
+You can also lock in the operating bands of the module with "AT+CBANDCFG" command.
 
 ### Check Network System Mode
 It might be helpful to check the current system mode (GSM/EGPRS/CAT-M1/NB-IoT) using the "AT+CNSMOD?" command.
