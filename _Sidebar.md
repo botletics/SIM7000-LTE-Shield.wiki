@@ -25,4 +25,4 @@
 # Other
 [[FAQ]]
 
-[[Success Stories!]]
+[[Success Stories]]
