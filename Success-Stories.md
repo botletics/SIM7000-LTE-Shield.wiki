@@ -2,7 +2,7 @@ For those of you who would like to know where the shield is tested to work, chec
 
 ## SIM7000A
 ### Successes
-- So far it has worked all over the entire United States with the Hologram SIM card that comes with the shield. I have tested it on Verizon and AT&T LTE CAT-M1 networks. Also tested by Hologram.io developers
+- So far it has worked all over the United States with the Hologram SIM card that comes with the shield. I have tested it on Verizon and AT&T LTE CAT-M1 networks. Also tested by Hologram.io developers
 - I can't wait to test it on the T-Mobile NB-IoT network that's launching this year!
 
 ### Failures
