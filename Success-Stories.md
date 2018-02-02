@@ -3,6 +3,7 @@ For those of you who would like to know where the shield is tested to work, chec
 ## SIM7000A Version
 ### Successes
 - So far it has worked all over the United States with the Hologram SIM card that comes with the shield. I have tested it on Verizon and AT&T LTE CAT-M1 networks. Also tested by Hologram.io developers
+- Canada on Bell LTE-M network: currently being tested
 - I can't wait to test it on the T-Mobile NB-IoT network that's launching this year!
 
 ### Failures
@@ -14,6 +15,7 @@ Note: the SIM7000C and E versions require a LiPo battery connection for GSM mode
 ### Successes
 - Works with the Vodafone NB-IoT SIM card and T-Mobile NB-IoT SIM card in the Netherlands with UDP IP data connectivity
 - Sends data via HTTP works in Sweden on GSM network
+- Singapore: Waiting on results
 
 ### Failures
 - So far no complaints!
@@ -22,6 +24,7 @@ Note: the SIM7000C and E versions require a LiPo battery connection for GSM mode
 ## SIM7000C Version
 ### Successes
 - No info yet
+- Hong Kong: waiting for results
 
 ### Failures
 - No info yet
