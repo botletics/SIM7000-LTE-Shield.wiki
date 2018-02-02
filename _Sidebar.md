@@ -20,6 +20,8 @@
 
 [[SIM7000 USB Drivers]]
 
+[[Updating Firmware]]
+
 [[Current Consumption]]
 
 # Other
