@@ -20,7 +20,7 @@ The first thing you need to do in the IoT_Example sketch is to define which prot
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/IoT%20Example%20Choose%20Protocol.PNG]]
 
-Doing this is crucial because this sets which blocks of code will run in the program. Later when you upload the program, feel free to try each method!
+Doing this is crucial because this sets which blocks of code will run in the program. Later when you upload the program, feel free to try each method! Note that there are two platforms used for MQTT: Adafruit IO (which I'll classify as proprietary) and CloudMQTT (which can be seamlessly expanded to most other non-proprietary MQTT protocols simply by changing the credentials)
 
 The next thing you need to do is make sure the right APN is set in the setup() function. By default it is set for the Hologram SIM card that comes with every shield kit, but if you're using a different SIM card please change the APN accordingly.
 
