@@ -62,12 +62,24 @@ Maybe you're a helicopter mom and want to track exactly where your teen is drivi
 ### MQTT Setup
 If you aren't using MQTT you can skip this step. However, if you are using MQTT then listen up! In this example we will be sending data to either [Adafruit IO](https://io.adafruit.com/) or [CloudMQTT](https://www.cloudmqtt.com/). As such, the obvious thing to do is to login or create an account on Adafruit IO or CloudMQTT or both.
 
+You'll also have to make sure to uncomment the "PROTOCOL_MQTT_AIO" line if you're using Adafruit IO and if you're using CloudMQTT then you should uncomment "PROTOCOL_MQTT_CLOUDMQTT" as described in a previous section.
+
 ### Adafruit IO
 In Adafruit IO you should then see a "View AIO Key" tab on the left hand menu. Click that and it will give you your username and key to use the example code.
 
 Now look near the top of the code and find the MQTT setup section. Change the gap-filler username and key to your own:
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/IoT%20Example%20MQTT%20Setup.PNG]]
+
+In the next section you will see a bunch of "feeds" being initialized for Adafruit IO. If you're using CloudMQTT then you don't have to worry about this:
+
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/IoT%20Example%20MQTT%20Publish%20Feeds.PNG]]
+
+These are essentially the MQTT "topics" that the device can publish to but since Adafruit wants to have their own deal it's not set up exactly the same as other MQTT brokers. Here we set up the actual names of the feeds as well as their corresponding names in the code. For example, the device can send info to the "latitude" feed but this feed is referred to as "feed_lat" in the code to make it distinct. In order for you to see the values appear in Adafruit IO, however, you must first create these feeds. You can do this in Adafruit IO by going to the "Feeds" tab and clicking the "Actions" dropdown menu then clicking "Create a new feed". Make sure that you name the feeds exactly how they appear in the code otherwise you will be staring at them wondering why the data isn't going through! After you create all the feeds it should look like this:
+
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Adafruit%20IO%20Feeds.PNG]]
+
+After uploading and running the code your device should send all the data to whichever platform you're using and you should see the values appear in real time under each feed!
 
 ### CloudMQTT
 In CloudMQTT you will see the server, username, password, and port:
@@ -78,16 +90,7 @@ Enter these values into the CloudMQTT setup section:
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/IoT%20Example%20CloudMQTT%20Setup.PNG]]
 
-### MQTT Feeds
-In the next section you will see a bunch of "feeds" being initialized:
-
-[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/IoT%20Example%20MQTT%20Publish%20Feeds.PNG]]
-
-These are essentially the MQTT "topics" that the device can publish to. For example, the device can send info to the "latitude" feed but this feed is referred to as "feed_lat" in the code to make it distinct. In order for you to see the values appear in Adafruit IO, however, you must first create these feeds. You can do this in Adafruit IO by going to the "Feeds" tab and clicking the "Actions" dropdown menu then clicking "Create a new feed". Make sure that you name the feeds exactly how they appear in the code otherwise you will be staring at them wondering why the data isn't going through! After you create all the feeds it should look like this:
-
-[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Adafruit%20IO%20Feeds.PNG]]
-
-If you're using MQTT with Adafruit IO then you should uncomment the "PROTOCOL_MQTT_AIO" line, and if you're using CloudMQTT then you should uncomment "PROTOCOL_MQTT_CLOUDMQTT" as described in the previous section. After uploading and running the code your device should send all the data to whichever platform you're using and you should see the values appear in real time under each feed! For CloudMQTT you have to go to the Websocket UI in order to see the values:
+Upload and run the Arduino sketch and for CloudMQTT you have to go to the Websocket UI in order to see the values:
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/CloudMQTT%20Websocket%20UI.PNG]]
 
