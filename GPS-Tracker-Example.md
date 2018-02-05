@@ -26,6 +26,13 @@ The next thing you need to do is make sure the right APN is set in the setup() f
 
 `fona.setGPRSNetworkSettings(F("hologram")); // For Hologram developer SIM card`
 
+## Sampling Rate
+In the sketch you will also see a line that sets a variable called "samplingRate". This defines how often you want the GPS tracker to send data to the cloud. For example, if you set "samplingRate" to 10 (default), the device will post data to the cloud, pause for 10s, then post again, etc. Note that if you only want the device to post once until you push the button again (maybe you're afraid you'll burn too much data lol?) then you can simply comment out the "samplingRate" line altogether.
+
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/IoT%20Example%20Sampling%20Rate.PNG]]
+
+Also notice that there's a "turnOffShield" variable which is actually commented out by default. This variable sets whether or not the SIM7000 turns off after posting data or remains completely on and active. Note that if you uncomment this line it will take a bit longer for it to get GPS location data than if it were left on. However, you might want to turn it off to save energy if your're not sampling very often and don't care about a little latency in readings.
+
 ## MQTT Stuff!
 ### MQTT Setup
 If you aren't using MQTT you can skip this step. However, if you are using MQTT then listen up! In this example we will be sending data to [Adafruit IO](https://io.adafruit.com/). As such, the obvious thing to do is to login or create an account on Adafruit IO. You should then see a "View AIO Key" tab on the left hand menu. Click that and it will give you your username and key to use the example code.
