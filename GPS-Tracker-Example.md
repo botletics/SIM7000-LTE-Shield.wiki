@@ -58,13 +58,25 @@ So how do you know it actually posted? At least for dweet it's super simple. Jus
 ## IoT Dashboards
 Maybe you're a helicopter mom and want to track exactly where your teen is driving to? No problem! Just follow [this GPS tracker tutorial](https://www.hackster.io/botletics/real-time-lte-arduino-gps-tracker-iot-dashboard-01d471) I made on how to use [freeboard.io]() and [thingsboard.io]() to create some killer-awesome dashboards in a jiffy!
 
-## MQTT Stuff!
+## MQTT Protocol
 ### MQTT Setup
-If you aren't using MQTT you can skip this step. However, if you are using MQTT then listen up! In this example we will be sending data to [Adafruit IO](https://io.adafruit.com/). As such, the obvious thing to do is to login or create an account on Adafruit IO. You should then see a "View AIO Key" tab on the left hand menu. Click that and it will give you your username and key to use the example code.
+If you aren't using MQTT you can skip this step. However, if you are using MQTT then listen up! In this example we will be sending data to either [Adafruit IO](https://io.adafruit.com/) or [CloudMQTT](https://www.cloudmqtt.com/). As such, the obvious thing to do is to login or create an account on Adafruit IO or CloudMQTT or both.
+
+### Adafruit IO
+In Adafruit IO you should then see a "View AIO Key" tab on the left hand menu. Click that and it will give you your username and key to use the example code.
 
 Now look near the top of the code and find the MQTT setup section. Change the gap-filler username and key to your own:
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/IoT%20Example%20MQTT%20Setup.PNG]]
+
+### CloudMQTT
+In CloudMQTT you will see the server, username, password, and port:
+
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/CloudMQTT%20Details%20Page.PNG]]
+
+Enter these values into the CloudMQTT setup section:
+
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/IoT%20Example%20CloudMQTT%20Setup.PNG]]
 
 ### MQTT Feeds
 In the next section you will see a bunch of "feeds" being initialized:
@@ -75,4 +87,8 @@ These are essentially the MQTT "topics" that the device can publish to. For exam
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Adafruit%20IO%20Feeds.PNG]]
 
-If you're using MQTT then you should uncomment the "PROTOCOL_MQTT" line described in the previous section. After uploading and running the code your device should send all the data to Adafruit IO and you should see the values appear in real time under each feed!
+If you're using MQTT with Adafruit IO then you should uncomment the "PROTOCOL_MQTT_AIO" line, and if you're using CloudMQTT then you should uncomment "PROTOCOL_MQTT_CLOUDMQTT" as described in the previous section. After uploading and running the code your device should send all the data to whichever platform you're using and you should see the values appear in real time under each feed! For CloudMQTT you have to go to the Websocket UI in order to see the values:
+
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/CloudMQTT%20Websocket%20UI.PNG]]
+
+Simply refresh the page to clear the values. Note that the latest values are on the bottom, not the top!
