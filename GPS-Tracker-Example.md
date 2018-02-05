@@ -18,11 +18,7 @@ MQTT is a slightly different animal; it's a much more "lightweight" protocol usi
 
 The first thing you need to do in the IoT_Example sketch is to define which protocol you want by un-commenting out the line for the desired protocol and leaving the other ones commented out:
 
-`// Uncomment *one* of the following protocols you want to use
-// to send data to the cloud! Leave the other commented out
-#define PROTOCOL_HTTP_GET
-//#define PROTOCOL_HTTP_POST
-//#define PROTOCOL_MQTT`
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/IoT%20Example%20Choose%20Protocol.PNG]]
 
 Doing this is crucial because this sets which blocks of code will run in the program.
 
@@ -36,25 +32,12 @@ If you aren't using MQTT you can skip this step. However, if you are using MQTT 
 
 Now look near the top of the code and find the MQTT setup section. Change the gap-filler username and key to your own:
 
-`/************************* MQTT SETUP *********************************/
-// MQTT setup (if you're using it, that is)
-#define AIO_SERVER      "io.adafruit.com"
-#define AIO_SERVERPORT  1883
-#define AIO_USERNAME    "YOUR_AIO_USERNAME"
-#define AIO_KEY         "YOUR_AIO_KEY"`
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/IoT%20Example%20MQTT%20Setup.PNG]]
 
 ### MQTT Feeds
 In the next section you will see a bunch of "feeds" being initialized:
 
-`// Setup feeds for publishing.
-// Notice MQTT paths for Adafruit IO follow the form: <username>/feeds/<feedname>
-Adafruit_MQTT_Publish feed_lat = Adafruit_MQTT_Publish(&mqtt, AIO_USERNAME "/feeds/latitude");
-Adafruit_MQTT_Publish feed_long = Adafruit_MQTT_Publish(&mqtt, AIO_USERNAME "/feeds/longitude");
-Adafruit_MQTT_Publish feed_speed = Adafruit_MQTT_Publish(&mqtt, AIO_USERNAME "/feeds/speed");
-Adafruit_MQTT_Publish feed_head = Adafruit_MQTT_Publish(&mqtt, AIO_USERNAME "/feeds/heading");
-Adafruit_MQTT_Publish feed_alt = Adafruit_MQTT_Publish(&mqtt, AIO_USERNAME "/feeds/altitude");
-Adafruit_MQTT_Publish feed_temp = Adafruit_MQTT_Publish(&mqtt, AIO_USERNAME "/feeds/temperature");
-Adafruit_MQTT_Publish feed_voltage = Adafruit_MQTT_Publish(&mqtt, AIO_USERNAME "/feeds/voltage");`
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/IoT%20Example%20MQTT%20Publish%20Feeds.PNG]]
 
 These are essentially the MQTT "topics" that the device can publish to. For example, the device can send info to the "latitude" feed but this feed is referred to as "feed_lat" in the code to make it distinct. In order for you to see the values appear in Adafruit IO, however, you must first create these feeds. You can do this in Adafruit IO by going to the "Feeds" tab and clicking the "Actions" dropdown menu then clicking "Create a new feed". Make sure that you name the feeds exactly how they appear in the code otherwise you will be staring at them wondering why the data isn't going through! After you create all the feeds it should look like this:
 
