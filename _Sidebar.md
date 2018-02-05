@@ -14,6 +14,8 @@
 
 [[LTE Shield Demo]]
 
+[[GPS Tracker Example]]
+
 [[SMS Messages]]
 
 [[AT Command Test]]
