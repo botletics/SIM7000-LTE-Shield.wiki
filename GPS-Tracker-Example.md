@@ -82,11 +82,11 @@ These are essentially the MQTT "topics" that the device can publish to but since
 After uploading and running the code your device should send all the data to whichever platform you're using and you should see the values appear in real time under each feed!
 
 ### CloudMQTT
-In CloudMQTT you will see the server, username, password, and port:
+In CloudMQTT you have to go to the "Details" tab where you will see the server, username, password, and port number:
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/CloudMQTT%20Details%20Page.PNG]]
 
-Enter these values into the CloudMQTT setup section:
+Enter these values in the CloudMQTT setup section:
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/IoT%20Example%20CloudMQTT%20Setup.PNG]]
 
