@@ -55,6 +55,9 @@ Using the POST method in the example code is very similar to GET except that now
 ### Testing if it Worked
 So how do you know it actually posted? At least for dweet it's super simple. Just go to "dweet.io/get/latest/dweet/for/{IMEI}" where you should fill in your device's IMEI number in the URL and you can find it printed during the initialization process near the beginning of the serial monitor when the code runs. If you see "{"this":"failed","with":404,"because":"we couldn't find this"}" then yea, it probably didn't work, but if you see "success" and a bunch of data, then good for you!
 
+## IoT Dashboards
+Maybe you're a helicopter mom and want to track exactly where your teen is driving to? No problem! Just follow [this GPS tracker tutorial](https://www.hackster.io/botletics/real-time-lte-arduino-gps-tracker-iot-dashboard-01d471) I made on how to use [freeboard.io]() and [thingsboard.io]() to create some killer-awesome dashboards in a jiffy!
+
 ## MQTT Stuff!
 ### MQTT Setup
 If you aren't using MQTT you can skip this step. However, if you are using MQTT then listen up! In this example we will be sending data to [Adafruit IO](https://io.adafruit.com/). As such, the obvious thing to do is to login or create an account on Adafruit IO. You should then see a "View AIO Key" tab on the left hand menu. Click that and it will give you your username and key to use the example code.
@@ -73,6 +76,3 @@ These are essentially the MQTT "topics" that the device can publish to. For exam
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Adafruit%20IO%20Feeds.PNG]]
 
 If you're using MQTT then you should uncomment the "PROTOCOL_MQTT" line described in the previous section. After uploading and running the code your device should send all the data to Adafruit IO and you should see the values appear in real time under each feed!
-
-## IoT Dashboards
-Maybe you're a helicopter mom and want to track exactly where your teen is driving to? No problem! Just follow [this GPS tracker tutorial](https://www.hackster.io/botletics/real-time-lte-arduino-gps-tracker-iot-dashboard-01d471) I made on how to use [freeboard.io]() and [thingsboard.io]() to create some killer-awesome dashboards in a jiffy!
