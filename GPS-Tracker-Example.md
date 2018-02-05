@@ -20,7 +20,7 @@ The first thing you need to do in the IoT_Example sketch is to define which prot
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/IoT%20Example%20Choose%20Protocol.PNG]]
 
-Doing this is crucial because this sets which blocks of code will run in the program.
+Doing this is crucial because this sets which blocks of code will run in the program. Later when you upload the program, feel free to try each method!
 
 The next thing you need to do is make sure the right APN is set in the setup() function. By default it is set for the Hologram SIM card that comes with every shield kit, but if you're using a different SIM card please change the APN accordingly.
 
@@ -32,6 +32,28 @@ In the sketch you will also see a line that sets a variable called "samplingRate
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/IoT%20Example%20Sampling%20Rate.PNG]]
 
 Also notice that there's a "turnOffShield" variable which is actually commented out by default. This variable sets whether or not the SIM7000 turns off after posting data or remains completely on and active. Note that if you uncomment this line it will take a bit longer for it to get GPS location data than if it were left on. However, you might want to turn it off to save energy if your're not sampling very often and don't care about a little latency in readings.
+
+## HTTP Protocol
+The default test cloud API used in the example sketch is [dweet.io](http://dweet.io/), a super easy-to-use and free API that allows you to test GET and POST methods.
+
+### GET Method
+Using the GET method is really simple. All you have to do is reference the API documentation for whatever API you're using (in this case dweet.io) and plug in the values in the "sprintf" function:
+
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/IoT%20Example%20GET%20Request.PNG]]
+
+Note that in general, for GET requests since everything's in the query string it usually looks like this:
+
+`http://your_api.io/postdata/deviceID?foo=bar&hello=world`
+
+and you can just fill in the data. However, this differs from API to API and you should check the exact format of the one you're using. However, the example works perfectly for dweet!
+
+### POST Method
+Using the POST method in the example code is very similar to GET except that now you'll have to define a message body and include this body as an input to the "postData" function:
+
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/IoT%20Example%20POST%20Request.PNG]]
+
+### Testing if it Worked
+So how do you know it actually posted? At least for dweet it's super simple. Just go to "dweet.io/get/latest/dweet/for/{IMEI}" where you should fill in your device's IMEI number in the URL and you can find it printed during the initialization process near the beginning of the serial monitor when the code runs. If you see "{"this":"failed","with":404,"because":"we couldn't find this"}" then yea, it probably didn't work, but if you see "success" and a bunch of data, then good for you!
 
 ## MQTT Stuff!
 ### MQTT Setup
@@ -50,3 +72,7 @@ These are essentially the MQTT "topics" that the device can publish to. For exam
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Adafruit%20IO%20Feeds.PNG]]
 
+If you're using MQTT then you should uncomment the "PROTOCOL_MQTT" line described in the previous section. After uploading and running the code your device should send all the data to Adafruit IO and you should see the values appear in real time under each feed!
+
+## IoT Dashboards
+Maybe you're a helicopter mom and want to track exactly where your teen is driving to? No problem! Just follow [this GPS tracker tutorial](https://www.hackster.io/botletics/real-time-lte-arduino-gps-tracker-iot-dashboard-01d471) I made on how to use [freeboard.io]() and [thingsboard.io]() to create some killer-awesome dashboards in a jiffy!
