@@ -94,4 +94,13 @@ Upload and run the Arduino sketch and for CloudMQTT you have to go to the Websoc
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/CloudMQTT%20Websocket%20UI.PNG]]
 
-Simply refresh the page to clear the values. Note that the latest values are on the bottom, not the top!
+Simply refresh the page to clear the values. Note that the latest values are on the bottom, not the top
+
+### Other MQTT Brokers
+You can also publish to pretty much any other basic MQTT service that does or does not support username and password. In this case you can just change the CloudMQTT settings such as the server name, port number, username, and password. To actually connect to the broker just follow the CloudMQTT example in the sketch. The main steps in using MQTT are the following:
+- Use "fona.TCPconnect(MQTT_SERVER, MQTT_SERVERPORT)" to first connect to the server via TCP connection
+- Use "fona.MQTTconnect(PROTOCOL_NAME, MQTT_CLIENT, MQTT_USERNAME, MQTT_KEY)" to send an MQTT connect packet to the server to actually connect to the broker. Note that the "PROTOCOL_NAME" field varies depending on the service. For example, CloudMQTT requires "MQIsdp" but most others require "MQTT". Note that the username and key parameters are optional in case the MQTT service does not require them.
+- Use "fona.MQTTpublish("topic_name", message_content)" to actually send (publish) data to a "topic". Topics are just as they sound and can be thought of as different "rooms" or "threads" in an instant messaging app that hold the message content. You can publish to as many topics as you'd like!
+- Finally, use "fona.TCPclose()" to close the TCP connection entirely!
+
+Note: there are some other features (like subscribe, etc.) that aren't yet implemented.
