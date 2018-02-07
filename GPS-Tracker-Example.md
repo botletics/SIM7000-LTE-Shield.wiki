@@ -81,6 +81,8 @@ These are essentially the MQTT "topics" that the device can publish to but since
 
 After uploading and running the code your device should send all the data to whichever platform you're using and you should see the values appear in real time under each feed!
 
+With Adafruit IO you can also set up cool dashboards that grab data from the feeds and display them in what's called "blocks" (widgets basically). For example, gauges, maps, etc. You can make a GPS logger using the IoT_Example code and creating a dashboard, adding a map, and selecting the feed that the map pulls data from. In our case this feed has to be a combined csv feed with a sensor value (in this case speed), longitude, latitude, and altitude. From this combined data feed the map plots the location.
+
 ### CloudMQTT
 In CloudMQTT you have to go to the "Details" tab where you will see the server, username, password, and port number:
 
