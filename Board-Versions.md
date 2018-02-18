@@ -22,18 +22,18 @@ _Photo credit: Map above is from www.qualcomm.com_
 It should be noted that the SIM7000A version only supports LTE CAT-M1 and NB-IoT, whereas SIM7000C and SIM7000E are backward-compatible with 2.5G (EDGE) and 2G (GSM/GPRS).
 
 ## LTE Bands
-After determining if you have CAT-M1 or NB-IoT coverage in your area you further need to investigate the LTE bands that are used in your area. You can do this by going to [this handy frequency checker](https://www.frequencycheck.com/countries) and selecting your country then scrolling down to the "LTE" list. For example, the LTE bands used in the United States are shown below:
+After determining if you have CAT-M1 or NB-IoT coverage in your area you should also further investigate the LTE bands that are used in your area. You can do this by going to [this handy frequency checker](https://www.frequencycheck.com/countries) and selecting your country, then scrolling down to the "LTE" list. For example, the LTE bands used in the United States are shown below:
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/LTE%20Bands.JPG]]
 
-Please note that different cell carriers use different bands, so only the LTE CAT-M ones might be relevant. For example, in Australia Telstra uses bands B3 and B28 for LTE but other carriers may not have CAT-M support, so even though you might see other bands appear in the website's list, the SIM7000 module might not operate on them because those particular bands may not have CAT-M.
+Please note that different cell carriers use different bands, so only the LTE CAT-M ones might be relevant. For example, in Australia Telstra uses bands B3 and B28 for LTE (with CAT-M support) but other carriers may not have CAT-M support, so even though you might see other bands appear in the website's list, the SIM7000 module might not operate on them because those particular bands may not have CAT-M.
 
 Looking at the specs of the SIM7000-series modules we see that the various SIM7000 versions support the following bands:
 - SIM7000A: **B2/B4/B12/B13**
 - SIM7000C: **B1/B3/B5/B8**
 - SIM7000E: **B3/B8/B20/B28**
 
-What you should now verify is whether the supported bands of the module match with the LTE bands used in your area and double-check if they're also CAT-M. For example, in Australia Telstra uses B3 and B28 and supports CAT-M1 and therefore the SIM7000E would probably be most appropriate. However, there might be other carriers that use different bands and also support CAT-M1, in which case SIM7000C might be more appropriate.
+What you should now verify is whether the supported bands of the module match with the LTE bands used in your area and double-check if they're also CAT-M. In our same example, in Australia Telstra uses B3 and B28 and supports CAT-M1 and therefore the SIM7000E would probably be most appropriate since it supports both of those bands.
 
 ## LTE CAT-M1 vs NB-IoT
 There are inherent differences between the two types. I am not going to write an essay about what those differences are and I don't claim to be an expert on them but here is what I understand:
