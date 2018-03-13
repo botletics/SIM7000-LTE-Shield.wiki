@@ -19,3 +19,6 @@ Copy and paste this entire folder into your Arduino IDE library location, which 
 
 ### Temperature Sensor Library
 If you want to use the temperature sensor you will also have to download the [Adafruit MCP9808 Library](https://github.com/adafruit/Adafruit_MCP9808_Library) by also clicking "Download ZIP" but this time you can extract the file directly to the Arduino libraries folder.
+
+### MQTT Libraries
+For the "IoT_Example" sketch you might also need the [Adafruit MQTT library](https://github.com/adafruit/Adafruit_MQTT_Library)
