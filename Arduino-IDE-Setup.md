@@ -11,7 +11,7 @@ First extract the ZIP file to a convenient location (like your Desktop) then cli
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Folder%20Screenshot%201.png]]
 
-Rename this "Code" folder to something like "LTE_Shield" or something descriptive (Note: don't use spaces! Also, this won't be the name of the library itself. The library will be called "Adafruit FONA Library" inside the Arduino IDE because that's what it's based on).
+Rename this "Code" folder to something like "Adafruit_FONA_Library" (since this is an updated version of the Adafruit FONA library) or "SIMCom_Cellular_Library" or something descriptive (Note: don't use spaces! Also, this won't be the name of the library itself. The library will be called "Adafruit FONA Library" inside the Arduino IDE because that's what it's based on).
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Folder%20Screenshot%202.png]]
 
