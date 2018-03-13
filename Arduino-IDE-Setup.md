@@ -2,7 +2,7 @@
 If you haven't already, download and install the latest version of the Arduino IDE [here](https://www.arduino.cc/en/Main/Software).
 
 ## Installing Libraries
-### FONA Cellular Library
+### Cellular Library
 To download the Arduino library go to the [main page](https://github.com/botletics/NB-IoT-Shield) of this Github repo and on the right hand side click "Clone or download" and "Download ZIP"
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Github%20Download%20ZIP.png]]
