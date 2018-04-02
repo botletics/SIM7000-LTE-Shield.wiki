@@ -1,13 +1,12 @@
-**NOTE:** SIMCom is about to release a global version, the SIM7000G, which will be a universal one-size-fits-all version! Stay tuned for the latest updates!
-
 ## Module Variants
 An important thing to know when buying the LTE CAT-M/NB-IoT shield is which one to choose! The first thing to note is that the shield doesn't operate on traditional LTE but uses LTE CAT-M which is based on the existing LTE networks but the networks must support LTE CAT-M1 in order for the shield to work with that mode. However, SIM7000C and SIM7000E versions can also "fall back" to 2G or 2.5G as appropriate. The shield comes in three version to cater to different parts of the world using the following SIM7000 module variations:
 
 - [SIM7000A](http://simcomm2m.com/En/module/detail.aspx?id=173)
 - [SIM7000C](http://simcomm2m.com/En/module/detail.aspx?id=167)
 - [SIM7000E](http://simcomm2m.com/En/module/detail.aspx?id=168)
+- SIM7000G
 
-Generally speaking the suffix denotes the region. For example, "A" for "American", "C" for "Chinese", "E" for "European". These regions are called ITU regions and correspond to the highlighted geographical areas shown in the map below:
+Generally speaking the suffix denotes the region. For example, "A" for "American", "C" for "Chinese", "E" for "European", and the "G" is for "Global" (basically all the previous versions combined into a single module!). These regions are called ITU regions and correspond to the highlighted geographical areas shown in the map below:
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/ITU%20Regions.png]]
 
