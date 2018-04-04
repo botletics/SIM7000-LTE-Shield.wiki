@@ -15,7 +15,7 @@ Rename this "Code" folder to something like "Adafruit_FONA_Library" (since this 
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Folder%20Screenshot%202.png]]
 
-Copy and paste this entire folder into your Arduino IDE library location, which by default is C:\Users\{USERNAME}\Documents\Arduino\libraries. **If you had previously installed the [Adafruit FONA library](https://github.com/adafruit/Adafruit_FONA) please delete it first** or save a copy elsewhere so that they don't conflict. Restart Arduino IDE.
+Copy and paste this entire folder into your Arduino IDE library location, which by default is C:\Users\YOUR_USERNAME\Documents\Arduino\libraries. **If you had previously installed the [Adafruit FONA library](https://github.com/adafruit/Adafruit_FONA) please delete it first** or save a copy elsewhere so that they don't conflict. Restart Arduino IDE.
 
 ### Temperature Sensor Library
 If you want to use the temperature sensor you will also have to download the [Adafruit MCP9808 Library](https://github.com/adafruit/Adafruit_MCP9808_Library) by also clicking "Download ZIP" but this time you can extract the file directly to the Arduino libraries folder.
