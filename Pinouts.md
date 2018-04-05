@@ -70,15 +70,15 @@ The antenna also has 3M adhesive on the back if in case you want to stick it ont
 ## LED's
 - **Done Charging LED** - This green LED lights up if the battery if fully-charged, or in the case where you don't have a battery connected, is normally on when you power the shield. This LED indicates that the voltage being supplied to the module is around 4.2V. If you don't have the battery plugged in you might see this LED start flashing, especially during data transmission. This is because it's meant to charge a LiPo battery and if it's not there, the voltage dipping because of current draw spikes from the cellular module can trick it into thinking that the battery is not fully-charged. This is by no means a matter of concern unless the module starts rebooting, in which case you'll want to attach a LiPo battery. In fact, it's actually quite cool because you can see when the module is drawing more current!
 
-[[]]
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/LiPo%20Connector%20Closeup.jpg]]
 
 - **SIM7000 Power** - This green LED (labeled "PWR") indicates the power state of the SIM7000 module. Just because this LED is off doesn't mean that the module doesn't have power, because you can command the SIM7000 to shut down. If you want to disable this LED you can cut the jumper trace next to it on the board using a razor blade.
 
-[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/PWR%20LED%20Closeup.jpg]]
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/PWR%20LED%20Closeup.jpg]]
 
 - **Network Status** - This blue LED indicates the cellular network connection status. Per the SIM7000 Hardware Design Document, 64ms ON/800ms OFF indicates no connection, 64ms ON/3000ms OFF indicates registered to network, 64ms ON/300ms OFF indicates transmission of data, and OFF indicates power-off or power-saving mode. If you really don't want this LED (maybe for power-saving reasons) you can disable it with "AT+CNETLIGHT=0" or re-enable it with "AT+CNETLIGHT=1".
 
-[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/NET%20LED%20Closeup.jpg]]
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/NET%20LED%20Closeup.jpg]]
 
 ## Voice & Audio
 **NOTE:** Voice support is still under development and I am communicating with SIMCom engineers about this. Stay tuned for more updates on this! I'm also developing a completely separate shield for high-speed LTE that will include audio!
