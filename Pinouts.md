@@ -54,6 +54,9 @@ If you are using hardware serial you will need to wire up TX and RX of the hardw
 
 ## Connectors
 - **Battery Connector** - This connector is meant for standard single-cell, 3.7V LiPo batteries with a 2mm JST connector, like the ones found at Sparkfun and Adafruit. The battery is used to prevent the module from rebooting under high-current modes like 2G and 2.5G where the module might constantly reboot due to voltage drops from the current spikes. For SIM7000A users this is not needed since the rebooting only occurs with GSM (which the SIM7000A module does not support anyway). However, for the SIM7000C and SIM7000E versions it is a good idea to use a LiPo battery to prevent this issue, especially if GSM will be used. However, if only LTE CAT-M1 or NB-IoT is used then it is possible to avoid using a LiPo battery by setting the proper AT commands so that the module only operates in CAT-M1 or NB-IoT modes, for example. Note that if used, the battery should be at least 500mAH capacity (1AH or more is ideal) because the charging circuitry is set to charge the battery at 500mA and also because it needs to be able to handle larger current spikes.
+
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/LiPo%20Connector%20Closeup.jpg]]
+
 - **Micro USB** - The micro USB connector is for communication and debugging for the SIM7000 module.
 - **SIM Card Holder** - This SIM card holder accepts micro SIM cards only! Most SIM cards come in a standard SIM size but also allow you to break out a smaller size. Break out the intermediate size (you should still have a "nano" size inside the "micro" one you're using). Insert the SIM card into the holder as shown below while the Arduino is off, trying not to touch the metal connections with your fingers!
 
@@ -70,7 +73,7 @@ The antenna also has 3M adhesive on the back if in case you want to stick it ont
 ## LED's
 - **Done Charging LED** - This green LED lights up if the battery if fully-charged, or in the case where you don't have a battery connected, is normally on when you power the shield. This LED indicates that the voltage being supplied to the module is around 4.2V. If you don't have the battery plugged in you might see this LED start flashing, especially during data transmission. This is because it's meant to charge a LiPo battery and if it's not there, the voltage dipping because of current draw spikes from the cellular module can trick it into thinking that the battery is not fully-charged. This is by no means a matter of concern unless the module starts rebooting, in which case you'll want to attach a LiPo battery. In fact, it's actually quite cool because you can see when the module is drawing more current!
 
-[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/LiPo%20Connector%20Closeup.jpg]]
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/DONE%20LED%20Closeup.jpg]]
 
 - **SIM7000 Power** - This green LED (labeled "PWR") indicates the power state of the SIM7000 module. Just because this LED is off doesn't mean that the module doesn't have power, because you can command the SIM7000 to shut down. If you want to disable this LED you can cut the jumper trace next to it on the board using a razor blade.
 
