@@ -22,7 +22,7 @@
 
 [[AT Command Test]]
 
-[[SIM7000 USB Drivers]]
+[[USB Drivers]]
 
 [[Updating Firmware]]
 
