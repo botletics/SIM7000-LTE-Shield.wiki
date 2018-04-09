@@ -12,7 +12,7 @@
 
 [[Temperature Sensor Test]]
 
-[[LTE Shield Demo]]
+[[Shield Demo]]
 
 [[GPS Tracker Example]]
 
