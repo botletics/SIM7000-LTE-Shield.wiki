@@ -15,8 +15,9 @@ Note: the SIM7000C and E versions require a LiPo battery connection for GSM mode
 ### Successes
 - Works with the Vodafone NB-IoT SIM card and T-Mobile NB-IoT SIM card in the Netherlands with UDP IP data connectivity
 - Sends data via HTTP works in Sweden on GSM network
-- Singapore: Waiting on results
 - Norway: Works on GSM network!
+- Australia: Works on Telstra network on B28 CAT-M. Waiting for results for B1 and B3 and NB-IoT
+- Singapore: Waiting on results
 
 ### Failures
 - So far no complaints!
