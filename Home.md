@@ -33,7 +33,7 @@ Each of these have tradeoffs (and I won't really explain them all); for example,
 
 ## The LTE/NB-IoT Shield for Arduino
 
-[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/LTE%20Shield%20on%20Arduino.jpg]]
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000%20Shield%20on%20Arduino%20Uno%20v5.jpg]]
 
 The shield that I've designed uses the SIM7000-series module for user to have low-power LTE CAT-M technology and fast multi-GNSS at the tip of their fingers! The shield also sports a high-accuracy MCP9808 I2C temperature sensor, great for at least measuring something and sending it via LTE, and built-in audio support (revision v5 and later)! The shield comes in three different version to cater to different regions around the world with the [SIM7000A](http://simcomm2m.com/En/module/detail.aspx?id=173), [SIM7000E](http://simcomm2m.com/En/module/detail.aspx?id=168) and [SIM7000C](http://m.simcomm2m.com/En/module/detail.aspx?id=167) modules. There's even a global version (SIM7000G) that is pretty much all the aforementioned versions combined to work just about anywhere on the globe!
 
