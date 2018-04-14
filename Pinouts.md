@@ -17,7 +17,7 @@ The LTE Shield is powered by the 5V rail on the Arduino (or externally). This me
 
 Here's a picture of what the setup might look like powering the Arduino and LTE shield via the USB cable:
 
-[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Arduino%20Assembly%20with%20Cable.jpg]]
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Arduino%20Assembly%20with%20Cable%20v5.jpg]]
 
 ## Logic Voltage Selection
 By default the logic voltage is set to 5V but if you have, say, a 3.3V microcontroller this can be changed by cutting the existing trace on the back of the board as shown below with an X-ACTO knife or razor blade and bridging the other side of the jumper with solder. You can then supply a logic voltage anywhere from 1.8V and 5.5V across the VCC/GND header. This is perfect if you want to interface the board with a lower-voltage microcontroller!
