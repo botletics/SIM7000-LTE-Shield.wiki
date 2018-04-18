@@ -56,7 +56,7 @@ Using the POST method in the example code is very similar to GET except that now
 So how do you know it actually posted? At least for dweet it's super simple. Just go to "dweet.io/get/latest/dweet/for/{IMEI}" where you should fill in your device's IMEI number in the URL and you can find it printed during the initialization process near the beginning of the serial monitor when the code runs. If you see "{"this":"failed","with":404,"because":"we couldn't find this"}" then yea, it probably didn't work, but if you see "success" and a bunch of data, then good for you!
 
 ## IoT Dashboards
-Maybe you're a helicopter mom and want to track exactly where your teen is driving to? No problem! Just follow [this GPS tracker tutorial](https://www.hackster.io/botletics/real-time-lte-arduino-gps-tracker-iot-dashboard-01d471) I made on how to use [freeboard.io]() and [thingsboard.io]() to create some killer-awesome dashboards in a jiffy!
+Maybe you're a helicopter mom and want to track exactly where your teen is driving to? No problem! Just follow [this GPS tracker tutorial](https://www.hackster.io/botletics/real-time-lte-arduino-gps-tracker-iot-dashboard-01d471) I made on how to use [freeboard.io](http://freeboard.io/) and [thingsboard.io](https://thingsboard.io/) to create some killer-awesome dashboards in a jiffy!
 
 ## MQTT Protocol
 ### MQTT Setup
@@ -96,7 +96,9 @@ Upload and run the Arduino sketch and for CloudMQTT you have to go to the Websoc
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/CloudMQTT%20Websocket%20UI.PNG]]
 
-Simply refresh the page to clear the values. Note that the latest values are on the bottom, not the top
+Simply refresh the page to clear the values. Note that the latest values are on the bottom, not the top.
+
+Another cool thing you can do with CloudMQTT is to link it to an IoT dashboard like [freeboard.io](http://freeboard.io/) by simply entering the CloudMQTT server name, port, topic, and login credentials as a new datasource in freeboard. Since CloudMQTT is a generic MQTT broker service you can link it to pretty much any other IoT dashboard or platform you want!
 
 ### Other MQTT Brokers
 You can also publish to pretty much any other basic MQTT service that does or does not support username and password. In this case you can just change the CloudMQTT settings such as the server name, port number, username, and password. To actually connect to the broker just follow the CloudMQTT example in the sketch. The main steps in using MQTT are the following:
