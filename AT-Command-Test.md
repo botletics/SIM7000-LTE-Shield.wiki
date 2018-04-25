@@ -9,7 +9,7 @@ When using this sketch make sure the line "fona.begin(115200);" in setup() has t
 - To turn off the module, type "OFF"
 - To reset the module, press "RESET"
 - In case you do anything super funky, type "FACTORY" to factory reset the module to start from scratch! Please note that this might reset the baud rate to 115200.
-- To change the baud rate, type "BAUD<value>" where <value> is the baud rate. For example, if you want to switch to 4800 baud, enter "BAUD4800" and you should see it enter an AT command.
+- To change the baud rate, type "BAUD<value>" where <value> is the baud rate. For example, if you want to switch to 4800 baud, enter "BAUD4800" and you should see it enter an AT command. This is useful if there's a baud rate mismatch and, say, your module is at 4800 but the default baud of the code is 115200. You can run the "BAUD4800" command to switch over to 4800 to communicate with the module.
 - You can check the network registration with "AT+CREG?". What you want to see is "+CREG: 0,1"
 - Next type "AT+CPSI?" to see the network you're connected to. It should be either LTE CAT-M1 or LTE CAT-NB! If it's connected to either of these, you're good to go!
 - Have fun playing around with the AT commands! For detailed descriptions on each AT command, view the [AT command manual](https://github.com/botletics/NB-IoT-Shield/tree/master/SIM7000%20Documentation). If it makes things any easier, AT commands are not case sensitive!
