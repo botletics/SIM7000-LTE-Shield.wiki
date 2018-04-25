@@ -46,3 +46,6 @@ You can also lock in the operating bands of the module with "AT+CBANDCFG" comman
 
 ### Check Network System Mode
 It might be helpful to check the current system mode (GSM/EGPRS/CAT-M1/NB-IoT) using the "AT+CNSMOD?" command.
+
+### Check firmware version
+Use "AT+CGMR" to check the firmware version. "B01" is the first version.
