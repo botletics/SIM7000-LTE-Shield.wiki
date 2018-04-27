@@ -17,7 +17,8 @@ Note: the SIM7000C and E versions require a LiPo battery connection for GSM mode
 - Sends data via HTTP works in Sweden on GSM network
 - Norway: Works on GSM network!
 - Australia: Works on Telstra network on B28 CAT-M. Waiting for results for B1 and B3 and NB-IoT
-- Singapore: Waiting on results
+- Singapore: Waiting for feedback
+- Sweden: Waiting for feedback
 
 ### Failures
 - So far no complaints!
@@ -26,8 +27,9 @@ Note: the SIM7000C and E versions require a LiPo battery connection for GSM mode
 ## SIM7000C Version
 ### Successes
 - No info yet
-- Hong Kong: waiting for results
-- Singapore: Waiting on results
+- Hong Kong: Waiting for feedback
+- Singapore: Waiting for feedback
+- Australia: Waiting for feedback
 
 ### Failures
-- No info yet
+- None yet!
