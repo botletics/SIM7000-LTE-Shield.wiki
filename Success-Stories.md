@@ -13,12 +13,11 @@ For those of you who would like to know where the shield is tested to work, chec
 Note: the SIM7000C and E versions require a LiPo battery connection for GSM mode in order to function properly.
 
 ### Successes
-- Netherlands: Works with Vodafone NB-IoT SIM card and T-Mobile NB-IoT SIM card with UDP IP data connectivity
-- Sweden: Sends data via HTTP on GSM network
-- Norway: Works on GSM network!
 - Australia: Works on Telstra network on B28 CAT-M. Waiting for results for B1 and B3 and NB-IoT
+- Netherlands: Works with Vodafone NB-IoT SIM card and T-Mobile NB-IoT SIM card with UDP IP data connectivity
+- Sweden: Sends data via HTTP on GSM network. Waiting for feedback on NB-IoT
+- Norway: Works on GSM network!
 - Singapore: Waiting for feedback
-- Sweden: Waiting for feedback
 - Finland: Waiting for feedback
 - Denmark: Waiting for feedback
 - Switzerland: Waiting for feedback
