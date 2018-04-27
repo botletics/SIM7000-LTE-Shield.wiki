@@ -21,7 +21,9 @@ Note: the SIM7000C and E versions require a LiPo battery connection for GSM mode
 - Sweden: Waiting for feedback
 - Finland: Waiting for feedback
 - Denmark: Waiting for feedback
+- Switzerland: Waiting for feedback
 - Germany: Waiting for feedback
+- Belgium: Waiting for feedback
 - United Kingdom: Waiting for feedback
 - Spain: Waiting for feedback
 
