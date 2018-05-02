@@ -21,7 +21,7 @@ UPDATE: Apparently users of the SIM7000E have indicated that the baud rate actua
 Note that if you are using hardware serial (like if you are externally wiring the SIM7000 board to another board) you most likely won't have to deal with the baud rate reset issue since you can simply use the default 115200. However, it's good just to be aware of this! Also, hats off to anyone who can figure out why the module won't retain the baud rate setting!
 
 ## Trying out Commands!
-- Type "n" and press enter to check the network registration. You should see "Registered (home)". If not, check if your antenna is attached as well as your LiPo battery! You may also need to run the "G" command (described below) first in order to set the APN.
+- Type "n" and press enter to check the network registration. You should see "Registered (home)" or "Registered (roaming)" on the Hologram SIM. If not, check if your antenna is attached as well as your LiPo battery! You may also need to run the "G" command (described below) first in order to set the APN.
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Network%20Reg.JPG]]
 
