@@ -29,7 +29,7 @@ After determining if you have CAT-M1 or NB-IoT coverage in your area you should 
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/LTE%20Bands.JPG]]
 
-Please note that different cell carriers use different bands, so only the LTE CAT-M ones might be relevant. For example, in Australia Telstra uses bands B3 and B28 for LTE (with CAT-M support) but other carriers may not have CAT-M support, so even though you might see other bands appear in the website's list, the SIM7000 module might not operate on them because those particular bands may not have CAT-M.
+Please note that different cell carriers use different bands, so only the LTE CAT-M ones might be relevant. For example, in Australia Telstra uses bands B3 and B28 for LTE (with CAT-M support on B28 and NB-IoT on B3) but other carriers may not have CAT-M support, so even though you might see other bands appear in the website's list, the SIM7000 module might not operate on them because those particular bands may not have CAT-M.
 
 Looking at the specs of the SIM7000-series modules we see that the various SIM7000 versions support the following bands:
 - SIM7000A: **B2/B4/B12/B13**
