@@ -1,6 +1,5 @@
 **NOTE:** You will need a LiPo battery (preferably 1000mAH or greater capacity) in order to successfully complete the firmware update!
-
-**NOTE:** I haven't actually tried the firmware update yet but will update this as soon as I try it on a new v5 board!
+For those of you using the SIM7000E module, it may be worth checking out [this post](https://github.com/botletics/SIM7000-LTE-Shield/issues/16).
 
 ## Check Current Firmware Version
 - To check the current firmware version send the command "AT+CGMR" either via micro USB on the AT command port or via the AT command test example sketch. It should reply with the version number. For example, it might respond with "Revision:1351B01SIM7000A". The version number you are mostly interested about is "B01".
