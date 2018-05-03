@@ -25,6 +25,7 @@ Note: the SIM7000C and E versions require a LiPo battery connection for GSM mode
 - Germany: Waiting for feedback
 - Belgium: Waiting for feedback
 - United Kingdom: Waiting for feedback
+- New Zealand: Waiting for feedback
 
 ### Failures
 - So far no complaints!
