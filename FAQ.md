@@ -58,7 +58,7 @@ In order to get the most efficient support, if you can't solve your problem afte
 
 **Modem:** SIM7000 shield and version (A-A, A-V, C, E, G)
 
-**SIM Card:** Hologram SIM, AT&T Trio SIM, other?
+**SIM Card:** Hologram SIM, AT&T Trio SIM, other? Is the SIM registered online?
 
 **LiPo Battery:** Yes/No?
 
