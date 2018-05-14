@@ -52,6 +52,8 @@ In order to get the most efficient support, if you can't solve your problem afte
 
 **Problem Description:** Not turning on, not connecting to network, etc. (please be descriptive)
 
+**Country:** USA, Norway, Australia, etc.
+
 **Hardware:** Arduino Uno, Mega, Leonardo, Raspberry Pi, Espruino Pico, etc. (Please describe your setup)
 
 **Modem:** SIM7000 shield and version (A-A, A-V, C, E, G)
