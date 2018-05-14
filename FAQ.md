@@ -42,3 +42,7 @@ A: The first thing you should do is make sure your SIM card is activated online.
 **_Q: My shield is constantly rebooting when I plug in a SIM card. What's causing this?_**
 
 A: This might happen on the SIM7000C or SIM7000E versions if your SIM card is only GSM-compatible or if you don't have CAT-M1 or NB-IoT in your area (in which the module "falls back" to GSM) and if you didn't connect a LiPo battery to the shield. If you somehow get this issue and are sure you have CAT-M1 or NB-IoT connection in your area but want to try it without using a battery, try using "AT+CNMP=38" to set the module to only use LTE mode (and not GSM) and also "AT+COPS=0".
+
+**_Q: I've done everything right and my module sees available networks with AT+COPS=? but I can't connect to them_**
+
+A: If you have the SIM7000A-A version, send the command AT+CGDCONT=1,"IPV4V6" and reboot the module by either pulsing the PWRKEY pin to turn off/on, or use AT+CPOWD=1 to turn off then use the PWRKEY to turn back on. It should then connect to the network!
