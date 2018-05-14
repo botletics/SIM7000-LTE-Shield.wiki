@@ -46,3 +46,20 @@ A: This might happen on the SIM7000C or SIM7000E versions if your SIM card is on
 **_Q: I've done everything right and my module sees available networks with AT+COPS=? but I can't connect to them_**
 
 A: If you have the SIM7000A-A version, send the command AT+CGDCONT=1,"IPV4V6" and reboot the module by either pulsing the PWRKEY pin to turn off/on, or use AT+CPOWD=1 to turn off then use the PWRKEY to turn back on. It should then either automatically connect to the network but if it doesn't, use AT+COPS to connect to one of the networks listed out from AT+COPS=?
+
+## Getting Help
+In order to get the most efficient support, if you can't solve your problem after reading the FAQ above please copy/paste and fill out the info below and include this in your email for support:
+
+**Problem Description:** Not turning on, not connecting to network, etc. (please be descriptive)
+**Hardware:** Arduino Uno, Mega, Leonardo, Raspberry Pi, Espruino Pico, etc. (Please describe your setup)
+**Modem:** SIM7000 shield and version (A-A, A-V, C, E, G)
+**SIM Card:** Hologram SIM, AT&T Trio SIM, other?
+**LiPo Battery:** Yes/No?
+Send the responses for the following AT commands (the easiest way to do this is [via USB](https://github.com/botletics/SIM7000-LTE-Shield/wiki/USB-Drivers))
+* ATI
+* AT+CGMR
+* AT+CREG?
+* AT+CFUN?
+* AT+COPS?
+* AT+CSQ
+* AT+COPS=? (may take a 5-10s to run this command)
