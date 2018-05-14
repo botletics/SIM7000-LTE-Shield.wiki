@@ -45,4 +45,4 @@ A: This might happen on the SIM7000C or SIM7000E versions if your SIM card is on
 
 **_Q: I've done everything right and my module sees available networks with AT+COPS=? but I can't connect to them_**
 
-A: If you have the SIM7000A-A version, send the command AT+CGDCONT=1,"IPV4V6" and reboot the module by either pulsing the PWRKEY pin to turn off/on, or use AT+CPOWD=1 to turn off then use the PWRKEY to turn back on. It should then connect to the network!
+A: If you have the SIM7000A-A version, send the command AT+CGDCONT=1,"IPV4V6" and reboot the module by either pulsing the PWRKEY pin to turn off/on, or use AT+CPOWD=1 to turn off then use the PWRKEY to turn back on. It should then either automatically connect to the network but if it doesn't, use AT+COPS to connect to one of the networks listed out from AT+COPS=?
