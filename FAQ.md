@@ -51,11 +51,17 @@ A: If you have the SIM7000A-A version, send the command AT+CGDCONT=1,"IPV4V6" an
 In order to get the most efficient support, if you can't solve your problem after reading the FAQ above please copy/paste and fill out the info below and include this in your email for support:
 
 **Problem Description:** Not turning on, not connecting to network, etc. (please be descriptive)
+
 **Hardware:** Arduino Uno, Mega, Leonardo, Raspberry Pi, Espruino Pico, etc. (Please describe your setup)
+
 **Modem:** SIM7000 shield and version (A-A, A-V, C, E, G)
+
 **SIM Card:** Hologram SIM, AT&T Trio SIM, other?
+
 **LiPo Battery:** Yes/No?
+
 Send the responses for the following AT commands (the easiest way to do this is [via USB](https://github.com/botletics/SIM7000-LTE-Shield/wiki/USB-Drivers))
+
 * ATI
 * AT+CGMR
 * AT+CREG?
