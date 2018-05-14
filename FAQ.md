@@ -60,7 +60,7 @@ In order to get the most efficient support, if you can't solve your problem afte
 
 **SIM Card:** Hologram SIM, AT&T Trio SIM, other? Is the SIM registered online?
 
-**LiPo Battery:** Yes/No?
+**LiPo Battery:** Yes/No? If yes, what type? (Ex: 3.7V/1200mAH)
 
 **Software:** Arduino IDE, LTE_Demo example sketch, etc?
 
