@@ -60,6 +60,8 @@ In order to get the most efficient support, if you can't solve your problem afte
 
 **LiPo Battery:** Yes/No?
 
+**Software:** Arduino IDE, LTE_Demo example sketch, etc?
+
 Send the responses for the following AT commands (the easiest way to do this is [via USB](https://github.com/botletics/SIM7000-LTE-Shield/wiki/USB-Drivers))
 
 * ATI
