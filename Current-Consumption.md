@@ -6,6 +6,23 @@ In this tutorial we'll be testing a [Botletics SIM7000A shield](https://www.botl
 For current measurements we'll be using an official EEVBlog uCurrent GOLD precision multimeter in conjunction with a Sigilent SDS1052DL+ oscilloscope to measure current consumption as a function of time in various operating modes.
 
 ## Theoretical Values
+The following numbers are the current consumption levels that are listed by datasheets for the various components on the board:
 
+### SIM7000
+The numbers below are from the datasheet:
+* Powered off: 7uA
+* Power Saver Mode (PSM): 9uA
+* Sleeping: 1uA
+* Idling: 11mA
+* GNSS active: 30mA
+* Minimum functionality mode: 
+
+### Temperature Sensor
+The [MCP9808 datasheet](http://ww1.microchip.com/downloads/en/DeviceDoc/25095A.pdf) says the following:
+* Operating: 200uA
+* Shutdown: 0.1uA
 
 ## Measured Values
+Below are the measured values:
+* Connected to AT&T LTE CAT-M1 network: ~40mA (mean)
+* 
