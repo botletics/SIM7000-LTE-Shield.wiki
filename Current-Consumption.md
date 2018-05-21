@@ -26,5 +26,9 @@ The [MCP9808 datasheet](http://ww1.microchip.com/downloads/en/DeviceDoc/25095A.p
 
 ## Measured Values
 Below are the measured values while connected to the AT&T LTE CAT-M1 network (LTE band 12):
-* Connected to AT&T LTE CAT-M1 network: ~40mA (mean)
-* 
+* Connected to AT&T LTE CAT-M1 network, idle: 
+* Temperature sensor disabled: 
+* Connected to network + GPS enabled:
+* Minimum functionality mode (AT+CFUN=0):
+* Powered off (AT+CPOWD=1 or pulsing PWRKEY): 
+* Sending data to dweet.io: 
