@@ -4,7 +4,8 @@ For those of you updating the SIM7000E module, it may be worth checking out [thi
 ## Check Current Firmware Version
 - To check the current firmware version send the command "AT+CGMR" either via micro USB on the AT command port or via the AT command test example sketch. It should reply with the version number. For example, it might respond with "Revision:1351B01SIM7000A". The version number you are mostly interested about is "B01".
 
-Note: As of 2/1/2018 the latest firmware version I got directly from SIMCom was "1351B03"
+* As of 5/21/2018: Latest firmware version is 1351B03 for SIM7000A-A
+* As of 2/1/2018: Latest firmware version is 1351B03 for SIM7000E
 
 ## Setup and Preparation
 - The board can draw a lot of current during firmware updates so please attach a LiPo battery! You will not be able to update it otherwise.
