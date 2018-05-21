@@ -26,7 +26,7 @@
 
 [[Updating Firmware]]
 
-[[Power Analysis]]
+[[Current Consumption]]
 
 # Other
 [[FAQ]]
