@@ -10,12 +10,13 @@ The following numbers are the current consumption levels that are listed by data
 
 ### SIM7000
 The numbers below are from the datasheet:
+* Minimum functionality mode (RF + SIM + USB + serial disabled): 
+* Flight mode (RF disabled, USB + serial functional):
+* Power Saver Mode (PSM) mode: 9uA
 * Powered off: 7uA
-* Power Saver Mode (PSM): 9uA
-* Sleeping: 1uA
-* Idling: 11mA
+* Sleeping: 1mA
+* Idling on LTE mode: 11mA
 * GNSS active: 30mA
-* Minimum functionality mode: 
 
 ### Temperature Sensor
 The [MCP9808 datasheet](http://ww1.microchip.com/downloads/en/DeviceDoc/25095A.pdf) says the following:
@@ -23,6 +24,6 @@ The [MCP9808 datasheet](http://ww1.microchip.com/downloads/en/DeviceDoc/25095A.p
 * Shutdown: 0.1uA
 
 ## Measured Values
-Below are the measured values:
+Below are the measured values while connected to the AT&T LTE CAT-M1 network (EUTRAN band 12):
 * Connected to AT&T LTE CAT-M1 network: ~40mA (mean)
 * 
