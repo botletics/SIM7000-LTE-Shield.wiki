@@ -19,6 +19,7 @@ Note: the SIM7000C and E versions require a LiPo battery connection for GSM mode
 - Sweden: Sends data via HTTP on GSM network. Waiting for feedback on NB-IoT
 - Norway: Works on GSM network!
 - Singapore: Waiting for feedback
+- Taiwan: Waiting for feedback
 - Finland: Waiting for feedback
 - Denmark: Waiting for feedback
 - Switzerland: Waiting for feedback
