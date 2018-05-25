@@ -35,7 +35,7 @@ Note: the SIM7000C and E versions require a LiPo battery connection for GSM mode
 ### Successes
 - China: Waiting for feedback
 - Hong Kong: Waiting for feedback
-- Singapore: Waiting for feedback
+- Singapore: Works on LTE CAT-M1 with Telco SIM card
 - Australia: Waiting for feedback
 - South Africa: Waiting for feedback
 - South Korea: Waiting for feedback
