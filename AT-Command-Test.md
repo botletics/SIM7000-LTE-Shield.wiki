@@ -32,6 +32,9 @@ You can see the "AT+CPSI?" to see some really cool info like the mode you're usi
 ### Check network name
 With the "AT+COPS?" command you can check the name of the cell carrier and mode of operation. For my Hologram SIM card it was "Verizon Wireless Hologram". This is also included in the "1" command in the LTE_Demo code.
 
+### See list of networks
+To view the list of network your module sees, use "AT+COPS=?" (note: this might take some time to run). This will bring up a list of networks and their network codes. You can then connect to a network manually.
+
 ### Set GSM/LTE Preference
 You can choose to use only GSM, only LTE, or both, or an automatic mode with the "AT+CNMP=<mode>" command.
 
