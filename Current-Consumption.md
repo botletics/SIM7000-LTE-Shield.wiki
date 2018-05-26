@@ -3,7 +3,7 @@ Here we'll attempt to document the current consumption, which is by far the most
 ## Hardware Setup
 In this tutorial we'll be testing a [Botletics SIM7000A shield](https://www.botletics.com/products/sim7000-shield) operating in the United States on the Verizon LTE CAT-M1 network. NB-IoT theoretically draws even less power so these numbers should be a good benchmark for your reference.
 
-For current measurements we'll be using an official EEVBlog uCurrent GOLD precision multimeter in conjunction with a Sigilent SDS1052DL+ oscilloscope to measure current consumption as a function of time in various operating modes. An official Arduino-brand Arduino Uno R3 (SMD type) was used for testing, and jumper wires (about 8 inches long) were used to connect 5V/GND, SCL/SDA, pins 6 (PWRKEY), 10-11 (TX/RX), and the positive lead of a 3.7V/1200mAH LiPo battery went to the uCurrent GOLD, then from the other side of the uCurrent to the SIM7000 shield's VBAT pin. The output RMS voltage (which translates directly into current) of the uCurrent was then measured by the oscilloscope on a 1mV/1mA ratio.
+For current measurements we'll be using an official EEVBlog uCurrent GOLD precision multimeter in conjunction with a Sigilent SDS1052DL+ oscilloscope to measure current consumption as a function of time in various operating modes. AT commands were sent directly to the shield via USB and the shield was powered by a 3.7V/1200mAH LiPo battery (fully-charged). The output RMS voltage of the uCurrent was then measured by the oscilloscope to get the current in a 1mV/1mA ratio. NOTE: No Arduino or other microcontroller was used in an attempt to isolate and document the shield itself without other external factors (like 5V rail current, etc).
 
 ## Theoretical Values
 The following numbers are the current consumption levels that are listed by datasheets for the various components on the board:
@@ -23,22 +23,23 @@ Since we're mainly focusing on the SIM7000 module, we're going to assume the tem
 * Shutdown: 0.1uA
 
 ## Measured Values
-Below are the measured values while connected to the AT&T LTE CAT-M1 network (LTE band 12):
-* Connected to AT&T LTE CAT-M1 network, idle: 13.4mA
-* Connected to network + micro USB plugged in: 33.9mA
-* Connected to network + GPS enabled: 40.3mA
-* Enabling GPRS: 80.6mA for about 17s, then back to idle current of 13.4mA
-* Disabling GPRS: 80.6mA for about 1-2s then back to 13.4mA
-* Sending data to dweet.io: 80.6mA for about 14s, then back to 13.4mA (with very brief spikes up to 280mA at the beginning)
-* Sending SMS text ("hello-world"): 89.4mA for about 8-9 seconds
-* Minimum functionality mode (AT+CFUN=0): Went from 13.4mA down to 10.1mA
-* SIM7000 Powered off (AT+CPOWD=1): 6.7mA (Note: this is shield consumption with "DONE" LED on, not SIM7000 alone)
-* SIM7000 Powering on (pulsing PWRKEY low): Went from 6.7mA to about 90mA for around 12s, then stabilized at 13.4mA
+Below are the measured values while connected to the AT&T LTE CAT-M1 network (LTE band 12). Please note that USB was connected for the entire test (except for testing when it was disconnected), so the current consumption values measured below include the USB current.
+* USB connected + SIM7000 powered off (AT+CPOWD=1): 8mA (note: plugging/unplugging USB makes no difference on current when the modem is off)
+* USB + SIM7000 powering on (pulsing PWRKEY low): Went to about 112mA for around 12s, then stabilized at 32mA (value below)
+* USB + connected to AT&T LTE CAT-M1 network: 32mA (+CFUN: 1 and +CGATT: 1)
+* No USB (disconnected) + connected to network: went from 32mA down to 12mA
+* USB + connected to network + GPS enabled (AT+CGNSPWR=1): went from 32mA to 64mA
+* USB + connected to network + GPRS disabled (AT+CGATT=0): no effect (stayed at 32mA)
+* USB + Minimum functionality mode (AT+CFUN=0): not connected to network but made no difference in current consumption. (I was shocked, maybe firmware issue)
+* USB + Disable RF (AT+CFUN=4): again, made no difference at all!
+* USB + Opening data connection (AT+SAPBR=1,1): went to ~116mA for about 17s then back down to 32mA
+* USB + Sending data to dweet.io ("dweet.io/dweet/for/865235030022467?temp=611.31&batt=3600"): went to 116mA for about 12s then back down to 32mA (NOTE: it only starts drawing this current when running "AT+HTTPACTION=0")
+* USB + Sending SMS text ("hello-world"): ___mA for about 8-9 seconds
 
 ## Conclusions
 The following list of values are inferred from the current measurements above.
-* Connected to LTE CAT-M1 network, idle: ~14mA
-* GPS adds ~28mA
-* Connecting USB adds ~21mA
-* Data transmission over LTE CAT-M1 is ~81-90mA
-* Sending SMS draws ~90mA
+* Connected to LTE CAT-M1 network, idle: ~12mA
+* GPS adds ~32mA
+* Connecting USB adds ~20mA
+* Data transmission over LTE CAT-M1 is ~96mA
+* Sending SMS draws ~__mA
