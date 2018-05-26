@@ -42,5 +42,5 @@ The following list of current consumption values of the shield are inferred from
 * Connected to LTE CAT-M1 network, idle: ~12mA
 * GPS adds ~32mA
 * Connecting USB adds ~20mA
-* Data transmission over LTE CAT-M1 is ~96mA
+* Data transmission over LTE CAT-M1 is ~96mA for ~12s
 * Sending SMS draws ~96mA for ~10s
