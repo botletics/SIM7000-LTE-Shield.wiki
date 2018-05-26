@@ -33,11 +33,7 @@ Below are the measured values while connected to the AT&T LTE CAT-M1 network (LT
 * Disabling GPRS: 80.6mA for about 1-2s then back to 12.7mA
 * Sending data to dweet.io: 
 * Sending SMS text ("hello-world"): 89.4mA for about 8-9 seconds
-
 * Temperature sensor disabled: 
-
-* Disabling GPRS ("g" command): 10.6mA???
-
 * Minimum functionality mode (AT+CFUN=0):
 * Powered off (AT+CPOWD=1 or pulsing PWRKEY): 
 
