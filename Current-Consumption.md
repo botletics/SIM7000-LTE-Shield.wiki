@@ -33,7 +33,7 @@ Below are the measured values while connected to the AT&T LTE CAT-M1 network (LT
 * USB + Minimum functionality mode (AT+CFUN=0): not connected to network but made no difference in current consumption. (I was shocked, maybe firmware issue)
 * USB + Disable RF (AT+CFUN=4): again, made no difference at all!
 * USB + Opening data connection (AT+SAPBR=1,1): went to ~116mA for about 17s then back down to 32mA
-* USB + Sending data to dweet.io ("dweet.io/dweet/for/865235030022467?temp=611.31&batt=3600"): went to 116mA for about 12s then back down to 32mA (NOTE: it only starts drawing this current when running "AT+HTTPACTION=0")
+* USB + Sending data to dweet.io (HTTP GET request to "dweet.io/dweet/for/865235030022467?temp=611.31&batt=3600"): went to 116mA for about 12s then back down to 32mA (NOTE: it only starts drawing this current when running "AT+HTTPACTION")
 * USB + Sending SMS text ("hello-world"): 116mA for about 10s
 
 ## Conclusions
