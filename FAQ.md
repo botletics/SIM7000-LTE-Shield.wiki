@@ -60,7 +60,7 @@ In order to get the most efficient support, if you can't solve your problem afte
 
 **SIM Card:** Hologram SIM, AT&T Trio SIM, other? Is the SIM registered online?
 
-**LiPo Battery:** Yes/No? If yes, what type? (Ex: 3.7V/1200mAH)
+**3.7V LiPo Battery (>500mAH):** Yes/No? NOTE: If your shield power cycles (turns on, then turns off later by itself, etc. then you will need a LiPo battery to fix the problem!)
 
 **Software:** Arduino IDE, LTE_Demo example sketch, etc?
 
