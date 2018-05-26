@@ -9,7 +9,7 @@ A: This shield is directly compatible with 5V Arduino boards that have the stand
 
 A: Certainly! You just have to wire it up externally and I've included [full documentation of the shield's pinouts](https://github.com/botletics/SIM7000-LTE-Shield/wiki/Pinouts). Note that since the Raspberry Pi runs on 3.3V logic you will need to follow the instructions on how to supply your own logic voltage by using the solder jumper on the back of the board. Note: This feature is only implemented for boards during or after 1 Feb 2018.
 
-**_Q: I live in XXXXXXXXXX. Which version should I choose?_**
+**_Q: I live in XXXX country. Which version should I choose?_**
 
 A: There are three versions of the shield and it's important that you select the right one! For help on this please visit this [Github wiki page](https://github.com/botletics/SIM7000-LTE-Shield/wiki/Board-Versions). Note that this shield does *not* work on traditional LTE like CAT-1, 3, 5, 6, etc., so make sure you have CAT-M1 or NB-IoT in your area, or in the case of SIM7000C and SIM7000E, you can also use 2G or 2.5G fallback.
 
@@ -19,13 +19,13 @@ A: Unfortunately, no, this shield doesn't currently have audio support. However,
 
 **_Q: Do I need a LiPo battery for my shield?_**
 
-A: SIM7000A shields usually run just fine without a LiPo battery and the battery was mainly introduced so that the SIM7000C and SIM7000E shields can operate on GSM which draws a lot of power (about 4-5 times more than CAT-M1). However, it's definitely safer to use a LiPo battery to completely eliminate the chances for it being sluggish to connect to the network and to prevent possible power cycling during higher current draws (it depends on the network too!). So bottom line, if you're a SIM7000A user you *maybe* can disregard the battery and just power up the Arduino and everything might run just fine, but if you're using the SIM7000C or SIM7000E version it would be best to get use a LiPo battery. However, if you're not using GSM it can be circumvented via AT commands to make it only operate on CAT-M and NB-IoT modes.
+A: SIM7000A shields usually run just fine without a LiPo battery and the battery was mainly introduced so that the SIM7000C and SIM7000E shields can operate on GSM which draws a lot of power (about 4-5 times more than CAT-M1). However, it's definitely safer to use a LiPo battery to completely eliminate the chances for it being sluggish to connect to the network and to prevent possible power cycling during higher current draws (it depends on the network too!). So bottom line, if you're a SIM7000A user you *maybe* can disregard the battery and just power up the Arduino and everything might run just fine, but if you're using the SIM7000C or SIM7000E version it would be best to get use a LiPo battery. However, if you're not using GSM you may be able to circumvent it via AT commands to make it only operate on CAT-M and NB-IoT modes.
 
 ## Troubleshooting
 
 **_Q: The SIM7000 power LED isn't turning on when I power my Arduino. Is that normal?_**
 
-A: This is perfectly normal! The power LED only turns on when the PWRKEY pin is pulsed LOW. This is taken care of in the example sketches I provide, so after you upload and run the code the shield should turn on shortly thereafter! If the LED on the shield doesn't turn on shortly after running the example sketch, see the next section. The shield must be on in order for the Arduino to find and communicate with it!
+A: This is perfectly normal! The power LED only turns on when the PWRKEY pin is pulsed LOW. This is taken care of in the example sketches I provide, so after you upload and run the code the shield should turn on shortly thereafter! If the LED on the shield doesn't turn on shortly after running the example sketch, see the next section. The shield must be on in order for the Arduino to find and communicate with it! You can also manually use a jumper wire and touch the PWRKEY pin to GND for a second or two, then release and the module should power on a few seconds later.
 
 **_Q: The shield still isn't turning on, even after running the example sketch._**
 
@@ -41,7 +41,7 @@ A: The first thing you should do is make sure your SIM card is activated online.
 
 **_Q: My shield is constantly rebooting when I plug in a SIM card. What's causing this?_**
 
-A: This might happen on the SIM7000C or SIM7000E versions if your SIM card is only GSM-compatible or if you don't have CAT-M1 or NB-IoT in your area (in which the module "falls back" to GSM) and if you didn't connect a LiPo battery to the shield. If you somehow get this issue and are sure you have CAT-M1 or NB-IoT connection in your area but want to try it without using a battery, try using "AT+CNMP=38" to set the module to only use LTE mode (and not GSM) and also "AT+COPS=0".
+A: This is a common problem that occurs when you don't have a LiPo battery connected to the shield and is particularly important for SIM7000C, E, and G modules which support GSM fallback (which draws lots of current). If you get this issue and are sure you have CAT-M1 or NB-IoT connection in your area but want to try it without using a battery, try using "AT+CNMP=38" to set the module to only use LTE mode (and not GSM) and also "AT+COPS=0".
 
 **_Q: I've done everything right and my module sees available networks with AT+COPS=? but I can't connect to them_**
 
