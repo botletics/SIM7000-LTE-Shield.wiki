@@ -34,7 +34,7 @@ Below are the measured values while connected to the AT&T LTE CAT-M1 network (LT
 * USB + Disable RF (AT+CFUN=4): again, made no difference at all!
 * USB + Opening data connection (AT+SAPBR=1,1): went to ~116mA for about 17s then back down to 32mA
 * USB + Sending data to dweet.io ("dweet.io/dweet/for/865235030022467?temp=611.31&batt=3600"): went to 116mA for about 12s then back down to 32mA (NOTE: it only starts drawing this current when running "AT+HTTPACTION=0")
-* USB + Sending SMS text ("hello-world"): ___mA for about 8-9 seconds
+* USB + Sending SMS text ("hello-world"): 116mA for about 10s
 
 ## Conclusions
 The following list of values are inferred from the current measurements above.
@@ -42,4 +42,4 @@ The following list of values are inferred from the current measurements above.
 * GPS adds ~32mA
 * Connecting USB adds ~20mA
 * Data transmission over LTE CAT-M1 is ~96mA
-* Sending SMS draws ~__mA
+* Sending SMS draws ~96mA for ~10s
