@@ -10,8 +10,6 @@ The following numbers are the current consumption levels that are listed by data
 
 ### SIM7000
 The numbers below are from the [hardware design document](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/SIM7000%20Documentation/Technical%20Documents/SIM7000%20Hardware%20Design_V1.03.pdf):
-* Minimum functionality mode (RF + SIM + USB + serial disabled): 
-* Flight mode (RF disabled, USB + serial functional):
 * Power Saver Mode (PSM) mode: 9uA
 * Powered off: 7uA
 * Sleeping: 1mA
@@ -20,27 +18,27 @@ The numbers below are from the [hardware design document](https://github.com/bot
 * LTE data (on LTE band B12): 167mA @ 23dbm, 109mA @ 10dbm
 
 ### Temperature Sensor
-The [MCP9808 datasheet](http://ww1.microchip.com/downloads/en/DeviceDoc/25095A.pdf) says the following:
+Since we're mainly focusing on the SIM7000 module, we're going to assume the temperature sensor's impact on overall current consumption is negligible. The [MCP9808 datasheet](http://ww1.microchip.com/downloads/en/DeviceDoc/25095A.pdf) says the following:
 * Operating: 200uA
 * Shutdown: 0.1uA
 
 ## Measured Values
 Below are the measured values while connected to the AT&T LTE CAT-M1 network (LTE band 12):
-* Connected to AT&T LTE CAT-M1 network, idle: 12.7mA
+* Connected to AT&T LTE CAT-M1 network, idle: 13.4mA
 * Connected to network + micro USB plugged in: 33.9mA
 * Connected to network + GPS enabled: 40.3mA
-* Enabling GPRS: 80.6mA for about 17s, then back to idle current of 12.7mA
-* Disabling GPRS: 80.6mA for about 1-2s then back to 12.7mA
-* Sending data to dweet.io: 
+* Enabling GPRS: 80.6mA for about 17s, then back to idle current of 13.4mA
+* Disabling GPRS: 80.6mA for about 1-2s then back to 13.4mA
+* Sending data to dweet.io: 80.6mA for about 14s, then back to 13.4mA (with very brief spikes up to 280mA at the beginning)
 * Sending SMS text ("hello-world"): 89.4mA for about 8-9 seconds
-* Temperature sensor disabled: 
-* Minimum functionality mode (AT+CFUN=0):
-* Powered off (AT+CPOWD=1 or pulsing PWRKEY): 
+* Minimum functionality mode (AT+CFUN=0): Went from 13.4mA down to 10.1mA
+* SIM7000 Powered off (AT+CPOWD=1): 6.7mA (Note: this is shield consumption with "DONE" LED on, not SIM7000 alone)
+* SIM7000 Powering on (pulsing PWRKEY low): Went from 6.7mA to about 90mA for around 12s, then stabilized at 13.4mA
 
 ## Conclusions
 The following list of values are inferred from the current measurements above.
-* Connected to LTE CAT-M1 network, idle: 12.7mA
-* GPS adds 27.6mA
-* Connecting USB adds 21.2mA
-* Data transmission over CAT-M peaks out at ~___mA
-* Temperature sensor adds __mA
+* Connected to LTE CAT-M1 network, idle: ~14mA
+* GPS adds ~28mA
+* Connecting USB adds ~21mA
+* Data transmission over LTE CAT-M1 is ~81-90mA
+* Sending SMS draws ~90mA
