@@ -50,7 +50,7 @@ A: If you simply cannot connect to the network and it always says not connected 
 ## Getting Help
 In order to get the most efficient support, if you can't solve your problem after reading the FAQ above please copy/paste and fill out the info below and include this in your email for support:
 
-**Problem Description:** Not turning on, not connecting to network, etc. (please be descriptive)
+**Problem Description:** Not turning on, not connecting to network, not able to establish serial communication with the shield, power cycling, etc. (please be descriptive)
 
 **Country:** USA, Norway, Australia, etc.
 
