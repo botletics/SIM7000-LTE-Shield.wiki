@@ -1,7 +1,7 @@
 Here we'll attempt to document the current consumption, which is by far the most important aspect of low-power IoT design. As you might know, cellular is usually very power-hungry and can draw much more than desired, but in this case we're using the low-power LTE CAT-M and NB-IoT standards which are optimized for IoT, so the numbers look a lot more impressive than 2G, 3G, or traditional 4G LTE.
 
 ## Hardware Setup
-In this tutorial we'll be testing a [Botletics SIM7000A shield](https://www.botletics.com/products/sim7000-shield) operating in the United States on the Verizon LTE CAT-M1 network. NB-IoT theoretically draws even less power so these numbers should be a good benchmark for your reference.
+In this tutorial we'll be testing a [Botletics SIM7000A shield](https://www.botletics.com/products/sim7000-shield) operating in the United States on the AT&T LTE CAT-M1 network. NB-IoT theoretically draws even less power so these numbers should be a good benchmark for your reference.
 
 For current measurements we'll be using an official EEVBlog uCurrent GOLD precision multimeter in conjunction with a Sigilent SDS1052DL+ oscilloscope to measure current consumption as a function of time in various operating modes. AT commands were sent directly to the shield via USB and the shield was powered by a 3.7V/1200mAH LiPo battery (fully-charged). The output RMS voltage of the uCurrent was then measured by the oscilloscope to get the current in a 1mV/1mA ratio. NOTE: No Arduino or other microcontroller was used in an attempt to isolate and document the shield itself without other external factors (like 5V rail current, etc).
 
