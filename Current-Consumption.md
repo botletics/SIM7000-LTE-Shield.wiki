@@ -37,7 +37,8 @@ Below are the measured values while connected to the AT&T LTE CAT-M1 network (LT
 * USB + Sending SMS text ("hello-world"): 116mA for about 10s
 
 ## Conclusions
-The following list of values are inferred from the current measurements above.
+The following list of current consumption values of the shield are inferred from the measurements above. Please note that your application may vary.
+* SIM7000 module powered off: entire shield draws 8mA on 3.7V LiPo battery
 * Connected to LTE CAT-M1 network, idle: ~12mA
 * GPS adds ~32mA
 * Connecting USB adds ~20mA
