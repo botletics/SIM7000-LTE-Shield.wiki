@@ -10,6 +10,8 @@ Recently (as of March 2018) SIMCom has been distributing the SIM7000A in two ver
 
 **Note:** The A-A and A-V modules will still be labeled as "SIM7000A" on the sticker, but the way you can tell the difference is that 7000A-A is part number "P/N: S2-107H8" and 7000A-V is "P/N: S2-10736".
 
+May 2018 Update: SIMCom will soon be combining the SIM7000A-A and SIM7000A-V into a single SIM7000A module via firmware to support both AT&T and Verizon.
+
 Generally speaking the suffix denotes the region. For example, "A" for "American", "C" for "Chinese", "E" for "European", and the "G" is for "Global" (basically all the previous versions combined into a single module!). These regions are called ITU regions and correspond to the highlighted geographical areas shown in the map below:
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/ITU%20Regions.png]]
