@@ -18,7 +18,7 @@ The numbers below are from the [hardware design document](https://github.com/bot
 * LTE data (on LTE band B12): 167mA @ 23dbm, 109mA @ 10dbm
 
 ### Temperature Sensor
-Since we're mainly focusing on the SIM7000 module, we're going to assume the temperature sensor's impact on overall current consumption is negligible. The [MCP9808 datasheet](http://ww1.microchip.com/downloads/en/DeviceDoc/25095A.pdf) says the following:
+Since in our setup the 5V rail isn't even connected, the temperature doesn't affect our measurements at all, but for reference here are the the values from the [MCP9808 datasheet](http://ww1.microchip.com/downloads/en/DeviceDoc/25095A.pdf):
 * Operating: 200uA
 * Shutdown: 0.1uA
 
