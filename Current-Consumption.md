@@ -26,7 +26,7 @@ Since in our setup the 5V rail isn't even connected, the temperature doesn't aff
 
 ## Measured Values
 Below are the measured values while connected to the AT&T LTE CAT-M1 network (LTE band 12). Please note that USB was connected for the entire test (except for testing when it was disconnected), so the current consumption values measured below include the USB current.
-* USB connected + SIM7000 powered off (AT+CPOWD=1): 8mA (note: plugging/unplugging USB makes no difference on current when the modem is off)
+* USB connected + SIM7000 powered off (AT+CPOWD=1): 7.44uA (note: plugging/unplugging USB makes no difference on current when the modem is off)
 * USB + SIM7000 powering on (pulsing PWRKEY low): Went to about 112mA for around 12s, then stabilized at 32mA (value below)
 * USB + connected to AT&T LTE CAT-M1 network: 32mA (+CFUN: 1 and +CGATT: 1)
 * No USB (disconnected) + connected to network: went from 32mA down to 12mA
@@ -39,7 +39,7 @@ Below are the measured values while connected to the AT&T LTE CAT-M1 network (LT
 * USB + Sending SMS text ("hello-world"): 116mA for about 10s
 
 ## Conclusions
-The following list of current consumption values of the shield are inferred from the measurements above. Please note that your application may vary. All in all, the advertised current consumption in low power modes (off and minimum functionality, etc.) do not seem accurate. I am currently contacting SIMCom for an explanation as to why this might be the case.
+The following list of current consumption values of the shield are inferred from the measurements above. Please note that your application may vary. All in all, the advertised current consumption in low power modes (off and minimum functionality, etc.) are accurate. However, I am currently contacting SIMCom for an explanation as to why the AT+CFUN=0 and AT+CFUN=4 commands don't affect current consumption.
 * SIM7000 module powered off: entire shield draws 8mA on 3.7V LiPo battery
 * Connected to LTE CAT-M1 network, idle: ~12mA
 * GPS adds ~32mA
