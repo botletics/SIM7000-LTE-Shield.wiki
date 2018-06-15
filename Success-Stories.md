@@ -18,8 +18,8 @@ Note: the SIM7000C and E versions require a LiPo battery connection for GSM mode
 - Spain: Works on Telefonica 2G network and Vodafone NB-IoT
 - Sweden: Sends data via HTTP on GSM network. Waiting for feedback on NB-IoT
 - Norway: Works on GSM network!
+- Taiwan: Works with local Taiwanese SIM card
 - Singapore: Waiting for feedback
-- Taiwan: Waiting for feedback
 - Finland: Waiting for feedback
 - Denmark: Waiting for feedback
 - Switzerland: Waiting for feedback
