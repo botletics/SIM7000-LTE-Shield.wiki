@@ -47,6 +47,10 @@ A: This is a common problem that occurs when you don't have a LiPo battery conne
 
 A: If you simply cannot connect to the network and it always says not connected or searching, try running the command AT+CGDCONT=1,"IPV4V6","hologram" and see if it then connects. It should then either automatically connect to the network but if it doesn't, use AT+COPS to connect to one of the networks listed out from AT+COPS=?
 
+**_Q: I have a SIM7000E and sometimes the module will randomly crash and won't reset until I pulse the module's reset pin or reset power to it. What's causing this?_**
+
+A: This particular problem was reported by a user of the SIM7000E running firmware version 1351B03SIM7000E and was fixed by updating the firmware version to 1351B05V01SIM7000E.
+
 ## Getting Help
 In order to get the most efficient support, if you can't solve your problem after reading the FAQ above please copy/paste and fill out the info below and include this in your email for support:
 
