@@ -21,6 +21,6 @@ For those of you updating the SIM7000E module, it may be worth checking out [thi
 
 - Unzip the firmware file (like "1351B05V07SIM7000E.rar") to a convenient location. The file name indicates the firmware version number. For example, an older version might have "1351B01" at the beginning.
 
-- Unzip the "QPST.WIN.2.7 Installer-00438.3" file and run the "QPST.X.X.XXX.msi" file and follow the installation procedures.
+- Go to the "QPST Tool" folder in Github and collect the files together as you see them on Github (unfortunately I could not upload a zip file because it was too large for Github). Run the "QPST.WIN.2.7 Installer-00438.3" file and run the "QPST.X.X.XXX.msi" file and follow the installation procedures.
 
 - Unzip the "SIM7000 QDL V1.34 Only for Update.zip" file to the same location as the other files and run the "sim7000 qdl v1.XX only for update.exe" file. In the folder you should also see a Word doc named "SIM7000 QDL Only for update User Guide". Follow the instructions in that document and you should be good to go!
