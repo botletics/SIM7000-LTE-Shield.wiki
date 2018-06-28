@@ -19,7 +19,7 @@ For those of you updating the SIM7000E module, it may be worth checking out [thi
 ## Updating Firmware
 - First of all, please go to the [Firmware folder on Github](https://github.com/botletics/SIM7000-LTE-Shield/tree/master/SIM7000%20Documentation/Firmware%20Updater%20Tool) and download all the files.
 
-- Unzip the firmware file ("1351B03V07SIM7000E.rar") to a convenient location. The file name indicates the firmware version number. For example, an older version might have "1351B01" at the beginning.
+- Unzip the firmware file (like "1351B05V07SIM7000E.rar") to a convenient location. The file name indicates the firmware version number. For example, an older version might have "1351B01" at the beginning.
 
 - Unzip the "QPST.WIN.2.7 Installer-00438.3" file and run the "QPST.X.X.XXX.msi" file and follow the installation procedures.
 
