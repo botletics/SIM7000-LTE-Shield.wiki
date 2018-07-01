@@ -24,3 +24,7 @@ For those of you updating the SIM7000E module, it may be worth checking out [thi
 - Go to the "QPST Tool" folder in Github and collect the files together as you see them on Github (unfortunately I could not upload a zip file because it was too large for Github). You basically need the entire "QPST Tool" folder to be on your computer. Run the "QPST.X.X.XXX.msi" file and follow the installation procedures. (You may also need to run the setup.exe file first.)
 
 - Unzip the "SIM7000 QDL V1.34 Only for Update.zip" file to the same location as the other files and run the "sim7000 qdl v1.XX only for update.exe" file. In the folder you should also see a Word doc named "SIM7000 QDL Only for update User Guide". Follow the instructions in that document and you should be good to go!
+
+NOTE: If you get the following prompt in the background while running the QDL tool, don't worry about it, the application should still work fine.
+
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/QDL%20Tool%20Windows%20Compatibility%20Prompt.PNG]]
