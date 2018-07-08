@@ -22,7 +22,7 @@ The first thing you need to do in the IoT_Example sketch is to define which prot
 
 Doing this is crucial because this sets which blocks of code will run in the program. Later when you upload the program, feel free to try each method! Note that there are two platforms used for MQTT: Adafruit IO (which I'll classify as proprietary) and CloudMQTT (which can be seamlessly expanded to most other non-proprietary MQTT protocols simply by changing the credentials)
 
-The next thing you need to do is make sure the right APN is set in the setup() function. By default it is set for the Hologram SIM card that comes with every shield kit, but if you're using a different SIM card please change the APN accordingly.
+The next thing you need to do is make sure the right APN is set in the setup() function. By default it is set for the Hologram global SIM card which you can [pick up alongside the Botletics shield](https://www.botletics.com/products/hologram-sim), but if you're using a different SIM card please change the APN accordingly.
 
 `fona.setGPRSNetworkSettings(F("hologram")); // For Hologram developer SIM card`
 
