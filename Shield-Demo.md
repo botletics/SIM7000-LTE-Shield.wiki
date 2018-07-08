@@ -45,7 +45,7 @@ Note that if you are using hardware serial (like if you are externally wiring th
 
 - To test if you can actually do something with your module, enter "w". It will prompt you to enter the URL of the webpage you want to read, and copy/paste the example URL "**dweet.io/get/latest/dweet/for/sim7000test123**" and press enter. Shortly thereafter it should give you the message "**{"this":"failed","with":404,"because":"we couldn't find this"}**"
 
-- Now let's test sending dummy data to [dweet.io](http://dweet.io/), a free cloud API by entering "2" in the serial monitor. You should see it run through some AT commands. You should get a "200" status code and the AT commands should run smoothly. If you get a 601 code please check if you actually initialized the 4G connection with the command "G", and if you get 404 make sure your URL is correct!
+- Now let's test sending dummy data to [dweet.io](http://dweet.io/), a free cloud API by entering "2" in the serial monitor. You should see it run through some AT commands and get a "200" status code while the AT commands run smoothly. If you get a 601 code please check if you actually initialized the 4G connection with the command "G", and if you get 404 make sure your URL is correct!
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Send%20to%20Dweet.JPG]]
 
