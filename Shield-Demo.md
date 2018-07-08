@@ -29,7 +29,7 @@ Note that if you are using hardware serial (like if you are externally wiring th
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Signal%20Strength.JPG]]
 
-- Now that you're connected, let's see some more details about the connection by using the "1" command. (If you're not connected, try the next command first, then return to this). The following example shows that we are currently connected to LTE CAT-M1 on band 13. Check the command "AT+CPSI" in the AT command manual for more info on the other values listed there. The second command ("AT+COPS?") gives you the current mode and carrier name. Since I'm using a Hologram SIM card it shows "Verizon Wireless Hologram" and the number 8 after it also indicates that it's LTE CAT-M1.
+- Now that you're connected, let's see some more details about the connection by using the "1" command. (If you're not connected, try the next command first, then return to this). The following example shows that we are currently connected to LTE CAT-M1 on band 13. Check the command "AT+CPSI" in the AT command manual for more info on the other values listed there. The second command ("AT+COPS?") gives you the current mode and carrier name. Since I'm using a Hologram SIM card in the United States it shows "Verizon Wireless Hologram" and the number 8 after it also indicates that it's LTE CAT-M1.
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Network%20Info.JPG]]
 
