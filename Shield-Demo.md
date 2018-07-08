@@ -16,8 +16,6 @@ Notice how there will most likely be some weird characters that should be someth
 
 and that's it! You should see the IMEI number and then following that will be a giant list of command options to try out!
 
-UPDATE: Apparently users of the SIM7000E have indicated that the baud rate actually is permanent, even after power cycling. If you happen to have a module like this, then go you! You can simply comment out the 115200 baud rate stuff after initializing the baud rate the first time.
-
 Note that if you are using hardware serial (like if you are externally wiring the SIM7000 board to another board) you most likely won't have to deal with the baud rate reset issue since you can simply use the default 115200. However, it's good just to be aware of this! Also, hats off to anyone who can figure out why the module won't retain the baud rate setting!
 
 ## Trying out Commands!
