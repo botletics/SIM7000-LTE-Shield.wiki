@@ -19,14 +19,17 @@ Note: the SIM7000C and E versions require a LiPo battery connection for GSM mode
 - Sweden: Sends data via HTTP on GSM network. Waiting for feedback on NB-IoT
 - Norway: Works on GSM network!
 - Taiwan: Works with local Taiwanese SIM card
-- Singapore: Waiting for feedback
-- Finland: Waiting for feedback
-- Denmark: Waiting for feedback
-- Switzerland: Waiting for feedback
-- Germany: Waiting for feedback
-- Belgium: Waiting for feedback
-- United Kingdom: Waiting for feedback
-- New Zealand: Waiting for feedback
+- Turkey: 
+- Singapore: 
+- Finland: 
+- Denmark: 
+- Switzerland: 
+- Germany: 
+- Belgium: 
+- Hungary:
+- Bolivia: 
+- United Kingdom: 
+- New Zealand: 
 
 ### Failures
 - So far no complaints!
@@ -34,14 +37,14 @@ Note: the SIM7000C and E versions require a LiPo battery connection for GSM mode
 
 ## SIM7000C Version
 ### Successes
-- China: Waiting for feedback
-- Hong Kong: Waiting for feedback
-- Japan: Waiting for feedback
 - Singapore: Works on LTE CAT-M1 with Telco SIM card
-- Australia: Waiting for feedback
-- South Africa: Waiting for feedback
-- South Korea: Waiting for feedback
-- India: Waiting for feedback
+- China: 
+- Hong Kong: 
+- Japan: 
+- Australia: 
+- South Africa: 
+- South Korea: 
+- India: 
 
 ### Failures
 - None yet!
