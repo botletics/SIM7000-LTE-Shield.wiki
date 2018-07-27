@@ -1,5 +1,14 @@
 For those of you who would like to know where the shield is tested to work, check this out! If you get it working, please email me at botletics@gmail.com, especially if you got it working in a different location than those in this list!
 
+If you would like to contribute, please copy/paste, fill out, and email the following form to me so I can add it here:
+
+- Name of the SIM card (please be specific): Hologram global SIM card
+- Link to buy it: https://hologram.io/iot-sim-card/
+- APN you used: For example, "hologram" or Auto (AT+CAPNMODE=0)
+
+Your feedback is greatly appreciated!
+
+
 ## SIM7000A Version
 ### Successes
 - United States: Works all over the United States with the Hologram SIM card on both Verizon and AT&T LTE CAT-M1 networks
