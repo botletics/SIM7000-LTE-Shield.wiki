@@ -3,7 +3,7 @@ For those of you who would like to know where the shield is tested to work, chec
 
 In an attempt to provide more detailed info, if you would like to contribute, please copy/paste, fill out, and email the following form to me so I can add it here:
 
-- **Name of SIM card** (please be specific): For example, "Hologram global SIM card"
+- **Name of SIM card**: For example, "Hologram global SIM card"
 - **Link to buy it**: For example, https://hologram.io/iot-sim-card/
 - **SIM card APN**: For example, "hologram" or Auto (AT+CAPNMODE=0)
 
