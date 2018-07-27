@@ -1,6 +1,7 @@
 For those of you who would like to know where the shield is tested to work, check this out! If you get it working, please email me at botletics@gmail.com, especially if you got it working in a different location than those in this list!
 
-If you would like to contribute, please copy/paste, fill out, and email the following form to me so I can add it here:
+
+In an attempt to provide more detailed info, if you would like to contribute, please copy/paste, fill out, and email the following form to me so I can add it here:
 
 - **Name of SIM card** (please be specific): Hologram global SIM card
 - **Link to buy it**: https://hologram.io/iot-sim-card/
