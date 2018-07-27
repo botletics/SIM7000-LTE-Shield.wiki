@@ -6,6 +6,7 @@ In an attempt to provide more detailed info, if you would like to contribute, pl
 - **Name of SIM card**: For example, "Hologram global SIM card"
 - **Link to buy it**: For example, https://hologram.io/iot-sim-card/
 - **SIM card APN**: For example, "hologram" or Auto (AT+CAPNMODE=0)
+- **Connected Network**: For example, "Verizon LTE CAT-M1 network, Band 13" or "Vodafone NB-IoT network". Use AT+CPSI? and AT+COPS? to check this.
 
 Your feedback is greatly appreciated!
 
