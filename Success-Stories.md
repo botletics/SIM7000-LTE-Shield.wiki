@@ -15,7 +15,7 @@ Your feedback is greatly appreciated!
 ### Successes
 - United States: Works all over the United States with the Hologram SIM card on both Verizon and AT&T LTE CAT-M1 networks
 - Canada: Works on Bell's LTE-M network
-- I can't wait to test it on the T-Mobile NB-IoT network that's launching soon!
+- I can't wait to test it on the T-Mobile NB-IoT network which should be launching soon!
 
 ### Failures
 - So far no complaints!
