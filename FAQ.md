@@ -15,7 +15,7 @@ A: There are three versions of the shield and it's important that you select the
 
 **_Q: Does the SIM7000 shield have audio support?_**
 
-A: Unfortunately, no, this shield doesn't currently have audio support. However, I'm planning on making a new high-speed LTE shield right after this one that does have audio so stay tuned! Also, voice over LTE (VoLTE) seems to be under development by SIMCom engineers.
+A: Unfortunately, no, this shield doesn't currently have audio support. However, check out the [SIM7500 LTE CAT-1 shield](https://github.com/botletics/SIM7500-LTE-Shield) which does support voice calling like a boss!
 
 **_Q: Do I need a LiPo battery for my shield?_**
 
