@@ -31,17 +31,13 @@ A: This is perfectly normal! The power LED only turns on when the PWRKEY pin is 
 
 A: In rare cases the physical connection between the stacking female headers and the Arduino headers may not be entirely secure. To debug the problem, try using a male-to-male jumper wire to temporarily connect the PWRKEY pin to GND for less than half a second or so and see if the shield turns on. If it does, the physical connection of the headers might be an issue. To remedy this, tin the stacking female header contacts (mainly 5V/GND, TX/RX, and PWRKEY pin) with a small amount of solder to make the connection more secure and see if that helps.
 
-**_Q: The shield always measures about 3600mV (or 4200 for v5 shields) regardless of my battery level. Why is that?_**
-
-A: If you don't have a battery connected to the shield The SIM7000 module will operate on a fixed voltage and therefore the supply voltage it measures will always be around the same value.
-
 **_Q: My shield isn't connecting to the network with a SIM card is inserted. How do I fix this?_**
 
 A: The first thing you should do is make sure your SIM card is activated online. For a Hologram SIM card activate it on the [Hologram dashboard](https://dashboard.hologram.io/). When activating you should also make sure you have the [appropriate zone selected](https://hologram.io/finding-best-iot-cellular-coverage/) (zone 1 or 2). Next, in the Arduino code go to the line that says "fona.setGPRSNetworkSettings(F("hologram"));" and make sure you have the right APN settings entered. By default it's set to work with a Hologram SIM card. Also check to make sure the antenna is properly connected (remember, the antenna wires criss-cross). After that's done, run the "FONA_LTE_Test" sketch and enter the command "n" to see the network registration. If it says "Searching" wait a little bit and see if it connects. If it doesn't, enter the command "G" to enable GPRS and set the APN then see if it connects to the network. Some networks are simply not supported and I cannot guarantee that this shield will work with all SIM cards. I can confirm that the Hologram SIM card works on the Verizon network in the USA, and the AT&T Trio SIM card also works in the USA. Anything other than Verizon or AT&T is not guaranteed to work but please let me know if you did get another carrier working!
 
 **_Q: My shield is constantly rebooting when I plug in a SIM card. What's causing this?_**
 
-A: This is a common problem that occurs when you don't have a LiPo battery connected to the shield and is particularly important for SIM7000C, E, and G modules which support GSM fallback (which draws lots of current). If you get this issue and are sure you have CAT-M1 or NB-IoT connection in your area but want to try it without using a battery, try using "AT+CNMP=38" to set the module to only use LTE mode (and not GSM) and also "AT+COPS=0".
+A: This is a common problem that occurs when you don't have a LiPo battery connected to the shield and is particularly important for SIM7000C, E, and G modules which support GSM fallback (which draws lots of current) but can also happen on SIM7000A units. If you get this issue and are sure you have CAT-M1 or NB-IoT connection in your area but want to try it without using a battery, try using "AT+CNMP=38" to set the module to only use LTE mode (and not GSM) and also "AT+COPS=0".
 
 **_Q: I've done everything right and my module sees available networks with AT+COPS=? but I can't connect to them_**
 
