@@ -58,7 +58,7 @@ In order to get the most efficient support, if you can't solve your problem afte
 
 **Modem:** SIM7000 shield and version (A-A, A-V, C, E, G)
 
-**SIM Card:** Hologram SIM, AT&T Trio SIM, other? Is the SIM registered online?
+**SIM Card:** Hologram SIM, AT&T Trio SIM, other? Is the SIM registered online? NOTE: You will most likely need a LTE CAT-M1 or NB-IoT SIM card from a *local provider* if you are outside the USA. Hologram does not have wide coverage for CAT-M1/NB-IoT outside the USA as these are relatively new technology.
 
 **3.7V LiPo Battery (>500mAH):** Yes/No? NOTE: If your shield power cycles (turns on, then turns off later by itself, etc. then you will need a LiPo battery to fix the problem!)
 
