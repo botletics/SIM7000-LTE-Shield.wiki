@@ -59,3 +59,8 @@ Note: the SIM7000C and E versions require a LiPo battery connection for GSM mode
 
 ### Failures
 - None yet!
+
+## SIM7000G Version
+This version should work in any place where the SIM7000A/C/E versions operate, but let's document it anyway!
+### Successes
+- Australia: Works great on Telstra network
