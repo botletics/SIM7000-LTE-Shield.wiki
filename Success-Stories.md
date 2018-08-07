@@ -63,4 +63,11 @@ Note: the SIM7000C and E versions require a LiPo battery connection for GSM mode
 ## SIM7000G Version
 This version should work in any place where the SIM7000A/C/E versions operate, but let's document it anyway!
 ### Successes
+- United States: Works great on either Verizon or AT&T LTE CAT-M1 networks, just like SIM7000A
 - Australia: Works great on Telstra network
+- Malaysia:
+- Bolivia:
+- China:
+- Mexico:
+- Canada:
+- Norway:
