@@ -31,11 +31,11 @@ Note: the SIM7000C and E versions require a LiPo battery connection for GSM mode
 - Norway: Works on GSM network!
 - Taiwan: Works with local Taiwanese SIM card
 - Turkey: Connects to Turk Telekom 2G network with Hologram SIM card. Waiting for feedback on NB-IoT.
+- Germany: Works great on NB-IoT with the [1NCE IoT SIM card](https://1nce.com/)
 - Singapore: 
 - Finland: 
 - Denmark: 
 - Switzerland: 
-- Germany: 
 - Belgium: 
 - Hungary:
 - Bolivia: 
