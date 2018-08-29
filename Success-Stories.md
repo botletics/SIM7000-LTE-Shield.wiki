@@ -10,7 +10,6 @@ In an attempt to provide more detailed info, if you would like to contribute, pl
 
 Your feedback is greatly appreciated!
 
-
 ## SIM7000A Version
 ### Successes
 - United States: Works all over the United States with the Hologram SIM card on both Verizon and AT&T LTE CAT-M1 networks
@@ -21,8 +20,6 @@ Your feedback is greatly appreciated!
 - So far no complaints!
 
 ## SIM7000E Version
-Note: the SIM7000C and E versions require a LiPo battery connection for GSM mode in order to function properly.
-
 ### Successes
 - Australia: Works on Telstra network on B28 CAT-M. Waiting for results for B1 and B3 and NB-IoT
 - Netherlands: Works with Vodafone NB-IoT SIM card and T-Mobile NB-IoT SIM card with UDP IP data connectivity
