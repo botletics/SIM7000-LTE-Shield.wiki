@@ -41,7 +41,7 @@ A: This is a common problem that occurs when you don't have a LiPo battery conne
 
 **_Q: I've done everything right and my module sees available networks with AT+COPS=? but I can't connect to them_**
 
-A: If you simply cannot connect to the network and it always says not connected or searching, try running the command AT+CGDCONT=1,"IP","hologram" or AT+CGDCONT=1,"IPV4V6","hologram" then reboot the module (you can turn off with AT+CPOWD=1 then turn back on by pulsing the PWRKEY pin, pin 6) and see if it connects. It should then either automatically connect to the network but if it doesn't, use AT+COPS to connect to one of the networks listed out from AT+COPS=?
+A: If you simply cannot connect to the network and it always says not connected or searching, try running the command AT+CGDCONT=1,"IP","hologram" or AT+CGDCONT=1,"IPV4V6","hologram" then reboot the module (you can turn off with AT+CPOWD=1 then turn back on by pulsing the PWRKEY pin, pin 6) and see if it connects. It should then either automatically connect to the network but if it doesn't, use AT+COPS to connect to one of the networks listed out from AT+COPS=? These instructions are particularly useful for the SIM7000A-A version using the Hologram SIM card.
 
 **_Q: I have a SIM7000E and sometimes the module will randomly crash and won't reset until I pulse the module's reset pin or reset power to it. What's causing this?_**
 
