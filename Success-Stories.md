@@ -60,7 +60,7 @@ Your feedback is greatly appreciated!
 ## SIM7000G Version
 This version should work in any place where the SIM7000A/C/E versions operate, but let's document it anyway!
 ### Successes
-- United States: Works great on either Verizon or AT&T LTE CAT-M1 networks, just like SIM7000A
+- United States: Works great on either Verizon or AT&T LTE CAT-M1 networks, just like SIM7000A. Also can connect to GSM!
 - Australia: Works great on Telstra network
 - Malaysia:
 - Bolivia:
