@@ -14,6 +14,8 @@
 
 [[Shield Demo]]
 
+[[Connecting to Network]]
+
 [[GPS Tracker Example]]
 
 [[SMS Messages]]
