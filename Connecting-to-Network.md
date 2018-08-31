@@ -1,5 +1,6 @@
 If you're having trouble getting your device connected to a cell network, this is the place to be. I'll try to keep this as concise as possible and some of these might sound trivial, so please bear with me:
 * Go online and activate your SIM card, whichever SIM you're using
+* Whichever SIM card you're using, make sure it supports LTE CAT-M or NB-IoT, otherwise you're either stuck on GSM (2G) or nothing at all (as in the case with SIM7000A modules which don't support GSM). The Hologram SIM works great for LTE CAT-M in the USA.
 * Plug the SIM card into the shield and make sure the antenna is properly connected (remember, the LTE and GPS wires criss-cross!)
 * Remember to connect a 3.7V LiPo battery to your shield
 * Make sure the SIM7000 module actually turns on! You should see the green "PWR" light next to the module if it's on
