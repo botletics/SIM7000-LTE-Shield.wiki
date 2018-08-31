@@ -23,7 +23,7 @@ Note that if you are using hardware serial (like if you are externally wiring th
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Network%20Reg.JPG]]
 
-**IMPORTANT:** If you are having troubles connecting to the network automatically, please visit [the next page of this tutorial](https://github.com/botletics/SIM7000-LTE-Shield/wiki/Connecting-to-Network) first, then come back here. Without being connected you're not going to have much fun!
+**IMPORTANT: If you are having troubles connecting to the network automatically, please visit [the next page of this tutorial](https://github.com/botletics/SIM7000-LTE-Shield/wiki/Connecting-to-Network) first, then come back here.** Without being connected you're not going to have much fun!
 
 - Check the network signal strength by entering "i". You should get an RSSI value; the higher this value the better! Mine was 31, which indicates the best signal strength bracket! If you are not connected to a network you will get 99.
 
