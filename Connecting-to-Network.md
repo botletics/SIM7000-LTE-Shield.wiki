@@ -3,9 +3,16 @@ If you're having trouble getting your device connected to a cell network, this i
 * Plug the SIM card into the shield and make sure the antenna is properly connected (remember, the LTE and GPS wires criss-cross!)
 * Remember to connect a 3.7V LiPo battery to your shield
 * Make sure the SIM7000 module actually turns on! You should see the green "PWR" light next to the module if it's on
-* 
+* Make sure you're able to send AT commands to the module and receive responses in some way, either using the [AT command example sketch](https://github.com/botletics/SIM7000-LTE-Shield/wiki/AT-Command-Test) or by [installing USB drivers](https://github.com/botletics/SIM7000-LTE-Shield/wiki/USB-Drivers) (preferred, at least for Windows users).
+* To check your network connection, run the command AT+CREG? and what you want to see is either "+CREG: 0,1" (home) or "+CREG:0,5" (roaming) indicating that you're connected. With the Hologram SIM you'll see "0,5".
 
-Now here's my experience so far with the different SIM7000 versions using the Hologram SIM card:
+So that's enough debugging and checking if you're connected. Now if you're NOT connected, here's some of my experience with the different SIM7000 versions using the Hologram SIM card:
 
 * In the USA the SIM7000A-V connects automatically to Verizon's LTE CAT-M1 network using the Hologram SIM card without having to do anything.
-* In the USA the SIM7000A-A **might** connect automatically to AT&T or Verizon with the Hologram SIM but  conseems to require 
+* If your module doesn't automatically connect (as is the case with SIM7000A-A and SIM7000G in the US with Hologram SIM card), use the command **AT+CGDCONT=1,"IP","hologram"** or **AT+CGDCONT=1,"IPV4V6","hologram"** (with the proper APN of course) and restart the module (power off, power back on). You can power off by pulsing the PWRKEY pin of the module (pin 6) to GND for about 1.5-2s, and turn it back on by pulsing the PWRKEY pin again.
+* For the SIM7000G on firmware version B01 it connected just fine after the AT+CGDCONT command shown above, but on firmware version B02 it would only see a GSM network by default. To fix this I had to run the command **AT+CNMP=38** to select LTE only. To see the options you can use **AT+CNMP=?** and you should see the available options.
+* Furthermore, depending on where you are in the world and what networks are available to you, you may want to use the command **AT+CMNB=1** to choose LTE CAT-M only, etc. Again, you can use **AT+CMNB=?** to see the list of options.
+* If you still don't automatically connect after setting the things above, check which networks your module sees by running **AT+COPS=?** (Note that it might take several seconds). You might get a response like "+COPS: (2,"AT&T","AT&T","310410",7),(1,"310 260","310 260","310260",0),(1,"311 480","311 480","311480",7),(1,"313 100","313 100","313100",7),,(0,1,2,3,4),(0,1,2)"
+* Once you get a list of networks you can try to manually connect to one of them using a command like **AT+COPS=1,2,"310410",7** (Change the six-digit code with the one you see above, as well as the last digit in the command which specifies the mode, like CAT-M, NB-IoT, or GSM).
+
+If you try the things above you should be able to get it connected to a network!
