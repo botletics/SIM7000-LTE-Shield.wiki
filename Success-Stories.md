@@ -38,6 +38,7 @@ Your feedback is greatly appreciated!
 - Bolivia: 
 - United Kingdom: 
 - New Zealand: 
+- France: 
 
 ### Failures
 - So far no complaints!
