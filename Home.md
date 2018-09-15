@@ -5,7 +5,7 @@ To use the shield simply plug the shield into an Arduino, insert a compatible SI
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000%20Shield%20Annotated%20Diagram%20v5.jpg]]
 
-There's also the option to choose your own custom logic voltage level so you're not stuck with 5V logic!
+There's also the option to choose your own custom logic voltage level to use the board with other platforms like ESP8266, ESP32, Raspberry Pi, and anything else you can think of!
 
 You can [order the shield on my website](https://www.botletics.com/products/sim7000-shield)
 
