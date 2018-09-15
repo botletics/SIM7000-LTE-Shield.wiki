@@ -89,11 +89,4 @@ The antenna also has 3M adhesive on the back if in case you want to stick it ont
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/NET%20LED%20Closeup.jpg]]
 
 ## Voice & Audio
-**NOTE:** Voice support is still under development and I am communicating with SIMCom engineers about this. Stay tuned for more updates on this! I'm also developing a completely separate shield for high-speed LTE that will include audio!
-
-The other shield will include voice and audio support so you can call a friend (or your own phone if you're like me) from your Arduino! On the board there is a four-pin header split up into two sections: two pins for the microphone and two pins for the speaker.
-
-[[]]
-
-- **Microphone** - The shield kit includes an electret microphone which can be soldered directly to the "MIC-" and "MIC+" pins on the shield (the polarity/orientation does not matter). Use this to capture your beautiful voice over the cell towers!
-- **Speaker** - You can use just about any small 8-Ohm speaker or a headset or pair of earbuds with two 16-Ohm speakers in parallel (8-Ohms total). Perhaps the quickest and easiest option is to get a pair of old earbuds or headphones, cut the audio jack off, and strip the two wires and solder them directly to the shield. The audio codec is capable of directly driving an 8-Ohm speaker up to about 0.4 Watts. Perhaps a better solution for those of a more refined palate is to get a 4-pole audio jack, solder the four wires to the LTE shield, then plug a headset with built-in microphone into the audio jack. (For headsets and earbuds polarity usually doesn't matter) However, do what suits you best; you can always use a speaker with a built-in amplifier if you're too manly for making phone calls with earbuds!
+The SIM7000 shield does not have voice, but check out the [Botletics SIM7500 LTE CAT-1 shield](https://github.com/botletics/SIM7500-LTE-Shield) if you do want voice features!
