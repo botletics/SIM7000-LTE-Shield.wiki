@@ -37,7 +37,7 @@ If you're wiring up the shield to an external microcontroller board, then you ca
 * 3.3V TX --> Shield RX
 * 3.3V RX --> Shield TX
 
-Keep the LiPo battery in place, but note that it won't charge because there's only 3.3V on the 5V end, but if that's OK for you then you can save some work!
+Keep the LiPo battery in place, but note that it won't charge because there's only 3.3V on the 5V end, but if that's OK for you then you can save some work! This method has been tested on ESP8266 and other 3.3V microcontrollers!
 
 ## Logic Pins
 The logic pins are the same as the host Arduino board but some are reserved for the SIM7000 module so you should not use them for other purposes:
