@@ -22,11 +22,22 @@ Here's a picture of what the setup might look like powering the Arduino and LTE 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Arduino%20Assembly%20with%20Cable%20v5.jpg]]
 
 ## Logic Voltage Selection
+### 3.3V Arduino Form-Factor Boards
 By default the logic voltage is set to 5V but if you have, say, a 3.3V microcontroller this can be changed by cutting the existing trace on the back of the board as shown below with an X-ACTO knife or razor blade and bridging the other side of the jumper with solder. You can then supply a logic voltage anywhere from 1.8V and 5.5V across the VCC/GND header. This is perfect if you want to interface the board with a lower-voltage microcontroller!
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Logic%20Voltage%20Cut%20Trace.JPG]]
 
 However, it should be noted that supplying your own logic voltage will also switch the temperature sensor to that new logic voltage, but since the temperature sensor operates from 2.7-5.5V you won't be able to use the temperature sensor if the voltage is too low. However, you can still communicate with the SIM7000 down to 1.8V as long as it has an adequate power supply on the 5V pin (see previous section).
+
+### External Host Board
+If you're wiring up the shield to an external microcontroller board, then you can use a quick and dirty trick to avoid having to set the solder jumper above. All you have to do is make the following key connections (MCU --> Shield):
+
+* GND --> GND
+* 3.3V --> 5V (this will make the shield operate on 3.3V instead of 5V)
+* 3.3V TX --> Shield RX
+* 3.3V RX --> Shield TX
+
+Keep the LiPo battery in place, but note that it won't charge because there's only 3.3V on the 5V end, but if that's OK for you then you can save some work!
 
 ## Logic Pins
 The logic pins are the same as the host Arduino board but some are reserved for the SIM7000 module so you should not use them for other purposes:
