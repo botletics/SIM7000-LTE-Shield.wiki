@@ -20,7 +20,7 @@ When you type the commands it should look something like this:
 
 The asterisks (***) indicate debug text and arrows (-->) indicate AT commands being sent to the module. Everything else is responses from the module.
 
-## Potentially Useful AT Commands
+## Useful AT Commands
 You should always check the [AT command manual](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/SIM7000%20Documentation/SIM7000%20Series_AT%20Command%20Manual_V1.02.pdf) for more info about the following AT commands! This is by no means a comprehensive list and I've just listed some potentially-useful ones.
 
 ### Factory Reset
