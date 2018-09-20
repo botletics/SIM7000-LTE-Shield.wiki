@@ -21,15 +21,10 @@ Stacking female headers are the same as the standard female headers above except
 ## Soldering
 If you're a complete newbie to soldering I would suggest going through [Adafruit's Guide to Excellent Soldering](https://learn.adafruit.com/adafruit-guide-excellent-soldering?view=all).
 
-Some people like to use tape or sticky tack to temporarily hold the headers in place, but personally I like to use this method, and it works for male and female headers of all sorts:
-- Insert the header into a set of holes on the board and rest the header in the holes. By no means does it have to be exactly where it should be in the end and it will inevitably be at an angle
+For this shield the easiest way is to simply insert all the headers then flip the board so that the plastic parts of the headers are against a flat surface with the metal pins facing up.
 
-[[https://github.com/botletics/Reflowdiuno/blob/master/Media/Header%20Instructions%201.jpg]]
+[[]]
 
-- Put just enough solder on one pin of the header so that it doesn't move or fall out on its own
-- Hold the board in your hand and gently squeeze the body of the header against the board
-- While gently pressing on the header, use your other hand to melt the solder on the pin. The header should now move to where it's supposed to be!
-- After ensuring the alignment is correct, fully solder a second pin (doesn't really matter which one)
-- Revisit the first pin and add more solder to it if needed. If you're a pro you can do it all in one go and move the the header while the solder is still melted!
-- Note: if you try to add solder to the first pin before doing the second pin, the header will fall out! Don't be that guy to make that mistake!
-- Another note: if you are using male headers attached to the bottom of the LTE shield for attaching to an Arduino, it would be easiest to simply place the headers into the Arduino first, then put the LTE shield on top and solder all the pins on
+Solder one pin on each connector, then inspect the connectors to make sure they're properly aligned. If everything looks good, continue to solder the rest of the pins.
+
+Note: if you are using male headers attached to the bottom of the LTE shield for attaching to an Arduino, it would be easiest to simply place the headers into the Arduino first, then put the LTE shield on top and solder all the pins on.
