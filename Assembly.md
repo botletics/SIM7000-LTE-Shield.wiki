@@ -23,7 +23,7 @@ If you're a complete newbie to soldering I would suggest going through [Adafruit
 
 For this shield the easiest way is to simply insert all the headers then flip the board so that the plastic parts of the headers are against a flat surface with the metal pins facing up.
 
-[[]]
+[[https://github.com/botletics/SIM7500-LTE-Shield/blob/master/Media/SIM7500%20Shield%20Header%20Assembly.jpg]]
 
 Solder one pin on each connector, then inspect the connectors to make sure they're properly aligned. If everything looks good, continue to solder the rest of the pins.
 
