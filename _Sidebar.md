@@ -22,7 +22,7 @@
 
 [[SIM7000 AWS Tutorial]]
 
-[[ArduCAM Image Transfer Tutorial]]
+[[FTP Image Transfer Tutorial]]
 
 [[AT Command Test]]
 
