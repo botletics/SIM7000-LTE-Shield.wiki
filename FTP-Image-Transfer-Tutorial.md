@@ -11,14 +11,48 @@ Below are all the parts you will need for this project:
 * [Hologram SIM card](https://hologram.io/iot-sim-card/). Note: You may need a different SIM card depending on where you live.
 * [3.7V LiPo battery](https://www.adafruit.com/product/258). Note: 1000mAH or greater capacity.
 * Arduino Mega (or compatible). Note: Arduino Uno will NOT work! The Mega is needed here because of hardware serial and memory.
-* [ArduCAM camera module](https://www.amazon.com/Arducam-Module-Megapixels-Arduino-Mega2560/dp/B012UXNDOY/ref=sr_1_3?ie=UTF8&qid=1537729238&sr=8-3&keywords=arduino+camera). Note: You can use pretty much any ArduCAM module and it will work as long as [their library](https://github.com/ArduCAM/Arduino) supports it.
+* [ArduCAM camera module](http://a.co/d/0pUqb6r). Note: You can use pretty much any ArduCAM module and it will work as long as [their library](https://github.com/ArduCAM/Arduino) supports it. You could certainly also use other SPI or UART camera modules, but coding will be different from this tutorial.
+* A breadboard, pushbutton switch, and jumper wires (for activating the system)
 
 ## Setting up FTP Server
 First of all, we'll need an FTP server. Luckily this is quite easy to set up and Windows has these features conveniently built in for us. For Windows 10, please follow [this really good tutorial](https://www.windowscentral.com/how-set-and-manage-ftp-server-windows-10) on how to set up an FTP server.
 
 ## Hardware Setup
+The overall connection scheme we will be using is as follows:
+* The Botletics cellular shield will be plugged into the Arduino Mega
+* The shield will use software serial like usual (like all the other tutorials previously)
+* The camera module will be wired separately and will use a hardware serial port (Serial1) on the Mega
 
+### Shield Setup
+Please follow [this tutorial](https://www.instructables.com/id/LTE-NB-IoT-Shield-for-Arduino) for how to set up the Botletics SIM7000 shield as well as the SIM card, LiPo battery and antenna. It's assumed that you probably already did all that, so we won't focus on it here.
 
-## Software Setup
+### Camera Module Setup
+For this tutorial we'll be using the [ArduCAM OV2460 camera module](http://a.co/d/0pUqb6r) since it's affordable and readily available, but you could choose other ArduCAM modules since they all have the same pinouts so it's mainly a matter of resolution (and price).
 
-## Testing
+Make the following camera connections to the Mega:
+
+[[]]
+
+Next, wire up the button so that you can physically activate the system:
+
+[[]]
+
+Here's how your complete setup should look like:
+
+[[]]
+
+Now we're ready for the code!
+
+## Software and Testing
+The general software scheme is as follows:
+* The button triggers the system
+* The camera module takes a picture and stores a file in the SIM7000's file system. You could use an SD card module if you want.
+* The SIM7000 shield uploads the image file to your custom FTP server
+
+Open [the example FTP image transfer sketch]() and upload it to the Mega. Open the serial monitor so you can debug the current status. Press the button and the camera should take a picture, store the file in the SIM7000's file system, and upload it to your FTP server!
+
+Now you can check if it worked by opening the local FTP folder on your computer and you should see the image file there!
+
+[[]]
+
+Have fun integrating this knowledge in your own project!
