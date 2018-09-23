@@ -16,6 +16,10 @@
 
 [[Connecting to Network]]
 
+[[AT Command Test]]
+
+[[USB Drivers]]
+
 [[GPS Tracker Example]]
 
 [[SMS Messages]]
@@ -23,10 +27,6 @@
 [[SIM7000 AWS Tutorial]]
 
 [[FTP Image Transfer Tutorial]]
-
-[[AT Command Test]]
-
-[[USB Drivers]]
 
 [[Updating Firmware]]
 
