@@ -17,7 +17,7 @@ Below are all the parts you will need for this project:
 * A breadboard, pushbutton switch, and jumper wires (for triggering the system)
 
 ## Setting up FTP Server
-First of all, we'll need an FTP server. Luckily this is quite easy to set up and Windows has these features conveniently built in for us. For Windows 10, please follow [this really good tutorial](https://www.windowscentral.com/how-set-ftp-server-windows-10) on how to set up an FTP server.
+First of all, we'll need an FTP server. Luckily this is quite easy to set up and Windows has these features conveniently built in for us. For Windows 10, please follow [this really good tutorial](https://www.windowscentral.com/how-set-ftp-server-windows-10) on how to set up an FTP server. I also found that on Windows 10 you will also need to [open the firewall port](http://www.tomshardware.com/faq/id-3114787/open-firewall-ports-windows.html) by allowing TCP port 21 as an "Inbound Rule".
 
 ## Hardware Setup
 The overall connection scheme we will be using is as follows:
