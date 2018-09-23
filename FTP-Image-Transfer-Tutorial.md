@@ -14,7 +14,7 @@ Below are all the parts you will need for this project:
 * [ArduCAM camera module](http://a.co/d/0pUqb6r). Note: You can use pretty much any ArduCAM module and it will work as long as [their library](https://github.com/ArduCAM/Arduino) supports it. You could certainly also use other SPI or UART camera modules, but coding will be different from this tutorial.
 * [SD card module](https://www.amazon.com/Adafruit-MicroSD-Breakout-Board-ADA254/dp/B00NAY2NAI/ref=sr_1_5?ie=UTF8&qid=1537732163&sr=8-5&keywords=sd+card+arduino) for storing the images or files.
 * MicroSD card (choose your own storage capacity)
-* A breadboard, pushbutton switch, and jumper wires (for activating the system)
+* A breadboard, pushbutton switch, and jumper wires (for triggering the system)
 
 ## Setting up FTP Server
 First of all, we'll need an FTP server. Luckily this is quite easy to set up and Windows has these features conveniently built in for us. For Windows 10, please follow [this really good tutorial](https://www.windowscentral.com/how-set-and-manage-ftp-server-windows-10) on how to set up an FTP server.
