@@ -27,7 +27,7 @@ The overall connection scheme we will be using is as follows:
 Please follow [this tutorial](https://www.instructables.com/id/LTE-NB-IoT-Shield-for-Arduino) for how to set up the Botletics SIM7000 shield as well as the SIM card, LiPo battery and antenna. It's assumed that you probably already did all that, so we won't focus on it here.
 
 ### Camera Module Setup
-For this tutorial we'll be using the [ArduCAM OV2460 camera module](http://a.co/d/0pUqb6r) since it's affordable and readily available, but you could choose other ArduCAM modules since they all have the same pinouts so it's mainly a matter of resolution (and price).
+For this tutorial we'll be using the [ArduCAM OV2640 camera module](http://a.co/d/0pUqb6r) since it's affordable and readily available, but you could choose other ArduCAM modules since they all have the same pinouts so it's mainly a matter of resolution (and price).
 
 Make the following camera connections to the Mega:
 
