@@ -12,6 +12,8 @@ Below are all the parts you will need for this project:
 * [3.7V LiPo battery](https://www.adafruit.com/product/258). Note: 1000mAH or greater capacity.
 * Arduino Mega (or compatible). Note: Arduino Uno will NOT work! The Mega is needed here because of hardware serial and memory.
 * [ArduCAM camera module](http://a.co/d/0pUqb6r). Note: You can use pretty much any ArduCAM module and it will work as long as [their library](https://github.com/ArduCAM/Arduino) supports it. You could certainly also use other SPI or UART camera modules, but coding will be different from this tutorial.
+* [SD card module](https://www.amazon.com/Adafruit-MicroSD-Breakout-Board-ADA254/dp/B00NAY2NAI/ref=sr_1_5?ie=UTF8&qid=1537732163&sr=8-5&keywords=sd+card+arduino) for storing the images or files.
+* MicroSD card (choose your own storage capacity)
 * A breadboard, pushbutton switch, and jumper wires (for activating the system)
 
 ## Setting up FTP Server
@@ -46,10 +48,10 @@ Now we're ready for the code!
 ## Software and Testing
 The general software scheme is as follows:
 * The button triggers the system
-* The camera module takes a picture and stores a file in the SIM7000's file system. You could use an SD card module if you want.
+* The camera module takes a picture and stores the file to the SD card.
 * The SIM7000 shield uploads the image file to your custom FTP server
 
-Open [the example FTP image transfer sketch]() and upload it to the Mega. Open the serial monitor so you can debug the current status. Press the button and the camera should take a picture, store the file in the SIM7000's file system, and upload it to your FTP server!
+Open [the example FTP image transfer sketch]() and upload it to the Mega. Open the serial monitor so you can debug the current status. Press the button and the camera should take a picture, store the file to the SD card, and upload it to your FTP server!
 
 Now you can check if it worked by opening the local FTP folder on your computer and you should see the image file there!
 
