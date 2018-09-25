@@ -30,6 +30,8 @@
 
 [[Updating Firmware]]
 
+[[MDM9206 SDK]]
+
 [[Current Consumption]]
 
 # Other
