@@ -24,7 +24,7 @@
 
 [[SMS Messages]]
 
-[[SIM7000 AWS Tutorial]]
+[[Amazon AWS Tutorial]]
 
 [[FTP Image Transfer Tutorial]]
 
