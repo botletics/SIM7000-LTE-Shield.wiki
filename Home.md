@@ -3,7 +3,7 @@ The LTE CAT-M/NB-IoT shield uses SIMCOM's SIM7000-series cellular modules, which
 
 To use the shield simply plug the shield into an Arduino, insert a compatible SIM card, attach the LTE/GNSS antenna, and you're good to go! Below is a quick feature overview:
 
-[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000%20Shield%20Annotated%20Diagram%20v5.jpg]]
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000%20Shield%20Annotated%20Diagram%20Production%20v5.jpg]]
 
 There's also the option to choose your own custom logic voltage level to use the board with other platforms like ESP8266, ESP32, Raspberry Pi, and anything else you can think of!
 
