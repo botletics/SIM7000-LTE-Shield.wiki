@@ -7,13 +7,13 @@ The complete setup needed to get this shield to work properly should look someth
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Complete%20Setup%20v5.jpg]]
 
-NOTE: It is highly recommended that you use a LiPo battery, especially if you run into rebooting issues.
+NOTE: A LiPo battery is required for proper operation, especially if you run into rebooting or instability issues.
 
 ## Power Pins
 The LTE Shield is powered by the 5V rail on the Arduino (or externally). This means that as long as your Arduino has adequate power the shield will be happy as well! However, if you don't plan on plugging the shield into an Arduino board you can use it as a standalone module (i.e., if you are using an Arduino Micro or other board that isn't in the Arduino Uno form factor) by connecting the 5V power rail and GND to the microcontroller, and connecting the appropriate logic pins explained in the next section (namely, TX and RX pins).
 - **GND** - Common ground for all logic and power
 - **3.3V** - 3.3V from the Arduino's regulator. Use this just as you would on the Arduino!
-- **5V** - This 5V rail from the Arduino is used primarily to charge the LiPo battery which powers the SIM7000 and is the logic voltage for the I2C and level shifting. For the SIM7000A shields this 5V power may be sufficient to power the module, but a LiPo battery is recommended for reliability. Note: Please do NOT put more than 6V on this pin!
+- **5V** - This 5V rail from the Arduino charges the LiPo battery which powers the SIM7000 and is the logic voltage for the I2C and level shifting.
 - **VBAT** - This grants access to the LiPo battery voltage and is normally not connected to anything on the Arduino so you are free to use it as you wish! It's also the same as the input voltage of the SIM7000 module. If you're thinking about measuring and monitoring this voltage, check out the "b" command in the [demo tutorial](https://github.com/botletics/SIM7000-LTE-Shield/wiki/LTE-Shield-Demo) which measures the voltage and displays the battery percentage!
 - **VIN** - This pin is simply connected to the VIN pin on the Arduino. You can power the Arduino as you normally would with 7-12V on this pin.
 
@@ -37,7 +37,7 @@ If you're wiring up the shield to an external microcontroller board, then you ca
 * 3.3V TX --> Shield RX
 * 3.3V RX --> Shield TX
 
-Keep the LiPo battery in place, but note that it won't charge because there's only 3.3V on the 5V end, but if that's OK for you then you can save some work! This method has been tested on ESP8266 and other 3.3V microcontrollers!
+Keep the LiPo battery in place, but note that it won't charge because there's only 3.3V on the 5V end, but if that's OK for you then you can save some work! This method has been tested on ESP8266 and other 3.3V microcontrollers.
 
 ## Logic Pins
 The logic pins are the same as the host Arduino board but some are reserved for the SIM7000 module so you should not use them for other purposes:
@@ -58,7 +58,7 @@ Software serial is used in place of hardware serial for cases in which there is 
 If you are using hardware serial you will need to wire up TX and RX of the hardware serial port on the microcontroller to the RX/TX pins on the shield (D11/D10). On Arduino Leonardo the hardware serial port is pins 0 and 1 and therefore you will have to wire up the shield externally. Also, if the microcontroller has multiple hardware serial ports, please keep them straight! For example, using the Arduino Leonardo "Serial" is reserved for the USB interface (serial monitor) whereas you should use "Serial1" for the actual communication with the shield. So use "Serial" to print out your debug messages but use "Serial1" for executing AT commands, etc.
 
 ## Connectors
-- **Battery Connector** - This connector is meant for standard single-cell, 3.7V LiPo batteries with a 2mm JST connector, like the ones found at Sparkfun and Adafruit. The battery is used to prevent the module from rebooting under high-current modes like 2G and 2.5G where the module might constantly reboot due to voltage drops from the current spikes. For SIM7000A users this is not needed since the rebooting only occurs with GSM (which the SIM7000A module does not support anyway). However, for the SIM7000C and SIM7000E versions it is a good idea to use a LiPo battery to prevent this issue, especially if GSM will be used. However, if only LTE CAT-M1 or NB-IoT is used then it is possible to avoid using a LiPo battery by setting the proper AT commands so that the module only operates in CAT-M1 or NB-IoT modes, for example. Note that if used, the battery should be at least 500mAH capacity (1AH or more is ideal) because the charging circuitry is set to charge the battery at 500mA and also because it needs to be able to handle larger current spikes.
+- **Battery Connector** - This connector is meant for standard single-cell, 3.7V LiPo batteries with a 2mm JST connector, like the ones found at Sparkfun and Adafruit. The battery is needed to prevent the module from rebooting under high-current modes like 2G and 2.5G where the module might constantly reboot due to voltage drops from the current spikes. However, if you really want to avoid the LiPo battery then you might be able to get away without one by taking a large capacitor (preferably 330uF or larger, but it's not rocket science) and placing it across VBAT and GND (with the negative end on GND of course). Then you can set the module to only use LTE CAT-M1 or NB-IoT (even lower power) with the AT+CNMP and AT+CMNB commands. Note that if used, the battery should be at least 500mAH capacity (1AH or more is recommended) because the charging circuitry is set to charge the battery at 500mA and also because it needs to be able to handle larger current spikes.
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/LiPo%20Connector%20Closeup.jpg]]
 
