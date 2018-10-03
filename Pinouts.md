@@ -5,7 +5,7 @@ The LTE Shield simply connects to the Arduino's (host board) pins and allows it 
 
 The complete setup needed to get this shield to work properly should look something like the picture below, with a SIM card and antenna connected:
 
-[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Complete%20Setup%20v5.jpg]]
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000%20Shield%20v5%20Complete%20Setup.jpg]]
 
 NOTE: A LiPo battery is required for proper operation, especially if you run into rebooting or instability issues.
 
