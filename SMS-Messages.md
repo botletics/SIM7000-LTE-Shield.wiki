@@ -7,6 +7,8 @@ The easiest way to send a test text message is to load the "LTE_Demo" sketch [as
 
 NOTE: For Hologram SIM cards sending texts is $0.19/message per the [Hologram pricing page](https://hologram.io/pricing/details/). However, incoming texts are totally free! To avoid the outgoing SMS charges, consider using data to send the messages through the Hologram API instead!
 
+Furthermore, a user has reported that all Hologram SIM cards have an outbox number which appears on all outbound SMS messages. This is a +88 number which may be blocked by specific carriers given that its not a +1 number (or whatever country code you're in). In order to receive SMS messages from the Hologram SIM you might need to ask the carrier that is blocking the SMS messages to whitelist the specific number. Apparently this has popped up with Verizon in the past.
+
 ## Manually Receiving Texts
 Now to test receiving a text, let's first go to the [Hologram Dashboard](https://dashboard.hologram.io) and click on the "Devices" tab on the left hand side. Click the device you're interested in and then click on the "SMS" tab:
 
