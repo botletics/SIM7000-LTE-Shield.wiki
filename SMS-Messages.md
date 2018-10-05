@@ -52,7 +52,7 @@ Send a text to the shield using the dashboard's SMS feature without specifying a
 ### Hologram SMS Route
 So now let's say you want your device to send an SMS to your phone but for some reason you don't want to send it directly or you're running into the issue where the number is being blocked (as mentioned above for some carriers). In this case it's very easy to create a route on the Hologram dashboard to re-route your SMS for you; so instead of having the device send directly to your phone, the device sends an SMS to the Hologram dashboard, then the Hologram route turns around and sends that same SMS to your phone.
 
-The first thing to do is create a new route like we did before and this time we'll enter "_SMS_DO_" on the "IN" side of the equation:
+The first thing to do is create a new route like we did before and this time we'll enter the "SMS_DO" trigger on the "IN" side of the equation:
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Hologram%20Route%20SMS%20Topic.PNG]]
 
