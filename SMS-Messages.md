@@ -7,7 +7,7 @@ The easiest way to send a test text message is to load the "LTE_Demo" sketch [as
 
 NOTE: For Hologram SIM cards sending texts is $0.19/message per the [Hologram pricing page](https://hologram.io/pricing/details/). However, incoming texts are totally free! To avoid the outgoing SMS charges, consider using data to send the messages through the Hologram API instead!
 
-Furthermore, a user has reported that all Hologram SIM cards have an outbox number which appears on all outbound SMS messages. This is a +88 number which may be blocked by specific carriers given that its not a +1 number (or whatever country code you're in). In order to receive SMS messages from the Hologram SIM you might need to ask the carrier that is blocking the SMS messages to whitelist the specific number. Apparently this has popped up with Verizon in the past.
+Furthermore, a user has reported that all Hologram SIM cards have an outbox number which appears on all outbound SMS messages. This is a +88 number which may be blocked by specific carriers given that its not a +1 number (or whatever country code you're in). In order to receive SMS messages from the Hologram SIM you might need to ask the carrier that is blocking the SMS messages to whitelist the specific number. Apparently this has popped up with Verizon in the past. If you run into this problem of not receiving texts directly on your phone, please see the "Hologram SMS Route" section at the end of this page.
 
 ## Manually Receiving Texts
 Now to test receiving a text, let's first go to the [Hologram Dashboard](https://dashboard.hologram.io) and click on the "Devices" tab on the left hand side. Click the device you're interested in and then click on the "SMS" tab:
@@ -38,6 +38,7 @@ Now that the data is being sent to the cloud instead of to your phone you can do
 
 First of all I should mention that full documentation for Hologram Dashboard features can be found [here](https://hologram.io/docs/guide/cloud/data-router/#route-components) but I'll attempt to summarize.
 
+### Hologram Email Route
 Let's begin by adding a new route under the Console tab. Enter a descriptive name like "Email alerts" or something. Now it's time to select a "topic" which is essentially where data is coming from. By selecting topics you are telling the route to listen to those data sources and perform the actions of the route you are creating. For now let's just choose our SIM7000 device, although note that there are more options that might be worth investigating!
 
 Next up is to insert an operation if required. For example, you can add a "Heartbeat" operation that will trigger the route to send an alert (next section) when the device hasn't posted within the last 15 minutes. For now we'll skip this and go to the action section. For simplicity let's just choose the Email option and type in our email address and subject. This action will send an email and include the data in the body of the email if we use "<<decdata>>". Note that if you are sending JSON data to the Hologram HTTP API you can do stuff like "<<decdata.temperature>>" and parse the JSON!
@@ -47,5 +48,18 @@ Next up is to insert an operation if required. For example, you can add a "Heart
 Send a text to the shield using the dashboard's SMS feature without specifying a return number. Shortly after sending you should see a new sensor reading pop up in the Console and you should receive an email with the data in it!
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Hologram%20Route%20Email%20Example.PNG]]
+
+### Hologram SMS Route
+So now let's say you want your device to send an SMS to your phone but for some reason you don't want to send it directly or you're running into the issue where the number is being blocked (as mentioned above for some carriers). In this case it's very easy to create a route on the Hologram dashboard to re-route your SMS for you; so instead of having the device send directly to your phone, the device sends an SMS to the Hologram dashboard, then the Hologram route turns around and sends that same SMS to your phone.
+
+The first thing to do is create a new route like we did before and this time we'll enter "_SMS_DO_" on the "IN" side of the equation:
+
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Hologram%20Route%20SMS%20Topic.PNG]]
+
+Next, on the "OUT" section choose the SMS action and enter your phone number with "+" sign and country code.
+
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Hologram%20Route%20SMS%20Action.PNG]]
+
+After creating your route, make sure to enable it by clicking the little slider icon! Now we're ready to test! If you don't already know the Hologram number to text to, simply go to the Hologram "Devices" tab, click the SIM card that's tied to your device, send an SMS to your device, then use the "r" command in the LTE_Demo sketch and read text #0 (though it could be a different number if you have more than 1 text message). Copy this number and now use the "s" command to send a text to that number. Soon after you send the text you should see the message appear in the "Console" tab and you should also get the message on your phone!
 
 Pretty cool huh? Now experiment away and share your cool projects! For example, you could program your device to text the Hologram API, connect it to IFTTT via a route, and then have IFTTT turn on your smart lights in your home or something crazy! Also please let me know if you would like me to show you how to do something specific. I'm sure I will have more tutorials coming soon illustrating some practical examples!
