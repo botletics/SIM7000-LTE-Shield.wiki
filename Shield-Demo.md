@@ -6,6 +6,8 @@ Go back to File -> Examples -> Adafruit FONA Library but choose the "LTE_Demo" e
 At the end of the setup() function you will see a line like "fona.setGPRSNetworkSettings(F("hologram"));" which sets the Access Point Name (APN). You will need this line to access the web! However, keep in mind that you must first run the command "G" (see two sections ahead) in order for the APN to actually get set. The APN is specific to your SIM card and carrier and you should check its documentation. Usually you don't need a username and password, but again, that depends on your carrier and SIM card.
 
 ## Note on Baud Rate
+**EDIT:** Instead of setting the baud rate to 4800 all the examples now set it to 9600, which still works with software serial.
+
 By default the SIM7000 runs at 115200 baud but this is too fast for software serial to reliably operate on and characters might randomly appear as square boxes or other odd symbols (for example, an "A" could show as "@"). In order to fix this I've added baud rate setup in the setup() function of the example sketches that starts at 115200 (default baud) then configures the module to 4800 baud. Unfortunately the SIM7000A version seems not to remember the new baud rate setting if it's powered off then back on, but that's OK since it always resets to 115200 and we can easily set it back to a lower rate. If you didn't power cycle the device you can bypass waiting for the initialization at 115200 baud to scroll through the serial monitor simply by pressing the reset button on the Arduino. When the sketch first starts it should look like this:
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Set%20Baud%20Serial%20Monitor%201.PNG]]
