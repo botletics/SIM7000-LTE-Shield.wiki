@@ -32,6 +32,9 @@ The overall connection scheme we will be using is as follows:
 ### Shield Setup
 Please follow [this tutorial](https://www.instructables.com/id/LTE-NB-IoT-Shield-for-Arduino) for how to set up the Botletics SIM7000 shield as well as the SIM card, LiPo battery and antenna. It's assumed that you probably already did all that, so we won't focus on it here.
 
+### SD Card Module Setup
+To set up the SD card breakout, follow [these Adafruit instructions](https://learn.adafruit.com/adafruit-micro-sd-breakout-board-card-tutorial?view=all) and be sure to pay special attention to the [SD card formatting tool](https://www.sdcard.org/downloads/formatter_4/index.html) that you need to download and run to format your SD card to FAT-16 or FAT-32.
+
 ### Camera Module Setup
 For this tutorial we'll be using the [ArduCAM OV2640 camera module](http://a.co/d/0pUqb6r) since it's affordable and readily available, but you could choose other ArduCAM modules since they all have the same pinouts so it's mainly a matter of resolution (and price).
 
