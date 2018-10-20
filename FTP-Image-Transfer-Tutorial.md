@@ -55,7 +55,7 @@ The general software scheme is as follows:
 * The camera module takes a picture and stores the file to the SD card.
 * The SIM7000 shield uploads the image file to your custom FTP server
 
-Open [the example FTP image transfer sketch]() and upload it to the Mega. Open the serial monitor so you can debug the current status. Press the button and the camera should take a picture, store the file to the SD card, and upload it to your FTP server!
+Open [the example FTP image transfer sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) and upload it to the Mega. Open the serial monitor so you can debug the current status. Press the button and the camera should take a picture, store the file to the SD card, and upload it to your FTP server!
 
 Now you can check if it worked by opening the local FTP folder on your computer and you should see the image file there!
 
