@@ -35,6 +35,15 @@ Please follow [this tutorial](https://www.instructables.com/id/LTE-NB-IoT-Shield
 ### SD Card Module Setup
 To set up the SD card breakout, follow [these Adafruit instructions](https://learn.adafruit.com/adafruit-micro-sd-breakout-board-card-tutorial?view=all) and be sure to pay special attention to the [SD card formatting tool](https://www.sdcard.org/downloads/formatter_4/index.html) that you need to download and run to format your SD card to FAT-16 or FAT-32.
 
+Next, wire up the power and SPI connections to the SD card module as follows:
+* 5V --> 5V on the shield/Mega
+* GND --> GND on the shield/Mega
+* CLK --> pin 52
+* DO --> pin 50
+* DI --> pin 51
+* CS --> pin 53
+* Optional: You could use the CD pin to detect when the card is inserted
+
 ### Camera Module Setup
 For this tutorial we'll be using the [ArduCAM OV2640 camera module](http://a.co/d/0pUqb6r) since it's affordable and readily available, but you could choose other ArduCAM modules since they all have the same pinouts so it's mainly a matter of resolution (and price).
 
