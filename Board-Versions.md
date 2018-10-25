@@ -6,11 +6,9 @@ An important thing to know when buying the LTE CAT-M/NB-IoT shield is which one 
 - [SIM7000E](http://simcomm2m.com/En/module/detail.aspx?id=168)
 - [SIM7000G](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/SIM7000%20Documentation/Spec%20Overview%20Docs/SIM7000G_SPEC_2017-12-07.pdf)
 
-Recently (as of March 2018) SIMCom has been distributing the SIM7000A in two versions, the SIM7000A-A for AT&T and the SIM7000A-V for Verizon. To my understanding they can only be PTCRB (carrier-certified) for a single carrier and not both AT&T and Verizon for some reason, so they split it up like this. However, they will still work on both networks. For example, if you bought SIM7000A-A it shoud work on Verizon but it has a preference to AT&T. Before this change the SIM7000A has worked with both networks just fine!
+As of March 2018 SIMCom distributed the SIM7000A module in two versions, the SIM7000A-A for AT&T and the SIM7000A-V for Verizon. To my understanding they could only be PTCRB (carrier-certified) for a single carrier and not both AT&T and Verizon for some reason, so they split it up like this. However, they will still work on both networks. For example, if you used a SIM7000A-A it should work on Verizon but it has a preference to AT&T. Before this change the SIM7000A has worked with both networks just fine!
 
-**Note:** The A-A and A-V modules will still be labeled as "SIM7000A" on the sticker, but the way you can tell the difference is that 7000A-A is part number "P/N: S2-107H8" and 7000A-V is "P/N: S2-10736".
-
-May 2018 Update: SIMCom will soon be combining the SIM7000A-A and SIM7000A-V into a single SIM7000A module via firmware to support both AT&T and Verizon.
+**25 Oct 18 Update**: SIMCom combined the SIM7000A-A and SIM7000A-V versions into a single SIM7000A version via firmware (1351B03SIM7000A).
 
 Generally speaking the suffix denotes the region. For example, "A" for "American", "C" for "Chinese", "E" for "European", and the "G" is for "Global" (basically all the previous versions combined into a single module!). These regions are called ITU regions and correspond to the highlighted geographical areas shown in the map below:
 
