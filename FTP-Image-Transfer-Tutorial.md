@@ -1,6 +1,6 @@
 **NOTE: This tutorial is still in progress!**
 
-NOTE: Currently FTP is NOT supported on the SIM7000A firmware.
+NOTE: Currently FTP has only been tested on SIM7000A (1351B03SIM7000A firmware) and SIM7000G (1529B01SIM7000G firmware). SIM7000E 1351B05SIM7000E should also work but has not been verified. Old versions of the SIM7000A will not support FTP commands.
 
 ## Introduction
 In this tutorial we'll use a camera module to take pictures and send them to a custom server using FTP (File Transfer Protocol). Note that FTP can be used for any other file type, not just images, so feel free to adapt this to your particular use cases. If you want to experiment with this feature but don't want to buy a camera module, no worries, you can do this quite easily just by using a sample image.
