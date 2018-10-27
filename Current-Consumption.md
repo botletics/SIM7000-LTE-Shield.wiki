@@ -79,6 +79,8 @@ This mode allegedly draws only 9uA while remaining registered to the network and
 ## Conclusions
 The following list of current consumption values of the shield are inferred from the measurements above. Please note that your application may vary. All in all, the advertised current consumption in low power modes (off and minimum functionality, etc.) are accurate. However, I am currently contacting SIMCom for an explanation as to why the AT+CFUN=0 and AT+CFUN=4 commands don't affect current consumption.
 * SIM7000 module powered off: entire shield draws < 8uA on 3.7V LiPo battery
+* Sleep mode draws about 1.5mA (including the green PWR LED, so probably ~1mA without it) and stays connected to the network
+* The e-DRX settings can configure the cycle time of the network negotiation and save energy but also will delay things like incoming text messages depending on what the cycle time is set to
 * Connected to LTE CAT-M1 network, idle: ~12mA
 * GPS adds ~32mA
 * Connecting USB adds ~20mA
