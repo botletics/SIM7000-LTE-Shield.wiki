@@ -24,6 +24,9 @@ Since in our setup the 5V rail isn't even connected, the temperature doesn't aff
 * Operating: 200uA
 * Shutdown: 0.1uA
 
+### LEDs
+During this test I'm leaving both the green PWR LED and blue NET LED enabled. You can disable the network status LED with the command AT+CNETLIGHT=0 but it normally pulses for a very short time when connected to a network. You can also customize the three different modes of operation of the LED (not connected to network, connected to network, and PPP communication) using the AT+SLEDS command. In the measurements below the NET LED is turned off so that there won't be intermittent pulses in the current from the NET LED.
+
 ## Measured Values
 ### General Measurements
 Below are the measured values while connected to the AT&T LTE CAT-M1 network (LTE band 12). Please note that USB was connected for most of the test (except for testing when it was disconnected), so the current consumption values measured below include the USB current.
@@ -44,7 +47,7 @@ In this mode the module is still registered to the network and can receive text 
 * Run AT+CSCLK=1 (it won't sleep if set to 0)
 * Disconnect USB (won't sleep with USB connected)
 
-After disconnecting the USB connection the module should now draw about 1.5mA with the PWR LED and NET LED both active. There is no need to restart the module for this to take effect. However, the current consumption spikes to about 12mA every few seconds in this mode (see the e-DRX mode below, this frequency can be set).
+After disconnecting the USB connection the module should now draw about 1.5mA with the NET LED disabled (via AT+CNETLIGHT=0). There is no need to restart the module for this to take effect. However, the current consumption spikes to about 12mA every few seconds in this mode (see the e-DRX mode below, this frequency can be set).
 
 ### e-DRX Mode
 In idle or sleep mode you can set the use of the extended DRX mode to set the cycle length of the network signaling and negotiation to reduce power consumption. (You can read more about it in section 5.3.5 in the Hardware Design document). Simply use the AT+CEDRXS command to set the cycle length (in seconds) to one of the following values (options 0-15):
