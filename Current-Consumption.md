@@ -14,7 +14,7 @@ The following numbers are the current consumption levels that are listed by data
 The numbers below are from the [hardware design document](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/SIM7000%20Documentation/Technical%20Documents/SIM7000%20Hardware%20Design_V1.03.pdf):
 * Power Saver Mode (PSM) mode: 9uA
 * Powered off: 7uA
-* Sleeping: 1mA
+* Sleep mode: 1mA
 * Idling on LTE mode: 11mA
 * GNSS active: 30mA
 * LTE data (on LTE band B12): 167mA @ 23dbm, 109mA @ 10dbm
@@ -25,7 +25,8 @@ Since in our setup the 5V rail isn't even connected, the temperature doesn't aff
 * Shutdown: 0.1uA
 
 ## Measured Values
-Below are the measured values while connected to the AT&T LTE CAT-M1 network (LTE band 12). Please note that USB was connected for the entire test (except for testing when it was disconnected), so the current consumption values measured below include the USB current.
+### General Measurements
+Below are the measured values while connected to the AT&T LTE CAT-M1 network (LTE band 12). Please note that USB was connected for most of the test (except for testing when it was disconnected), so the current consumption values measured below include the USB current.
 * USB connected + SIM7000 powered off (AT+CPOWD=1): 7.44uA (note: plugging/unplugging USB makes no difference on current when the modem is off)
 * USB + SIM7000 powering on (pulsing PWRKEY low): Went to about 112mA for around 12s, then stabilized at 32mA (value below)
 * USB + connected to AT&T LTE CAT-M1 network: 32mA (+CFUN: 1 and +CGATT: 1)
@@ -38,6 +39,40 @@ Below are the measured values while connected to the AT&T LTE CAT-M1 network (LT
 * USB + Sending data to dweet.io (HTTP GET request to "dweet.io/dweet/for/865235030022467?temp=611.31&batt=3600"): went to 116mA for about 12s then back down to 32mA (NOTE: it only starts drawing this current when running "AT+HTTPACTION")
 * USB + Sending SMS text ("hello-world"): 116mA for about 10s
 
+### Sleep Mode
+In this mode the module is still registered to the network and can receive text messages but significantly reduces power consumption. The module can enter sleep mode by the following steps:
+* Run AT+CSCLK=1 (it won't sleep if set to 0)
+* Disconnect USB (won't sleep with USB connected)
+
+After disconnecting the USB connection the module should now draw about 1.5mA with the PWR LED and NET LED both active. There is no need to restart the module for this to take effect. However, the current consumption spikes to about 10mA or every few seconds in this mode.
+
+
+### Power Saving Mode (PSM)
+This mode allegedly draws only 9uA while remaining registered to the network and able to receive text messages as well, but this has yet to be successfully tested. The following procedure is supposedly what makes it enter PSM mode:
+* Run AT+CPSMS=1 to enable PSM
+* Restart module
+
+### e-DRX Mode
+In idle or sleep mode you can set the use of the extended DRX mode to set the cycle length of the network signaling and negotiation to reduce power consumption. (You can read more about it in section 5.3.5 in the Hardware Design document). Simply use the AT+CEDRXS command to set the cycle length (in seconds) to one of the following values (options 0-15):
+0. 5.12
+1. 10.24
+2. 20.48
+3. 40.96
+4. 61.44
+5. 81.92
+6. 102.40
+7. 122.88
+8. 143.36
+9. 163.84
+10. 327.68
+11. 655.36
+12. 1310.72
+13. 2621.44
+14. 5242.88
+15. 10485.76
+
+For example, if we want a cycle length of 40.96s on LTE CAT-M, we can use the command AT+CEDRXS=1,4,"0011"
+
 ## Conclusions
 The following list of current consumption values of the shield are inferred from the measurements above. Please note that your application may vary. All in all, the advertised current consumption in low power modes (off and minimum functionality, etc.) are accurate. However, I am currently contacting SIMCom for an explanation as to why the AT+CFUN=0 and AT+CFUN=4 commands don't affect current consumption.
 * SIM7000 module powered off: entire shield draws < 8uA on 3.7V LiPo battery
@@ -46,3 +81,4 @@ The following list of current consumption values of the shield are inferred from
 * Connecting USB adds ~20mA
 * Data transmission over LTE CAT-M1 is ~96mA for ~12s
 * Sending SMS draws ~96mA for ~10s
+* PSM sounds like a wonderful feature but has yet to work
