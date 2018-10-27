@@ -31,7 +31,7 @@ Below are the measured values while connected to the AT&T LTE CAT-M1 network (LT
 * USB + connected to AT&T LTE CAT-M1 network: 32mA (+CFUN: 1 and +CGATT: 1)
 * No USB (disconnected) + connected to network: went from 32mA down to 12mA
 * USB + connected to network + GPS enabled (AT+CGNSPWR=1): went from 32mA to 64mA
-* USB + connected to network + GPRS disabled (AT+CGATT=0): no effect (stayed at 32mA)
+* USB + connected to network + data disabled (AT+CGATT=0): no effect (stayed at 32mA)
 * USB + Minimum functionality mode (AT+CFUN=0): not connected to network but made no difference in current consumption. (I was shocked, maybe firmware issue)
 * USB + Disable RF (AT+CFUN=4): again, made no difference at all!
 * USB + Opening data connection (AT+SAPBR=1,1): went to ~116mA for about 17s then back down to 32mA
