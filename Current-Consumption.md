@@ -44,13 +44,7 @@ In this mode the module is still registered to the network and can receive text 
 * Run AT+CSCLK=1 (it won't sleep if set to 0)
 * Disconnect USB (won't sleep with USB connected)
 
-After disconnecting the USB connection the module should now draw about 1.5mA with the PWR LED and NET LED both active. There is no need to restart the module for this to take effect. However, the current consumption spikes to about 10mA or every few seconds in this mode.
-
-
-### Power Saving Mode (PSM)
-This mode allegedly draws only 9uA while remaining registered to the network and able to receive text messages as well, but this has yet to be successfully tested. The following procedure is supposedly what makes it enter PSM mode:
-* Run AT+CPSMS=1 to enable PSM
-* Restart module
+After disconnecting the USB connection the module should now draw about 1.5mA with the PWR LED and NET LED both active. There is no need to restart the module for this to take effect. However, the current consumption spikes to about 12mA every few seconds in this mode (see the e-DRX mode below, this frequency can be set).
 
 ### e-DRX Mode
 In idle or sleep mode you can set the use of the extended DRX mode to set the cycle length of the network signaling and negotiation to reduce power consumption. (You can read more about it in section 5.3.5 in the Hardware Design document). Simply use the AT+CEDRXS command to set the cycle length (in seconds) to one of the following values (options 0-15):
@@ -71,7 +65,12 @@ In idle or sleep mode you can set the use of the extended DRX mode to set the cy
 14. 5242.88
 15. 10485.76
 
-For example, if we want a cycle length of 40.96s on LTE CAT-M, we can use the command AT+CEDRXS=1,4,"0011"
+For example, if we are in sleep mode and want a cycle length of 40.96s on LTE CAT-M, we can use the command AT+CEDRXS=1,4,"0011" and the current should drop to about 1.5mA then spike 40.96 seconds later. To disable this feature and return to default, use AT+CEDRXS=0.
+
+### Power Saving Mode (PSM)
+This mode allegedly draws only 9uA while remaining registered to the network and able to receive text messages as well, but this has yet to be successfully tested. The following procedure is supposedly what makes it enter PSM mode:
+* Run AT+CPSMS=1 to enable PSM
+* Restart module
 
 ## Conclusions
 The following list of current consumption values of the shield are inferred from the measurements above. Please note that your application may vary. All in all, the advertised current consumption in low power modes (off and minimum functionality, etc.) are accurate. However, I am currently contacting SIMCom for an explanation as to why the AT+CFUN=0 and AT+CFUN=4 commands don't affect current consumption.
