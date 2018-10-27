@@ -65,7 +65,7 @@ In idle or sleep mode you can set the use of the extended DRX mode to set the cy
 14. 5242.88
 15. 10485.76
 
-For example, if we are in sleep mode and want a cycle length of 40.96s on LTE CAT-M, we can use the command AT+CEDRXS=1,4,"0011" and the current should drop to about 1.5mA then spike 40.96 seconds later. To disable this feature and return to default, use AT+CEDRXS=0.
+For example, if we are in sleep mode and want a cycle length of 40.96s on LTE CAT-M, we can use the command AT+CEDRXS=1,4,"0011" and the current should drop to about 1.5mA then spike 40.96 seconds later. If we send a text message to the modem it won't receive it until that spike, then the current consumption shoots up to about 89mA for about 10s before dropping back. To disable the e-DRX feature send the command AT+CEDRXS=0.
 
 ### Power Saving Mode (PSM)
 This mode allegedly draws only 9uA while remaining registered to the network and able to receive text messages as well, but this has yet to be successfully tested. The following procedure is supposedly what makes it enter PSM mode:
@@ -80,4 +80,5 @@ The following list of current consumption values of the shield are inferred from
 * Connecting USB adds ~20mA
 * Data transmission over LTE CAT-M1 is ~96mA for ~12s
 * Sending SMS draws ~96mA for ~10s
+* Receiving SMS draws ~89mA for ~10s
 * PSM sounds like a wonderful feature but has yet to work
