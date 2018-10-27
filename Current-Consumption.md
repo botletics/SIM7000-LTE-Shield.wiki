@@ -52,22 +52,22 @@ After disconnecting the USB connection the module should now draw about 1.5mA wi
 ### e-DRX Mode
 In idle or sleep mode you can set the use of the extended DRX mode to set the cycle length of the network signaling and negotiation to reduce power consumption. (You can read more about it in section 5.3.5 in the Hardware Design document). Simply use the AT+CEDRXS command to set the cycle length (in seconds) to one of the following values (options 0-15):
 
-#0. 5.12
-#1. 10.24
-#2. 20.48
-#3. 40.96
-#4. 61.44
-#5. 81.92
-#6. 102.40
-#7. 122.88
-#8. 143.36
-#9. 163.84
-#10. 327.68
-#11. 655.36
-#12. 1310.72
-#13. 2621.44
-#14. 5242.88
-#15. 10485.76
+* #0 - 5.12
+* #1 - 10.24
+* #2 - 20.48
+* #3 - 40.96
+* #4 - 61.44
+* #5 - 81.92
+* #6 - 102.40
+* #7 - 122.88
+* #8 - 143.36
+* #9 - 163.84
+* #10 - 327.68
+* #11 - 655.36
+* #12 - 1310.72
+* #13 - 2621.44
+* #14 - 5242.88
+* #15 - 10485.76
 
 For example, if we are in sleep mode and want a cycle length of 40.96s on LTE CAT-M, we can use the command AT+CEDRXS=1,4,"0011" and the current should drop to about 1.5mA then spike 40.96 seconds later. If we send a text message to the modem it won't receive it until that spike, then the current consumption shoots up to about 89mA for about 10s before dropping back. To disable the e-DRX feature send the command AT+CEDRXS=0.
 
