@@ -28,7 +28,8 @@ Your feedback is greatly appreciated!
 - Norway: Works on GSM network!
 - Taiwan: Works with local Taiwanese SIM card
 - Turkey: Connects to Turk Telekom 2G network with Hologram SIM card. Waiting for feedback on NB-IoT.
-- Germany: Works great on NB-IoT with the [1NCE IoT SIM card](https://1nce.com/)
+- Germany: Works great on NB-IoT with the [1NCE IoT SIM card](https://1nce.com/) and the [Hologram SIM](https://hologram.io/iot-sim-card/) works on 2G ("Vodafone 2G network", but Telekom and O2 are also marked as available), and also with the [Congstar Prepaid Wie ich will](https://www.congstar.de/prepaid/) on 2G (APN="internet.telekom", user="congstar", pass="cs" and connected network is "Telekom 2G network"; Congstar is a subbrand of 
+Telekom with cheaper prices but no LTE support)
 - Singapore: 
 - Finland: 
 - Denmark: 
