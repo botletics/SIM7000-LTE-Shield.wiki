@@ -19,7 +19,7 @@ A: Unfortunately, no, this shield doesn't currently have audio support. However,
 
 **_Q: Do I need a LiPo battery for my shield?_**
 
-A: SIM7000A shields usually run just fine without a LiPo battery and the battery was mainly introduced so that the SIM7000C and SIM7000E shields can operate on GSM which draws a lot of power (about 4-5 times more than CAT-M1). However, it's definitely safer to use a LiPo battery to completely eliminate the chances for it being sluggish to connect to the network and to prevent possible power cycling during higher current draws (it depends on the network too!). So bottom line, if you're a SIM7000A user you *maybe* can disregard the battery and just power up the Arduino and everything might run just fine, but if you're using the SIM7000C or SIM7000E version it would be best to get use a LiPo battery. However, if you're not using GSM you may be able to circumvent it via AT commands to make it only operate on CAT-M and NB-IoT modes.
+A: Yes, you will definitely need a 3.7V LiPo battery with capacity of *at least* 500mAH, preferably 1000mAH or more. This is needed because of the high current spikes during data transmission, connecting to a network, and especially with GSM fallback mode on the SIM7000C/E/G versions.
 
 ## Troubleshooting
 
