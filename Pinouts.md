@@ -30,8 +30,10 @@ If you're wiring up the shield to an external microcontroller board, then you ca
 
 * GND --> GND
 * 3.3V --> 5V (this will make the shield operate on 3.3V instead of 5V)
-* 3.3V TX --> Shield RX
-* 3.3V RX --> Shield TX
+* 3.3V TX --> Shield RX (D11)
+* 3.3V RX --> Shield TX (D10)
+* GPIO --> Shield pin D6 (PWRKEY pin)
+* SCL/SDA if you want to use the temperature sensor
 
 Keep the LiPo battery in place, but note that it won't charge because there's only 3.3V on the 5V end, but if that's OK for you then you can save some work! This method has been tested on ESP8266 and other 3.3V microcontrollers.
 
