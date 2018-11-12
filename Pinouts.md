@@ -7,7 +7,7 @@ The complete setup needed to get this shield to work properly should look someth
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000%20Shield%20v5%20Complete%20Setup.jpg]]
 
-NOTE: A LiPo battery is required for proper operation, especially if you run into rebooting or instability issues.
+NOTE: A LiPo battery is required for proper operation, otherwise you will run into rebooting or instability issues.
 
 ## Power Pins
 The LTE Shield is powered by the 5V rail on the Arduino (or externally). This means that as long as your Arduino has adequate power the shield will be happy as well! However, if you don't plan on plugging the shield into an Arduino board you can use it as a standalone module (i.e., if you are using an Arduino Micro or other board that isn't in the Arduino Uno form factor) by connecting the 5V power rail and GND to the microcontroller, and connecting the appropriate logic pins explained in the next section (namely, TX and RX pins).
@@ -35,7 +35,7 @@ If you're wiring up the shield to an external microcontroller board, then you ca
 * GPIO --> Shield pin D6 (PWRKEY pin)
 * SCL/SDA if you want to use the temperature sensor
 
-Keep the LiPo battery in place, but note that it won't charge because there's only 3.3V on the 5V end, but if that's OK for you then you can save some work! This method has been tested on ESP8266 and other 3.3V microcontrollers.
+Keep the LiPo battery in place, but note that it won't charge because there's only 3.3V on the 5V end, but if that's OK for you then you can save some work! This method has been tested on ESP8266, ESP32 and other 3.3V microcontrollers.
 
 ## Logic Pins
 The logic pins are the same as the host Arduino board but some are reserved for the SIM7000 module so you should not use them for other purposes:
