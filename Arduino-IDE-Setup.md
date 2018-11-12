@@ -1,6 +1,9 @@
 ## Install Arduino IDE
 If you haven't already, download and install the latest version of the Arduino IDE [here](https://www.arduino.cc/en/Main/Software).
 
+## ESP32 Arduino Setup
+If you plan on using an ESP32 with the Arduino IDE, please see [this Github page](https://github.com/espressif/arduino-esp32) which has instructions on how to install the ESP32 Arduino package on Windows or Mac.
+
 ## Installing Libraries
 ### Cellular Library
 To download the Arduino library go to the [main page](https://github.com/botletics/NB-IoT-Shield) of this Github repo and on the right hand side click "Clone or download" and "Download ZIP"
