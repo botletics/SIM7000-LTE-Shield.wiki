@@ -11,7 +11,7 @@ Again, make sure the pin definitions are correct and correspond with the hardwar
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Serial%20Monitor%20Settings.PNG]]
 
 ## Set the APN
-At the end of the setup() function you will see a line like "fona.setGPRSNetworkSettings(F("hologram"));" which sets the Access Point Name (APN). You will need this line to access the web! However, keep in mind that you must first run the command "G" (see two sections ahead) in order for the APN to actually get set. The APN is specific to your SIM card and carrier and you should check its documentation. Usually you don't need a username and password, but again, that depends on your carrier and SIM card.
+At the end of the setup() function you will see a line like "fona.setNetworkSettings(F("hologram"));" which sets the Access Point Name (APN). You will need this line to access the web! However, keep in mind that you must first run the command "G" (see two sections ahead) in order for the APN to actually get set. The APN is specific to your SIM card and carrier and you should check its documentation. Usually you don't need a username and password, but again, that depends on your carrier and SIM card.
 
 ## Note on Baud Rate
 **EDIT:** Instead of setting the baud rate to 4800 all the examples now set it to 9600, which still works with software serial.
@@ -49,11 +49,11 @@ Note that if you are using hardware serial (like if you are externally wiring th
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/FONAtest%20Batt%20Example.PNG]]
 
-- To enable GPRS or 4G, enter "G" to enable GPRS. This sets the APN and is crucial for getting your device connected to the web! If you see "ERROR" try turning GPRS off by using "g" then try again. If this command was successful you should see the NET LED start to blink more rapidly.
+- To enable GPRS or 4G, enter "G" to enable data. This sets the APN and is crucial for getting your device connected to the web! If you see "ERROR" try turning data off by using "g" then try again. If this command was successful you should see the NET LED start to blink more rapidly.
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Enable%20GPRS.JPG]]
 
-- Note that if you're only using 4G LTE you can open Adafruit_FONA.cpp (located in the Adafruit FONA library folder) and go to the "enableGPRS" function at line 1168 (approx) and uncomment the if statements that automatically determines if you're using an LTE module and will eliminate unnecessary AT commands. Save the file and re-upload the sketch.
+- Note that if you're only using 4G LTE you can open Adafruit_FONA.cpp (located in the Adafruit FONA library folder) and go to the "enableGPRS" function and uncomment the if statements that automatically determines if you're using an LTE module and will eliminate unnecessary AT commands. Save the file and re-upload the sketch.
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Enable%20GPRS%20LTE.JPG]]
 
