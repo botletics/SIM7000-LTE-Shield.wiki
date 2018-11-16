@@ -34,7 +34,7 @@ If you're wiring up the shield to an external microcontroller board, then you ca
 * 3.3V RX --> Shield TX (D10)
 * GPIO --> Shield pin D6 (PWRKEY pin)
 * SCL/SDA if you want to use the temperature sensor
-* Plug in 3.7V LiPo battery into the shield (see notes below!)
+* **Plug in 3.7V LiPo battery into the shield** (see notes below!)
 
 Note: If your host board has LiPo battery charging on it (like the Adafruit ESP32 HUZZAH), connect the LiPo to the host board (not the shield) so that it charges via USB, then connect the host board's BAT pin (battery voltage) to the VBAT pin on the shield. This way the battery can charge safely while still operating at 3.3V!
 
@@ -43,7 +43,7 @@ On the other hand, if your host board doesn't have LiPo charging circuitry (like
 Yet another case is if you don't want a battery and all and want to power the shield directly. In this case, make sure you have a capable voltage supply that can handle current spikes (recommended voltage is around 3.3V-4.2V, no more than 4.3V). Again, you cannot rely on a 5V source powering the shield via the shield's 5V pin because it expects a LiPo battery to be present. So the wiring would look like this with a strong power supply on VBAT:
 
 * GND --> GND
-* 3.3V-4.2V power supply --> Shield VBAT pin
+* **3.3V-4.2V power supply --> Shield VBAT pin**
 * Your logic voltage (3.3V, 5V, etc) --> 5V (this will make the shield operate on that logic voltage)
 * MCU TX --> Shield RX (D11)
 * MCU RX --> Shield TX (D10)
