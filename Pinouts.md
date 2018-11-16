@@ -25,7 +25,7 @@ By default the logic voltage is set to 5V but if you have, say, a 3.3V microcont
 
 However, it should be noted that supplying your own logic voltage will also switch the temperature sensor to that new logic voltage, but since the temperature sensor operates from 2.7-5.5V you won't be able to use the temperature sensor if the voltage is too low. However, you can still communicate with the SIM7000 down to 1.8V as long as it has an adequate power supply on the 5V pin (see previous section).
 
-### External Host Board
+### External Host Board Wiring
 If you're wiring up the shield to an external microcontroller board, then you can use a quick and dirty trick to avoid having to set the solder jumper above. All you have to do is make the following key connections (MCU --> Shield):
 
 * GND --> GND
@@ -34,8 +34,21 @@ If you're wiring up the shield to an external microcontroller board, then you ca
 * 3.3V RX --> Shield TX (D10)
 * GPIO --> Shield pin D6 (PWRKEY pin)
 * SCL/SDA if you want to use the temperature sensor
+* Plug in 3.7V LiPo battery into the shield (see notes below!)
 
-Keep the LiPo battery in place, but note that it won't charge because there's only 3.3V on the 5V end, but if that's OK for you then you can save some work! This method has been tested on ESP8266, ESP32 and other 3.3V microcontrollers.
+Note: If your host board has LiPo battery charging on it (like the Adafruit ESP32 HUZZAH), connect the LiPo to the host board (not the shield) so that it charges via USB, then connect the host board's BAT pin (battery voltage) to the VBAT pin on the shield. This way the battery can charge safely while still operating at 3.3V!
+
+On the other hand, if your host board doesn't have LiPo charging circuitry (like the DOIT ESP32 dev board) then you would have to make the modification described in the previous section by cutting the jumper trace and soldering the other end. However, if you don't need the LiPo battery to charge, just keep it plugged into the shield and you can avoid the modifications, but again it won't charge!
+
+Yet another case is if you don't want a battery and all and want to power the shield directly. In this case, make sure you have a capable voltage supply that can handle current spikes (recommended voltage is around 3.3V-4.2V, no more than 4.3V). The wiring would look like this:
+
+* GND --> GND
+* 3.3V-4.2V power supply --> Shield VBAT pin
+* Your logic voltage (3.3V, 5V, etc) --> 5V (this will make the shield operate on that logic voltage)
+* MCU TX --> Shield RX (D11)
+* MCU RX --> Shield TX (D10)
+* GPIO --> Shield pin D6 (PWRKEY pin)
+* SCL/SDA if you want to use the temperature sensor
 
 ## Logic Pins
 The logic pins are the same as the host Arduino board but some are reserved for the SIM7000 module so you should not use them for other purposes:
