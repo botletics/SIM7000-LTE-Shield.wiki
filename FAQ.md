@@ -27,6 +27,10 @@ A: Yes, you will definitely need a 3.7V LiPo battery with capacity of *at least*
 
 A: This is perfectly normal! The power LED only turns on when the PWRKEY pin is pulsed LOW. This is taken care of in the example sketches I provide, so after you upload and run the code the shield should turn on shortly thereafter! If the LED on the shield doesn't turn on shortly after running the example sketch, see the next section. The shield must be on in order for the Arduino to find and communicate with it! You can also manually use a jumper wire and touch the PWRKEY pin to GND for a second or two, then release and the module should power on a few seconds later.
 
+**_Q: The SIM7000's "PWR" LED is turning on, then it turns off by itself after a little while, even with a LiPo battery connected. What is causing it to shut down by itself?_**
+
+A: If your shield is plugged into an Arduino board (or otherwise has 5V connected to the shield's "5V" pin) and your shield turns off shortly after powering up, check the polarity on your LiPo battery's JST connector. It has been reported several times that some batteries have reversed polarity, causing a voltage conflict and ultimately making the module shut down. There is a "+" sign marked on the left side of the JST connector on the shield; make sure your battery's red wire is on that side!
+
 **_Q: The shield still isn't turning on, even after running the example sketch._**
 
 A: In rare cases the physical connection between the stacking female headers and the Arduino headers may not be entirely secure. To debug the problem, try using a male-to-male jumper wire to temporarily connect the PWRKEY pin to GND for less than half a second or so and see if the shield turns on. If it does, the physical connection of the headers might be an issue. To remedy this, tin the stacking female header contacts (mainly 5V/GND, TX/RX, and PWRKEY pin) with a small amount of solder to make the connection more secure and see if that helps.
