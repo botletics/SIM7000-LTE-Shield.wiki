@@ -19,7 +19,7 @@ A: Unfortunately, no, this shield doesn't currently have audio support. However,
 
 **_Q: Do I need a LiPo battery for my shield?_**
 
-A: Yes, you will definitely need a 3.7V LiPo battery with capacity of *at least* 500mAH, preferably 1000mAH or more. This is needed because of the high current spikes during data transmission, connecting to a network, and especially with GSM fallback mode on the SIM7000C/E/G versions.
+A: Yes, you will definitely need a 3.7V LiPo battery with capacity of *at least* 500mAH, preferably 1000mAH or more. This is needed because of the high current spikes during data transmission, connecting to a network, and especially with GSM fallback mode on the SIM7000C/E/G versions. Note: **Make sure your battery's connector polarity is correct!** There are some batteries that have reversed-polarity and this could cause damage to your shield and/or cause voltage conflicts and cause the module to shut off after booting up.
 
 ## Troubleshooting
 
