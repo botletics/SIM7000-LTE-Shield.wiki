@@ -45,7 +45,7 @@ A: This is a common problem that occurs when you don't have a LiPo battery conne
 
 **_Q: I can't send any text messages from my Hologram SIM card within the US. Help!_**
 
-A: If you are able to run the AT commands to send text messages but you never actually receive the text, please use the comand **AT+COPS?** to check if you are on Verizon's network. Verizon apparently blocks the Hologram SIM card's country code (+88). For more information regarding this, please see [this question on the Hologram forum](https://community.hologram.io/t/sms-messaging-send-message-not-being-received-by-verizon-text-client/2079/2)
+A: If you are able to run the AT commands to send text messages but you never actually receive the text, please use the comand **AT+COPS?** to check if you are on Verizon's network. If you are, an easy fix would be to use **AT+COPS=?** to see the full list of available networks and connect to AT&T's LTE CAT-M network instead. Verizon apparently blocks the Hologram SIM card's country code (+88). For more information regarding this, please see [this question on the Hologram forum](https://community.hologram.io/t/sms-messaging-send-message-not-being-received-by-verizon-text-client/2079/2)
 
 **_Q: I've done everything right and my module sees available networks with AT+COPS=? but I can't connect to them_**
 
