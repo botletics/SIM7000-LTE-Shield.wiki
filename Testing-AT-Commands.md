@@ -15,10 +15,10 @@ If you happen to do something super weird and can't remember the configuration i
 ### Get Network Info
 You can see the "AT+CPSI?" to see some really cool info like the mode you're using (CAT-M1, NB-IoT, etc), as well as the cellular band and all sorts of other stuff. This is included in the "1" command in the LTE_Demo code.
 
-### Check network name
+### Check Network Name
 With the "AT+COPS?" command you can check the name of the cell carrier and mode of operation. For my Hologram SIM card it was "Verizon Wireless Hologram". This is also included in the "1" command in the LTE_Demo code.
 
-### See list of networks
+### See List of Networks
 To view the list of network your module sees, use "AT+COPS=?" (note: this might take some time to run). This will bring up a list of networks and their network codes. You can then connect to a network manually.
 
 ### Set GSM/LTE Preference
@@ -36,5 +36,5 @@ You can also lock in the operating bands of the module with "AT+CBANDCFG" comman
 ### Check Network System Mode
 It might be helpful to check the current system mode (GSM/EGPRS/CAT-M1/NB-IoT) using the "AT+CNSMOD?" command.
 
-### Check firmware version
+### Check Firmware Version
 Use "AT+CGMR" to check the firmware version. "B01" is the first version.
