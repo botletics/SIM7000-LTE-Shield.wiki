@@ -17,7 +17,7 @@ All other software is released under the [GNU General Public License v3.0](https
 
 With the emergence of low-power IoT devices with cellular connectivity and the phase-out of 2G (with only T-mobile supporting 2G/GSM until 2020), everything is moving toward LTE and this has left many people scrambling to find better solutions. However, this has also left many hobbyists facepalming with legacy 2G technology like the SIM800-series modules from SIMCOM. Although these 2G and 3G modules are a great starting point, it's time to move forward and [SIMCOM recently announced](http://simcomm2m.com/En/media/detail.aspx?id=86) their new SIM7000A LTE CAT-M module at a developer's conference. How exciting!   :)
 
-The amazing part of all of this is that SIMCOM made it extremely easy to migrate from their 2G and 3G modules to this new module! The SIM7000-series use many of the same AT commands which minimizes the software development by miles! Also, Adafruit already has a wonderful [FONA library on Github](https://github.com/adafruit/Adafruit_FONA) that can be used to introduce this new SIM7000 to the party!
+The amazing part of all of this is that SIMCOM made it extremely easy to migrate from their 2G and 3G modules to this new module! The SIM7000-series use many of the same AT commands which minimizes the software development by miles! Also, Adafruit already has a wonderful FONA library on Github that I've improved upon to introduce this new SIM7000 to the party!
 
 ## What is LTE CAT-M?
 
