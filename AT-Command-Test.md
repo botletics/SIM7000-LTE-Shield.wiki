@@ -1,24 +1,8 @@
-You can also freely play with AT commands with the example sketch named "AT_Command_Test.ino". This sketch allows you to enter AT commands into the serial monitor and is great for seeing the module's responses to different commands!
+## Commands Via Arduino IDE
+You can freely play with AT commands by using the "S" command option in the LTE_Demo sketch. Simply type and send the AT commands from the serial monitor but make sure "Both NL & CR" is set at the bottom of your serial monitor! Note: **ATE1** enables echo so that you will also see what you typed in rather than just the response.
 
+## Commands Directly Via USB
 **NOTE:** Perhaps an easier method (for Windows users) is to install the Windows drivers detailed in [this section](https://github.com/botletics/NB-IoT-Shield/wiki/SIM7000-USB-Drivers) and test AT commands by using the shield's micro USB port instead!
-
-When using this sketch make sure the line "fona.begin(115200);" in setup() has the correct baud rate, otherwise you can't talk to the module to begin with! 115200 is the default so chance are it will work, and if you don't remember if you changed the baud rate try 4800.
-- Make sure you have "No line ending" select at the bottom of the serial monitor
-- The module should turn on by itself, but if you need it later you can type "ON" and press Enter. Do this if the module was off because you can't communicate with it otherwise!
-- Test an AT command by entering "AT". You should receive an "OK" from the module. Then try something like "ATI" to get the module identification number.
-- To turn off the module, type "OFF"
-- To reset the module, press "RESET"
-- In case you do anything super funky, type "FACTORY" to factory reset the module to start from scratch! Please note that this might reset the baud rate to 115200.
-- To change the baud rate, type "BAUD<value>" where <value> is the baud rate. For example, if you want to switch to 4800 baud, enter "BAUD4800" and you should see it enter an AT command. This is useful if there's a baud rate mismatch and, say, your module is at 4800 but the default baud of the code is 115200. You can run the "BAUD4800" command to switch over to 4800 to communicate with the module.
-- You can check the network registration with "AT+CREG?". What you want to see is "+CREG: 0,1"
-- Next type "AT+CPSI?" to see the network you're connected to. It should be either LTE CAT-M1 or LTE CAT-NB! If it's connected to either of these, you're good to go!
-- Have fun playing around with the AT commands! For detailed descriptions on each AT command, view the [AT command manual](https://github.com/botletics/NB-IoT-Shield/tree/master/SIM7000%20Documentation). If it makes things any easier, AT commands are not case sensitive!
-
-When you type the commands it should look something like this:
-
-[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/AT%20Command%20Test.PNG]]
-
-The asterisks (***) indicate debug text and arrows (-->) indicate AT commands being sent to the module. Everything else is responses from the module.
 
 ## Useful AT Commands
 You should always check the [AT command manual](https://github.com/botletics/SIM7000-LTE-Shield/tree/master/SIM7000%20Documentation/Technical%20Documents) for more info about the following AT commands! This is by no means a comprehensive list and I've just listed some potentially-useful ones. If you're having trouble getting connected to a network to begin with, please see [this page](https://github.com/botletics/SIM7000-LTE-Shield/wiki/Connecting-to-Network)
