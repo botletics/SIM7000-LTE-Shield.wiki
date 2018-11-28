@@ -37,4 +37,6 @@
 # Other
 [[FAQ]]
 
+[[Troubleshooting]]
+
 [[Success Stories]]
