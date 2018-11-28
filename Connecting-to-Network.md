@@ -6,7 +6,7 @@ If you're having trouble getting your device connected to a cell network, this i
 * Plug the SIM card into the shield and make sure the antenna is properly connected (remember, the LTE and GPS wires criss-cross!)
 * **Remember to connect a 3.7V LiPo battery to your shield!** If you don't you might see the module turn on, print out "+CPIN: READY" and "+CFUN: 1" then turn back off and reboot and print those things again, and keep power cycling.
 * Make sure the SIM7000 module actually turns on! You should see the green "PWR" light next to the module if it's on
-* Make sure you're able to send AT commands to the module and receive responses in some way, either using the [AT command example sketch](https://github.com/botletics/SIM7000-LTE-Shield/wiki/AT-Command-Test) or by [installing USB drivers](https://github.com/botletics/SIM7000-LTE-Shield/wiki/USB-Drivers) (preferred, at least for Windows users).
+* Make sure you're able to send AT commands to the module and receive responses in some way, either [via the Arduino IDE](https://github.com/botletics/SIM7000-LTE-Shield/wiki/Testing-AT-Commands) or by [installing USB drivers](https://github.com/botletics/SIM7000-LTE-Shield/wiki/USB-Drivers).
 * Make sure RF is actually enabled on your device by checking with the command **AT+CFUN?**. If it's 0 you need to switch it to 1 before anything will work! (**AT+CFUN=1**). There seems to be something going on with the B02 firmware version of the SIM7000G that makes it boot up with CFUN set to 0.
 * To check your network connection, run the command AT+CREG? and what you want to see is either "+CREG: 0,1" (home) or "+CREG:0,5" (roaming) indicating that you're connected. With the Hologram SIM you'll see "0,5".
 
