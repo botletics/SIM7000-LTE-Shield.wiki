@@ -1,7 +1,11 @@
 ## Commands Via Arduino IDE
 You can freely play with AT commands by using the "S" command option in the LTE_Demo sketch. Simply type and send the AT commands from the serial monitor but make sure "Both NL & CR" is set at the bottom of your serial monitor! Note: **ATE1** enables echo so that you will also see what you typed in rather than just the response.
 
+Below is an example of what it should look like. The "S" command was typed and entered at the top of the serial monitor to enter the serial tube mode, then the command "AT" was sent, and you can see the "OK" reply. Next, "AT+CREG?" was sent and you can also see the reply for that command. After that, echo was enabled with "ATE1":
+
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000%20LTE_Demo%20Serial%20Tunnel.PNG]]
+
+To exit this mode simply press the reset button on your Arduino (or other microcontroller board).
 
 ## Commands Directly Via USB
 **NOTE:** Perhaps an easier method (for Windows users) is to install the Windows drivers detailed in [the next section](https://github.com/botletics/NB-IoT-Shield/wiki/SIM7000-USB-Drivers) and test AT commands by using the shield's micro USB port instead!
