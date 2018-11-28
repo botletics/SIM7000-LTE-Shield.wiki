@@ -14,7 +14,7 @@ The LTE Shield is powered by the 5V rail on the Arduino (or externally). This me
 - **GND** - Common ground for all logic and power
 - **3.3V** - 3.3V from the Arduino's regulator. Use this just as you would on the Arduino!
 - **5V/LOGIC** - This 5V rail from the Arduino charges the LiPo battery which powers the SIM7000 and also sets the logic voltage for the I2C and level shifting. If you are using a 3.3V microcontroller, connect 3.3V to the shield's "5V" pin (please see the section below).
-- **VBAT** - This grants access to the LiPo battery voltage and is normally not connected to anything on the Arduino so you are free to use it as you wish! It's also the same as the input voltage of the SIM7000 module. If you're thinking about measuring and monitoring this voltage, check out the "b" command in the [demo tutorial](https://github.com/botletics/SIM7000-LTE-Shield/wiki/LTE-Shield-Demo) which measures the voltage and displays the battery percentage!
+- **VBAT** - This grants access to the LiPo battery voltage and is normally not connected to anything on the Arduino so you are free to use it as you wish! It's also the same as the input voltage of the SIM7000 module. If you're thinking about measuring and monitoring this voltage, check out the "b" command in the [demo tutorial](https://github.com/botletics/SIM7000-LTE-Shield/wiki/Shield-Demo) which measures the voltage and displays the battery percentage!
 - **VIN** - This pin is simply connected to the VIN pin on the Arduino. You can power the Arduino as you normally would with 7-12V on this pin.
 
 ## Logic Voltage Selection
