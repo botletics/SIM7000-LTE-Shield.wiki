@@ -7,7 +7,7 @@ To use the shield simply plug the shield into an Arduino, insert a compatible SI
 
 There's also the option to choose your own custom logic voltage level to use the board with other platforms like ESP8266, ESP32, Raspberry Pi, and anything else you can think of!
 
-You can [order the shield on Amazon.com](http://a.co/d/9ZlQJ6y)
+You can [order the shield on Amazon.com](http://a.co/d/9I8XhHX)
 
 All PCB design files and hardware are released under the [Creative Commons Attribution Share Alike 4.0 license](https://choosealicense.com/licenses/cc-by-sa-4.0/).
 
