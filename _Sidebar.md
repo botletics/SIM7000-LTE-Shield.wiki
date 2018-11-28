@@ -14,11 +14,11 @@
 
 [[Shield Demo]]
 
-[[Connecting to Network]]
-
 [[Testing AT Commands]]
 
 [[USB Drivers]]
+
+[[Connecting to Network]]
 
 [[GPS Tracker Example]]
 
