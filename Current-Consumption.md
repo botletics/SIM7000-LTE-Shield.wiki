@@ -11,7 +11,7 @@ For current measurements we'll be using an official EEVBlog uCurrent GOLD precis
 The following numbers are the current consumption levels that are listed by datasheets for the various components on the board:
 
 ### SIM7000
-The numbers below are from the [hardware design document](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/SIM7000%20Documentation/Technical%20Documents/SIM7000%20Hardware%20Design_V1.03.pdf):
+The numbers below are from the [hardware design document](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/SIM7000%20Documentation/Technical%20Documents/SIM7000%20Hardware%20Design_V1.04.pdf):
 * Powered off: 7uA
 * Power Saver Mode (PSM) mode: 9uA
 * Sleep mode: 1mA
