@@ -43,6 +43,10 @@ A: The first thing you should do is make sure your SIM card is activated online.
 
 A: This is a common problem that occurs when you don't have a LiPo battery connected to the shield and is particularly important for SIM7000C, E, and G modules which support GSM fallback (which draws lots of current) but can also happen on SIM7000A units. If you get this issue and are sure you have CAT-M1 or NB-IoT connection in your area but want to try it without using a battery, try using "AT+CNMP=38" to set the module to only use LTE mode (and not GSM) and also "AT+COPS=0".
 
+**_Q: I can't send any text messages from my Hologram SIM card within the US. Help!_**
+
+A: If you are able to run the AT commands to send text messages but you never actually receive the text, please use the comand **AT+COPS?** to check if you are on Verizon's network. Verizon apparently blocks the Hologram SIM card's country code (+88). For more information regarding this, please see [this question on the Hologram forum](https://community.hologram.io/t/sms-messaging-send-message-not-being-received-by-verizon-text-client/2079/2)
+
 **_Q: I've done everything right and my module sees available networks with AT+COPS=? but I can't connect to them_**
 
 A: If you simply cannot connect to the network and it always says not connected or searching, try running the command AT+CGDCONT=1,"IP","hologram" or AT+CGDCONT=1,"IPV4V6","hologram" then reboot the module (you can turn off with AT+CPOWD=1 then turn back on by pulsing the PWRKEY pin, pin 6) and see if it connects. It should then either automatically connect to the network but if it doesn't, use AT+COPS to connect to one of the networks listed out from AT+COPS=? These instructions are particularly useful for the SIM7000A-A version using the Hologram SIM card.
