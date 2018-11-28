@@ -4,7 +4,7 @@ You can freely play with AT commands by using the "S" command option in the LTE_
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000%20LTE_Demo%20Serial%20Tunnel.PNG]]
 
 ## Commands Directly Via USB
-**NOTE:** Perhaps an easier method (for Windows users) is to install the Windows drivers detailed in [this section](https://github.com/botletics/NB-IoT-Shield/wiki/SIM7000-USB-Drivers) and test AT commands by using the shield's micro USB port instead!
+**NOTE:** Perhaps an easier method (for Windows users) is to install the Windows drivers detailed in [the next section](https://github.com/botletics/NB-IoT-Shield/wiki/SIM7000-USB-Drivers) and test AT commands by using the shield's micro USB port instead!
 
 ## Useful AT Commands
 You should always check the [AT command manual](https://github.com/botletics/SIM7000-LTE-Shield/tree/master/SIM7000%20Documentation/Technical%20Documents) for more info about the following AT commands! This is by no means a comprehensive list and I've just listed some potentially-useful ones. If you're having trouble getting connected to a network to begin with, please see [this page](https://github.com/botletics/SIM7000-LTE-Shield/wiki/Connecting-to-Network)
