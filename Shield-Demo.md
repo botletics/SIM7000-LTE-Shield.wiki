@@ -14,19 +14,13 @@ Again, make sure the pin definitions are correct and correspond with the hardwar
 At the end of the setup() function you will see a line like "fona.setNetworkSettings(F("hologram"));" which sets the Access Point Name (APN). You will need this line to access the web! However, keep in mind that you must first run the command "G" (see two sections ahead) in order for the APN to actually get set. The APN is specific to your SIM card and carrier and you should check its documentation. Usually you don't need a username and password, but again, that depends on your carrier and SIM card.
 
 ## Note on Baud Rate
-**EDIT:** Instead of setting the baud rate to 4800 all the examples now set it to 9600, which still works with software serial.
+By default the SIM7000 runs at 115200 baud but this is too fast for software serial to reliably operate on and characters might randomly appear as square boxes or other odd symbols (for example, an "A" could show as "@"). In order to fix this I've added baud rate setup in the setup() function of the example sketches that starts at 115200 (default baud) then configures the module to 9600 baud. Unfortunately older firmware versions of the SIM7000A seem to not remember the new baud rate setting if it's powered off then back on, but that's OK since it always resets to 115200 and we can easily start from there then set it back to a lower rate. When the sketch first starts it should look like this:
 
-By default the SIM7000 runs at 115200 baud but this is too fast for software serial to reliably operate on and characters might randomly appear as square boxes or other odd symbols (for example, an "A" could show as "@"). In order to fix this I've added baud rate setup in the setup() function of the example sketches that starts at 115200 (default baud) then configures the module to 4800 baud. Unfortunately the SIM7000A version seems not to remember the new baud rate setting if it's powered off then back on, but that's OK since it always resets to 115200 and we can easily set it back to a lower rate. If you didn't power cycle the device you can bypass waiting for the initialization at 115200 baud to scroll through the serial monitor simply by pressing the reset button on the Arduino. When the sketch first starts it should look like this:
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000%20LTE_Demo%20Serial%20Monitor%201.PNG]]
 
-[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Set%20Baud%20Serial%20Monitor%201.PNG]]
+and that's it! You should see the IMEI number and then following that will be a giant list of command options to try out! Note that this Arduino library supports several different modules, so depending on which module you have, certain commands may or may not be applicable.
 
-Notice how there will most likely be some weird characters that should be something else, but don't fret! This is because software serial can't handle 115200 baud rate. The next thing the Arduino will do is set the baud rate to 4800:
-
-[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Set%20Baud%20Serial%20Monitor%202.PNG]]
-
-and that's it! You should see the IMEI number and then following that will be a giant list of command options to try out!
-
-For other SIM7000 versions that permanently save the new baud rate, use [the LTE_setbaud sketch[(https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/LTE_setbaud/LTE_setbaud.ino) to set the baud rate to whatever you desire, then you can hard-code the baud rate in your sketches for the best response time. Perhaps an easier way would be to send the AT command "AT+IPR=4800" (or whatever baud you're using) directly via USB using a serial terminal like PuTTy ([see this page](https://github.com/botletics/SIM7000-LTE-Shield/wiki/USB-Drivers)).
+For SIM7000 versions that permanently save the new baud rate, use [the LTE_setbaud sketch[(https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/LTE_setbaud/LTE_setbaud.ino) to set the baud rate to whatever you desire, then you can hard-code the baud rate in your sketches for the best response time. Perhaps an easier way would be to send the AT command "AT+IPR=9600" (or whatever baud you're using) directly via USB using a serial terminal like PuTTy ([see this page](https://github.com/botletics/SIM7000-LTE-Shield/wiki/USB-Drivers)).
 
 Note that if you are using hardware serial (like if you are externally wiring the SIM7000 board to another board) you most likely won't have to deal with the baud rate reset issue since you can simply use the default 115200. However, it's good just to be aware of this!
 
