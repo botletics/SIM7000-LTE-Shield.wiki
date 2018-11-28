@@ -14,7 +14,7 @@ For those of you updating the SIM7000E module, it may be worth checking out [thi
 
 - In order to actually turn on the SIM7000 module you need to use a jumper wire and connect the PWRKEY pin to GND for less than half a second, then release. You should see the green PWR LED turn on after a few seconds.
 
-- By now you should have followed [the previous tutorial](https://github.com/botletics/SIM7000-LTE-Shield/wiki/SIM7000-USB-Drivers) to install the drivers. Double-check to make sure you see the COM ports in Device Manager if you don't remember if you installed the drivers or not.
+- By now you should have followed [a previous tutorial](https://github.com/botletics/SIM7000-LTE-Shield/wiki/USB-Drivers) to install the drivers. Double-check to make sure you see the COM ports in Device Manager if you don't remember if you installed the drivers or not.
 
 ## Updating Firmware
 - First of all, please go to the [Firmware folder on Github](https://github.com/botletics/SIM7000-LTE-Shield/tree/master/SIM7000%20Documentation/Firmware%20Updater%20Tool) and download all the files.
