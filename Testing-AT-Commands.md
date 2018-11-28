@@ -5,7 +5,7 @@ Below is an example of what it should look like. The "S" command was typed and e
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000%20LTE_Demo%20Serial%20Tunnel.PNG]]
 
-To exit this mode simply press the reset button on your Arduino (or other microcontroller board).
+To exit this mode simply press the reset button on your Arduino (or other microcontroller board). Note that on Leonardo/ATmega32u4 and ATSAMD21 boards you will have to restart the serial monitor for this to take effect.
 
 ## Commands Directly Via USB
 **NOTE:** Perhaps an easier method (for Windows users) is to install the Windows drivers detailed in [the next section](https://github.com/botletics/NB-IoT-Shield/wiki/SIM7000-USB-Drivers) and test AT commands by using the shield's micro USB port instead!
