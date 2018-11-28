@@ -1,4 +1,4 @@
-Here is a list of commonly-asked questions and issues. But before we begin, probably the biggest "issue" users have is trying to use the Hologram SIM card in Europe or other places where the SIM card doesn't support LTE CAT-M1 or NB-IoT networks (these are new technologies and Hologram hasn't partnered with everyone yet). If this is your case, please get an LTE CAT-M1 or NB-IoT SIM card from a local provider and it should work fine.
+Here is a list of common issues. But before we begin, probably the biggest "issue" users have is trying to use the Hologram SIM card in Europe or other places where the SIM card may not support LTE CAT-M1 or NB-IoT networks (these are new technologies and Hologram hasn't partnered with everyone yet). If this is your case, please get an LTE CAT-M1 or NB-IoT SIM card from a local provider and it should work fine. Another issue is not using a 3.7V/1000mAH+ LiPo battery; it's absolutely required for this shield unless you wire it up externally and use a strong power supply and 3.3V logic. Again, you cannot rely solely on the Arduino's 5V rail!
 
 ## General Questions
 **_Q: What boards is this shield compatible with?_**
@@ -78,6 +78,7 @@ Send the responses for the following AT commands (the easiest way to do this is 
 * AT+CGMR
 * AT+CREG?
 * AT+CFUN?
+* AT+CPIN?
 * AT+COPS?
 * AT+CSQ
-* AT+COPS=? (may take a 5-10s to run this command)
+* AT+COPS=? (may take a while to run this command)
