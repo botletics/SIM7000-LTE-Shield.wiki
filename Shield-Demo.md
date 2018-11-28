@@ -18,7 +18,7 @@ By default the SIM7000 runs at 115200 baud but this is too fast for software ser
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000%20LTE_Demo%20Serial%20Monitor%201.PNG]]
 
-and that's it! You should see the IMEI number and then following that will be a giant list of command options to try out! Note that this Arduino library supports several different modules, so depending on which module you have, certain commands may or may not be applicable.
+and that's it! You should see the IMEI number of the module along with some setup commands to make the module connect (hopefully on its own) and then following that will be a giant list of command options to try out! Note that this Arduino library supports several different modules, so depending on which module you have, certain commands may or may not be applicable.
 
 For SIM7000 versions that permanently save the new baud rate, use [the LTE_setbaud sketch[(https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/LTE_setbaud/LTE_setbaud.ino) to set the baud rate to whatever you desire, then you can hard-code the baud rate in your sketches for the best response time. Perhaps an easier way would be to send the AT command "AT+IPR=9600" (or whatever baud you're using) directly via USB using a serial terminal like PuTTy ([see this page](https://github.com/botletics/SIM7000-LTE-Shield/wiki/USB-Drivers)).
 
