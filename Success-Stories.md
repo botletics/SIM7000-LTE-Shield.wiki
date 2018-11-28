@@ -15,7 +15,7 @@ Your feedback is greatly appreciated!
 ## SIM7000A Version
 ### Successes
 - United States: Works all over the United States with the Hologram SIM card on both Verizon and AT&T LTE CAT-M1 networks
-- Canada: Works on Bell's LTE-M network (with some other SIM card, not Hologram SIM)
+- Canada: Works on Telus and Bell's LTE CAT-M networks using their CAT-M SIM cards
 - I can't wait to test it on the T-Mobile NB-IoT network which should be launching soon!
 
 ### Failures
