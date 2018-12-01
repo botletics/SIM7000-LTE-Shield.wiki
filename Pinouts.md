@@ -7,7 +7,7 @@ The complete setup needed to get this shield to work properly should look someth
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000%20Shield%20v5%20Complete%20Setup.jpg]]
 
-NOTE: A LiPo battery is required for proper operation, otherwise you will run into rebooting or instability issues.
+NOTE: A LiPo battery is required for proper operation, otherwise you will run into rebooting or instability issues. **It is also VERY important that your LiPo is wired up with the correct polarity!** The red wire should be on the left when you insert it into the JST connector, and the board is also marked with a "+" sign.
 
 ## Power Pins
 The LTE Shield is powered by the 5V rail on the Arduino (or externally). This means that as long as your Arduino has adequate power the shield will be happy as well! However, if you don't plan on plugging the shield into an Arduino board you can use it as a standalone module (i.e., if you are using an Arduino Micro or other board that isn't in the Arduino Uno form factor) by connecting the 5V power rail and GND to the microcontroller, and connecting the appropriate logic pins explained in the next section (namely, TX and RX pins).
