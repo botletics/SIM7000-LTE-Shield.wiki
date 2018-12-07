@@ -7,6 +7,8 @@ Below is an example of what it should look like. The "S" command was typed and e
 
 To exit this mode simply press the reset button on your Arduino (or other microcontroller board). Note that on Leonardo/ATmega32u4 and ATSAMD21 boards you will have to restart the serial monitor for this to take effect.
 
+NOTE: The AT commands using the serial tube become garbled up when debug serial is at 115200 baud rate but 9600 works well (default).
+
 ## Commands Directly Via USB
 **NOTE:** Perhaps an easier method (for Windows users) is to install the Windows drivers detailed in [the next section](https://github.com/botletics/SIM7000-LTE-Shield/wiki/USB-Drivers) and test AT commands by using the shield's micro USB port instead!
 
