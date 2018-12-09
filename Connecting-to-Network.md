@@ -1,6 +1,6 @@
-**UPDATE (12/9/18)**: All example sketches have been updated to include **fona.setPreferredMode()**, **fona.setPreferredLTEMode()**, and **setOperatingBand()** functions in the commented section after module initialization for LTE modems.
+**UPDATE (12/9/18)**: All example sketches have been updated to include **setPreferredMode()**, **setPreferredLTEMode()**, and **setOperatingBand()** functions in the commented section after module initialization for LTE modems.
 
-**UPDATE (11/5/18)**: All example sketches have been updated to include a revised **setNetworkSettings()** function which now uses the command AT+CGDCONT to set the PDP context, and also AT+CFUN=1 using setFunctionality().
+**UPDATE (11/5/18)**: All example sketches have been updated to include a revised **setNetworkSettings()** function which now uses the command AT+CGDCONT to set the PDP context, and also AT+CFUN=1 using **setFunctionality()**.
 
 ---
 
