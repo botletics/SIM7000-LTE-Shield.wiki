@@ -1,5 +1,6 @@
 **UPDATE (12/9/18)**: All example sketches have been updated to include fona.setPreferredMode(), fona.setPreferredLTEMode(), and setOperatingBand() functions in the commented section after module initialization for LTE modems.
-**EDIT (11/5/18)**: All example sketches have been updated to include a revised setNetworkSettings() function which now uses the command AT+CGDCONT to set the PDP context, and also AT+CFUN=1 using setFunctionality().
+
+**UPDATE (11/5/18)**: All example sketches have been updated to include a revised setNetworkSettings() function which now uses the command AT+CGDCONT to set the PDP context, and also AT+CFUN=1 using setFunctionality().
 
 If you're having trouble getting your device connected to a cell network, this is the place to be. I'll try to keep this as concise as possible and some of these might sound trivial, so please bear with me:
 * Go online and activate your SIM card, whichever SIM you're using
