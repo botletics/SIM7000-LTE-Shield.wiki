@@ -2,6 +2,8 @@
 
 **UPDATE (11/5/18)**: All example sketches have been updated to include a revised setNetworkSettings() function which now uses the command AT+CGDCONT to set the PDP context, and also AT+CFUN=1 using setFunctionality().
 
+---
+
 If you're having trouble getting your device connected to a cell network, this is the place to be. I'll try to keep this as concise as possible and some of these might sound trivial, so please bear with me:
 * Go online and activate your SIM card, whichever SIM you're using
 * Whichever SIM card you're using, **make sure it supports LTE CAT-M or NB-IoT, otherwise you're either stuck on GSM (2G) or nothing at all** (as in the case with SIM7000A modules which don't support GSM). The Hologram SIM works great for LTE CAT-M in the USA.
