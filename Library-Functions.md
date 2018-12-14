@@ -8,12 +8,17 @@ Some notes:
 - A function is assumed to work across all supported SIMCom modules unless otherwise specified.
 
 # List of functions
-- **[fona.begin()](Library-Functions#fona.begin())**
+- **[fona.begin()](#fona.begin())**
 - **[fona.setBaudrate()](#fona.setBaudrate())**
 - **[fona.type()](#fona.type())**
 - **[fona.getIMEI()](#fona.getIMEI())**
 - **[fona.setFunctionality()](#fona.setFunctionality())**
 - **[fona.setNetworkSettings()](#fona.setNetworkSettings())**
+- **[fona.setPreferredMode()](fona.setPreferredMode())**
+- **[fona.setPreferredLTEMode()](fona.setPreferredLTEMode())**
+- **[fona.setOperatingBand()](fona.setOperatingBand())**
+- enableNetworkTimeSync
+- enableSleepMode
 
 ---
 ## fona.begin()
@@ -173,12 +178,12 @@ Sets the functionality mode of the module using the AT+CFUN command.
 fona.setFunctionality(option)
 ### Parameters
 **option**: Can choose from the list below:
-- 0 --> Minimum functionality
-- 1 --> Full functionality
-- 4 --> Disable RF
-- 5 --> Factory test mode
-- 6 --> Restarts module
-- 7 --> Offline mode
+- 0 - Minimum functionality
+- 1 - Full functionality
+- 4 - Disable RF
+- 5 - Factory test mode
+- 6 - Restarts module
+- 7 - Offline mode
 ### Returns
 - True if the AT command ran successfully
 - False if the AT command produced an error or timed out
@@ -216,5 +221,97 @@ fona.setNetworkSettings(APN, username, password)
 fona.setNetworkSettings(F("m2m.com.attz")); // For AT&T IoT SIM card
 fona.setNetworkSettings(F("telstra.internet")); // For Telstra (Australia) SIM card - CAT-M1 (Band 28)
 fona.setNetworkSettings(F("hologram")); // For Hologram SIM card
+```
+---
+## fona.setPreferredMode()
+### Description
+Sets the preferred mode of operation (connection type) using the AT+CNMP command.
+
+Note: This is only for the LTE class and will not work on 2G or 3G modules.
+### Syntax
+fona.setPreferredMode(mode)
+### Parameters
+**mode**: An integer that corresponds to the desired mode. Below are the acceptable inputs:
+- 2 - Automatic
+- 13 - GSM only
+- 38 - LTE only
+- 51 - GSM and LTE only
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+fona.setPreferredMode(38); // Use LTE only, not 2G
+```
+---
+## fona.setPreferredLTEMode()
+### Description
+Sets the preferred mode of operation between LTE CAT-M and NB-IoT using the AT+CMNB command.
+
+Note: This only works for the SIM7000 modem.
+### Syntax
+fona.setPreferredLTEMode(mode)
+### Parameters
+**mode**: An integer that corresponds to the desired mode. Below are the acceptable inputs:
+- 1 - CAT-M
+- 2 - NB-IoT
+- 3 - CAT-M and NB-IoT
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+fona.setPreferredLTEMode(1); // Use LTE CAT-M only, not NB-IoT
+```
+---
+## fona.setOperatingBand()
+### Description
+Sets the LTE CAT-M or NB-IoT band to operate on using the AT+CBANDCFG command.
+
+Note: Only works on the SIM7000 modem.
+### Syntax
+fona.setOperatingBand(mode, band)
+### Parameters
+- **mode**: A string, either "CAT-M" or "NB-IOT"
+- **band**: An integer corresponding to the EUTRAN band number.
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+// Force the SIM7000 to use AT&T LTE CAT-M only
+fona.setOperatingBand("CAT-M", 12); // AT&T uses band 12
+
+// Force the SIM7000 to use Verizon LTE CAT-M only
+fona.setOperatingBand("CAT-M", 13); // Verizon uses band 13
+```
+---
+## fona.enableNetworkTimeSync()
+### Description
+Enables network time sync with the AT+CLTS command so that the time queried by AT+CCLK? (see fona.getTime() function) will return the correct network time.
+### Syntax
+fona.enableNetworkTimeSync(onoff)
+### Parameters
+**onoff**: True or false (enable or disable)
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+fona.enableNetworkTimeSync(true);
+```
+## fona.enableSleepMode()
+### Description
+Enables or disables UART sleep mode using the AT+CSCLK command. Note that this command will not actually perform the sleep operation but is necessary for sleep to be enabled later. USB must be disconnected before sleep will take effect.
+### Syntax
+fona.enableSleepMode(onoff)
+### Parameters
+**onoff**: True or false (enable or disable)
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+fona.enableSleepMode(true);
 ```
 ---
