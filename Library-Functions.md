@@ -28,7 +28,8 @@ Some notes:
 - getTime()
 - powerDown()
 - getADCVoltage()
-- 
+- getBattPercent()
+- getBattVoltage()
 
 ---
 ## fona.begin()
@@ -559,6 +560,46 @@ if (! fona.getADCVoltage(&adc)) {
 }
 else {
   Serial.print(F("ADC = ")); Serial.print(adc); Serial.println(F(" mV"));
+}
+```
+---
+## fona.getBattPercent()
+### Description
+Returns the battery percentage of the 3.7V LiPo battery powering the modem.
+### Syntax
+fona.getBattPercent(&percent)
+### Parameters
+- **percent**: uint16_t for storing the battery percentage
+### Returns
+- True if the percentage was read successfully
+- False if the command produced an error or timed out
+### Example
+```
+if (! fona.getBattPercent(&vbat)) {
+  Serial.println(F("Failed to read Batt"));
+}
+else {
+  Serial.print(F("VPct = ")); Serial.print(vbat); Serial.println(F("%"));
+}
+```
+---
+## fona.getBattVoltage()
+### Description
+Returns the supply voltage of the modem (which is the battery voltage if the modem is being powered by a battery).
+### Syntax
+fona.getBattVoltage(&voltage)
+### Parameters
+- **voltage**: uint16_t for storing the battery voltage
+### Returns
+- True if the percentage was read successfully
+- False if the command produced an error or timed out
+### Example
+```
+if (! fona.getBattVoltage(&vbat)) {
+  Serial.println(F("Failed to read Batt"));
+}
+else {
+  Serial.print(F("VBat = ")); Serial.print(vbat); Serial.println(F(" mV"));
 }
 ```
 ---
