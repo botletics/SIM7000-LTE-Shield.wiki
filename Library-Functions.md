@@ -34,6 +34,9 @@ Some notes:
 - getSIMCCID()
 - getNetworkStatus()
 - getRSSI()
+- getNetworkInfo()
+- setSMSInterrupt()
+- getSMSInterrupt()
 - 
 
 ---
@@ -695,4 +698,50 @@ if ((n >= 2) && (n <= 30)) {
 Serial.print(r); Serial.println(F(" dBm"));
 ```
 ---
-
+## fona.getNetworkInfo()
+### Description
+Get the network name, connection type, band, and other related information using AT+COPS? and AT+CPSI? commands.
+### Syntax
+fona.getNetworkInfo()
+### Parameters
+None
+### Returns
+- True if successful
+- False if unsuccessful
+### Example
+```
+fona.getNetworkInfo();
+```
+---
+## fona.setSMSInterrupt()
+### Description
+Disable or enable the interrupt functionality to be triggered by incoming SMS and/or other things. This feature can be used to trigger the ring indicator (RI) pin to do things like wake up or alert the microcontroller when a certain even occurs.
+### Syntax
+fona.setSMSInterrupt(option)
+### Parameters
+- **option**: Pick from the options below:
+  * 0 - Off
+  * 1 - On (TCPIP, FTP and URC control RI pin)
+  * 2 - On (only TCPIP control RI pin)
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+fona.setSMSInterrupt(1); // Enable interrupt to be triggered by TCPIP, FTP and URC
+```
+---
+## fona.getSMSInterrupt()
+### Description
+Get the interrupt functionality option as described in the previous function.
+### Syntax
+fona.getSMSInterrupt()
+### Parameters
+None
+### Returns
+uint8_t option number as described in the previous function.
+### Example
+```
+uint8_t option = fona.getSMSInterrupt();
+```
+---
