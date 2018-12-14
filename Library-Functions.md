@@ -21,7 +21,7 @@ Some notes:
 - enableSleepMode()
 - set_eDRX()
 - enablePSM()
-- 
+- setNetLED()
 
 ---
 ## fona.begin()
@@ -357,5 +357,55 @@ fona.set_eDRX(mode, connType, eDRX_val)
 ### Example
 ```
 fona.set_eDRX(1, 4, "0010"); // Enable eDRX on CAT-M with 20.48s sampling rate
+```
+---
+## fona.enablePSM()
+### Description
+Enables or disables power saving mode (PSM) using the AT+CPSMS command. PSM drastically reduces the power consumption while remaining connected to the network and can even wake up a host microcontroller from the ring indicator (RI) pin when incoming SMS messages are received (in theory, see below).
+
+Note: This sounds good on paper but has yet to be confirmed on the SIM7000 in real life. Moreover, the fona.enableSleepMode(true) command must be used before this will work and USB port must be disconnected.
+### Syntax
+fona.enablePSM(onoff)
+### Parameters
+**onoff**: True or false (enable or disable)
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+fona.enableSleepMode(true);
+fona.enablePSM(true);
+```
+---
+## fona.setNetLED()
+### Description
+Sets the function of the network status LED (for the Botletics SIM7000 shield it's the blue LED labeled "NET").
+
+Note: Only works on the SIM7000 modem.
+### Syntax
+fona.setNetLED(onoff, mode, timer_on, timer_off)
+### Parameters
+- **onoff**: True or false (enable or disable)
+- **mode**: Integer, one of the following options:
+  * 1 - Set the timer period of the net light when the modem is not registered to the network
+  * 2 - Set the timer period of the net light when the modem has already connected to the network
+  * 3 - Set the timer period of the net light when the modem is in PPP communication (data enabled basically)
+- **timer_on**: Timer period of "LED ON" in decimal format which range is 0 or 40-65535(ms)
+- **timer_off**: Timer period of "LED OFF" in decimal format which range is 0 or 40-65535(ms)
+
+Default settings for <mode>,<timer_on>,<timer_off> are the following:
+- 1,64,800
+- 2,64,3000
+- 3,64,300
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+// Set the LED to periodically blink 64ms on and 3s off when connected to a network
+fona.setNetLED(true, 2, 64, 3000); // on/off, mode, timer_on, timer_off
+
+// We could also disable the LED altogether
+fona.setNetLED(false); // Disable network status LED
 ```
 ---
