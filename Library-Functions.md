@@ -8,16 +8,16 @@ Some notes:
 - A function is assumed to work across all supported SIMCom modules unless otherwise specified.
 
 # List of functions
-- **[fona.begin()](#fona.begin())**
-- **[fona.setBaudrate()](#fona.setBaudrate())**
+- fona.begin()
+- fona.setBaudrate()
 - Stream functions: available(), write(), read(), peek(), flush()
-- **[fona.type()](#fona.type())**
-- **[fona.getIMEI()](#fona.getIMEI())**
-- **[fona.setFunctionality()](#fona.setFunctionality())**
-- **[fona.setNetworkSettings()](#fona.setNetworkSettings())**
-- **[fona.setPreferredMode()](fona.setPreferredMode())**
-- **[fona.setPreferredLTEMode()](fona.setPreferredLTEMode())**
-- **[fona.setOperatingBand()](fona.setOperatingBand())**
+- fona.type()
+- fona.getIMEI()
+- fona.setFunctionality()
+- fona.setNetworkSettings()
+- fona.setPreferredMode()
+- fona.setPreferredLTEMode()
+- fona.setOperatingBand()
 - enableSleepMode()
 - set_eDRX()
 - enablePSM()
