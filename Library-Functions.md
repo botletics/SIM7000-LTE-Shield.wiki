@@ -17,8 +17,11 @@ Some notes:
 - **[fona.setPreferredMode()](fona.setPreferredMode())**
 - **[fona.setPreferredLTEMode()](fona.setPreferredLTEMode())**
 - **[fona.setOperatingBand()](fona.setOperatingBand())**
-- enableNetworkTimeSync
-- enableSleepMode
+- enableNetworkTimeSync()
+- enableSleepMode()
+- set_eDRX()
+- enablePSM()
+- 
 
 ---
 ## fona.begin()
@@ -313,5 +316,46 @@ fona.enableSleepMode(onoff)
 ### Example
 ```
 fona.enableSleepMode(true);
+```
+---
+## fona.set_eDRX()
+### Description
+Sets the extended-DRX parameters using the AT+CEDRXS command. E-DRX mode significantly reduces power consumption by cutting down the sampling rate while still remaining connected to the network. Note that whatever e-DRX value you set there will be a delay time for receiving incoming messages (like SMS).
+
+Note: Only works on SIM7000 modem.
+### Syntax
+fona.set_eDRX(mode, connType, eDRX_val)
+### Parameters
+- **mode**: An integer, one of the following options:
+  * 0 - Disable the use of eDRX
+  * 1 - Enable the use of eDRX
+  * 2 - Enable the use of eDRX and auto report
+  * 3 - Disable the use of eDRX(Reserved)
+- **connType**: An integer, either of the following options:
+  * 4 - CAT-M
+  * 5 - NB-IoT
+- **eDRX_val**: A string of the requested eDRX value in 4-bit format ("0000"-"1111"). The eDRX value selects the "sampling rate" from the options below:
+  * 0 - 5.12s
+  * 1 - 10.24s
+  * 2 - 20.48s
+  * 3 - 40.96s
+  * 4 - 61.44s
+  * 5 - 81.92s
+  * 6 - 102.40s
+  * 7 - 122.88s
+  * 8 - 143.36s
+  * 9 - 163.84s
+  * 10 - 327.68s
+  * 11 - 655.36s
+  * 12 - 1310.72s
+  * 13 - 2621.44s
+  * 14 - 5242.88s
+  * 15 - 10485.76s
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+fona.set_eDRX(1, 4, "0010"); // Enable eDRX on CAT-M with 20.48s sampling rate
 ```
 ---
