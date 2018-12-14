@@ -3,6 +3,7 @@ Here I'll attempt to concisely describe all available Arduino functions provided
 The reason everything is still named "FONA" is because this library is based on [Adafruit's FONA library](https://github.com/adafruit/Adafruit_FONA) and it makes everything easier for users of Adafruit's library to transition to this one without any issues.
 
 NOTE: All the functions below can be modified in the Adafruit_FONA.cpp and Adafruit_FONA.h library files. The example snippets of code below may or may not be fully functional to be directly compiled and are there just for reference.
+
 ---
 ## fona.begin()
 ### Description
@@ -130,5 +131,27 @@ switch (type) {
   default:
     Serial.println(F("???")); break;
 }
+```
+---
+## fona.getIMEI()
+### Description
+Reads the IMEI number length and stores the actual IMEI number to the supplied buffer. The IMEI number is a globally-unique, manufacturer-assigned ID and which can also be found printed on the sticker label of the modem. This is very useful for obtaining unique IDs for posting data in which multiple devices are involved, without having to generate and store IDs on your own.
+### Syntax
+fona.getIMEI(imei)
+### Parameters
+**imei**: Character array buffer for storing the IMEI number
+### Returns
+- uint8_t: IMEI number length
+### Example
+```
+char imei[16] = {0}; // MUST use a 16 character buffer for IMEI!
+
+// Print module IMEI number
+uint8_t imeiLen = fona.getIMEI(imei);
+if (imeiLen > 0) {
+  Serial.print("Module IMEI: "); Serial.println(imei);
+}
+
+// Can then use IMEI as device ID!
 ```
 ---
