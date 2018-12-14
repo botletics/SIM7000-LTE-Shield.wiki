@@ -37,7 +37,12 @@ Some notes:
 - getNetworkInfo()
 - setSMSInterrupt()
 - getSMSInterrupt()
-- 
+- getNumSMS()
+- readSMS()
+- sendSMS()
+- deleteSMS()
+- getSMSSender()
+- sendUSSD()
 
 ---
 ## fona.begin()
@@ -743,5 +748,89 @@ uint8_t option number as described in the previous function.
 ### Example
 ```
 uint8_t option = fona.getSMSInterrupt();
+```
+---
+## fona.getNumSMS()
+### Description
+Get the number of stored SMS messages.
+### Syntax
+fona.getNumSMS()
+### Parameters
+None
+### Returns
+int8_t number of SMS. Returns -1 if there was an error.
+### Example
+```
+int8_t sms_num = fona.getNumSMS();
+```
+---
+## fona.readSMS()
+### Description
+Blah
+### Syntax
+fona.readSMS(sms_num, buffer, maxlen, &smslen)
+### Parameters
+- **sms_num**: uint8_t index of the SMS you want to read, starting from 0
+- **buffer**: Character buffer to hold the contents of the SMS
+- **maxlen**: uint16_t max length you want to read out from the SMS
+- **smslen**: uint16_t length of the SMS message
+### Returns
+- True if successful
+- False if unsuccessful
+### Example
+```
+uint8_t sms_num = 2;
+char SMS_content[255];
+uint16_t maxlen = 200; // Maybe we only want to read a max of 200
+uint16_t smslen = 0;
+if (!fona.readSMS(sms_num, SMS_content, maxlen, &smslen)) {
+  Serial.println(F("Failed to read SMS!"));
+}
+```
+---
+## fona.sendSMS()
+### Description
+Send a text message (SMS) to a phone number.
+### Syntax
+fona.sendSMS(phoneNum, message)
+### Parameters
+- **phoneNum**: Char array with phone number with country code (only numbers, no "+" symbol or anything else!)
+- **message**: Char array with SMS message content
+### Returns
+- True if successful
+- False if unsuccessful
+### Example
+```
+const char * phone_number = "12223334567"; // Include country code, only numbers
+const char * text_message = "Ur whole base belong to us!";
+
+if (!fona.sendSMS(phoneNum, textMessage)) {
+  Serial.println(F("Failed to send"));
+}
+else {
+  Serial.println(F("Sent!"));
+}
+```
+---
+## fona.deleteSMS()
+### Description
+Delete a stored SMS based on its index.
+### Syntax
+fona.deleteSMS(index)
+### Parameters
+- **index**: The index of the stored SMS.
+### Returns
+- True if deleted successfully
+- False if otherwise
+### Example
+```
+uint8_t sms_idx = 1;
+
+if (fona.deleteSMS(sms_idx)) {
+  Serial.println(F("Deleted!"));
+}
+else {
+  Serial.println(F("Couldn't delete"));
+}
 ```
 ---
