@@ -26,6 +26,8 @@ Some notes:
 - readRTC()
 - enableNTPTimeSync()
 - getTime()
+- powerDown()
+- getADCVoltage()
 - 
 
 ---
@@ -460,7 +462,7 @@ fona.enableRTC(true);
 ### Description
 Read and parse the current time.
 ### Syntax
-fona.readRTC(*year, *month, *day, *hour, *minute, *second)
+fona.readRTC(&year, &month, &day, &hour, &minute, &second)
 ### Parameters
 - **year**: uint8_t integer for storing the two-digit year (not four digits like 2018)
 - **month**: uint8_t integer for storing the month
@@ -522,5 +524,41 @@ char buffer[23];
 
 fona.getTime(buffer, 23); // Make sure replybuffer is at least 23 bytes!
 Serial.print(F("Time = ")); Serial.println(buffer);
+```
+---
+## fona.powerDown()
+### Description
+Shut down the modem via software (lowest power consumption state). The module will no longer be able to do anything and will not wake up unless powered back on from the PWRKEY pin.
+### Syntax
+fona.powerDown()
+### Parameters
+None
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+fona.powerDown(); // Shut off the module
+```
+---
+## fona.getADCVoltage()
+### Description
+Blah
+### Syntax
+fona.getADCVoltage(&voltage)
+### Parameters
+- **voltage**: uint16_t for storing the voltage value in mV
+### Returns
+- True if the voltage was read successfully
+- False if the command produced an error or timed out
+### Example
+```
+uint16_t adc;
+if (! fona.getADCVoltage(&adc)) {
+  Serial.println(F("Failed to read ADC"));
+}
+else {
+  Serial.print(F("ADC = ")); Serial.print(adc); Serial.println(F(" mV"));
+}
 ```
 ---
