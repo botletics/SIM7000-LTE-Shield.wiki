@@ -24,6 +24,8 @@ Some notes:
 - setNetLED()
 - enableRTC()
 - readRTC()
+- enableNTPTimeSync()
+- getTime()
 - 
 
 ---
@@ -472,7 +474,53 @@ fona.readRTC(*year, *month, *day, *hour, *minute, *second)
 ### Example
 ```
 uint8_t year, month, day, hour, minute, second;
-fona.readRTC(&year, &month, &day, &hour, &minute, &second); // Get the time
+fona.readRTC(&year, &month, &day, &hour, &minute, &second); // Parse the time
+
 // Can also print out to serial for sanity check
+Serial.print(F("Year: ")); Serial.println(year);
+Serial.print(F("Month: ")); Serial.println(month);
+Serial.print(F("Day: ")); Serial.println(day);
+Serial.print(F("Hour: ")); Serial.println(hour);
+Serial.print(F("Minute: ")); Serial.println(minute);
+Serial.print(F("Second: ")); Serial.println(second);
+```
+---
+## fona.enableNTPTimeSync()
+### Description
+Manage time syncing with an NTP server.
+### Syntax
+fona.enableNTPTimeSync(onoff, ntpserver)
+### Parameters
+- **onoff**: True or false (enable or disable)
+- **ntpserver**: Flash string of the NTP server, F("pool.ntp.org") by default
+### Returns
+- True if successful
+- False if unsuccessful
+### Example
+```
+// Enable NTP time sync
+if (!fona.enableNTPTimeSync(true, F("pool.ntp.org")))
+  Serial.println(F("Failed to enable"));
+break;
+```
+---
+## fona.getTime()
+### Description
+Get the current local time and store it in a buffer.
+### Syntax
+fona.getTime(buffer, maxlen)
+### Parameters
+- **buffer**: Char buffer for storing the time
+- **maxlen**: Max length to read from the time
+### Returns
+- True if reply/parsing was successful
+- False if the AT command produced an error or timed out
+### Example
+```
+// Read the time
+char buffer[23];
+
+fona.getTime(buffer, 23); // Make sure replybuffer is at least 23 bytes!
+Serial.print(F("Time = ")); Serial.println(buffer);
 ```
 ---
