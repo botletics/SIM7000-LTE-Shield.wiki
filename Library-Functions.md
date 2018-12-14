@@ -30,6 +30,8 @@ Some notes:
 - getADCVoltage()
 - getBattPercent()
 - getBattVoltage()
+- unlockSIM()
+- 
 
 ---
 ## fona.begin()
@@ -600,6 +602,25 @@ if (! fona.getBattVoltage(&vbat)) {
 }
 else {
   Serial.print(F("VBat = ")); Serial.print(vbat); Serial.println(F(" mV"));
+}
+```
+---
+## fona.unlockSIM()
+### Description
+Unlock SIM card with PIN.
+### Syntax
+fona.unlockSIM(pin)
+### Parameters
+- **pin**: SIM card pin code
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+char PIN[5] = "1234"; // SIM card PIN
+
+if (!fona.unlockSIM(PIN)) {
+  Serial.println(F("Failed to unlock SIM card"));
 }
 ```
 ---
