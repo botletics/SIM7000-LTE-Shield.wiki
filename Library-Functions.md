@@ -155,3 +155,28 @@ if (imeiLen > 0) {
 // Can then use IMEI as device ID!
 ```
 ---
+## fona.setFunctionality()
+### Description
+Sets the functionality mode of the module using the AT+CFUN command.
+### Syntax
+fona.setFunctionality(option)
+### Parameters
+**option**: Can choose from the list below:
+- 0 --> Minimum functionality
+- 1 --> Full functionality
+- 4 --> Disable RF
+- 5 --> Factory test mode
+- 6 --> Restarts module
+- 7 --> Offline mode
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+// Set modem to full functionality
+fona.setFunctionality(1); // AT+CFUN=1
+
+// Software restart module
+fona.setFunctionality(6); // AT+CFUN=6
+```
+---
