@@ -2,8 +2,8 @@ Here I'll attempt to concisely describe all available Arduino functions provided
 
 The reason everything is still named "FONA" is because this library is based on [Adafruit's FONA library](https://github.com/adafruit/Adafruit_FONA) and it makes everything easier for users of Adafruit's library to transition to this one without any issues.
 
-NOTE: All the functions below can be modified in the Adafruit_FONA.cpp and Adafruit_FONA.h library files.
-
+NOTE: All the functions below can be modified in the Adafruit_FONA.cpp and Adafruit_FONA.h library files. The example snippets of code below may or may not be fully functional to be directly compiled and are there just for reference.
+---
 ## fona.begin()
 ### Description
 This function begins serial (UART) communication with the module and works for all SIMCom modules. You must set up the serial context with the correct baud rate before using this command, whether software or hardware serial.
@@ -31,7 +31,7 @@ void setup() {
   fonaSS.begin(115200); // Default SIM7000 shield baud rate
 
   Serial.println(F("Configuring to 9600 baud"));
-  fonaSS.println("AT+IPR=9600"); // Set baud rate
+  fonaSS.println("AT+IPR=9600"); // Manually set baud rate regardless of whether or not modem is actually on 115200
   delay(100); // Short pause to let the command run
   fonaSS.begin(9600);
   if (! fona.begin(fonaSS)) {
@@ -42,3 +42,93 @@ void setup() {
 
 void loop() {}
 ```
+---
+## fona.setBaudrate()
+### Description
+This switches the baud rate for communication with the modem over UART.
+### Syntax
+fona.setBaudrate(baud)
+### Parameters
+**baud**: The desired baud rate that you want the module to switch to. For example, 4800, 9600, 115200, etc. Please note that you must be on the correct baud rate to begin with in order to communicate with the module, otherwise sending this command won't do you any good! For example, if your module is currently on 115200 baud and you want to switch to 9600, you must first start UART communication at 115200 before you can use fona.setBaudRate(9600) to switch to 9600 baud.
+
+NOTE: Software serial is not reliable on 115200 baud and therefore the example code changes it to a lower value. 9600 works well in almost all applications, but 115200 works great with hardware serial.
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+#include "Adafruit_FONA.h" // https://github.com/botletics/SIM7000-LTE-Shield/tree/master/Code
+#include <SoftwareSerial.h>
+
+#define FONA_TX 10 // Microcontroller RX, module TX
+#define FONA_RX 11 // Microcontroller TX, module RX
+
+SoftwareSerial fonaSS = SoftwareSerial(FONA_TX, FONA_RX);
+SoftwareSerial *fonaSerial = &fonaSS;
+
+Adafruit_FONA_LTE fona = Adafruit_FONA_LTE();
+
+void setup() {
+  fonaSS.begin(115200); // Default SIM7000 shield baud rate
+
+  Serial.println(F("Configuring to 9600 baud"));
+  fonaSS.println("AT+IPR=9600"); // Manually set baud rate regardless of whether or not modem is actually on 115200
+  delay(100); // Short pause to let the command run
+  fonaSS.begin(9600);
+  if (! fona.begin(fonaSS)) {
+    Serial.println(F("Couldn't find FONA"));
+    while (1); // Don't proceed if it couldn't find the device
+  }
+
+  Serial.println(F("Switching to 4800 baud"));
+  fona.setBaudrate(4800); // Must already have been able to communicate with modem before this!
+}
+
+void loop() {}
+```
+---
+## fona.type()
+### Description
+Returns the modem type.
+### Syntax
+fona.type()
+### Parameters
+none
+### Returns
+- The type of the SIMCom modem, one of the following: SIM800L, SIM800H, SIM808_V1, SIM808_V2, SIM5320A, SIM5320E, SIM7000A, SIM7000C, SIM7000E, SIM7000G, SIM7500A, SIM7500E.
+### Example
+```
+uint8_t type;
+type = fona.type();
+Serial.println(F("FONA is OK"));
+Serial.print(F("Found "));
+switch (type) {
+  case SIM800L:
+    Serial.println(F("SIM800L")); break;
+  case SIM800H:
+    Serial.println(F("SIM800H")); break;
+  case SIM808_V1:
+    Serial.println(F("SIM808 (v1)")); break;
+  case SIM808_V2:
+    Serial.println(F("SIM808 (v2)")); break;
+  case SIM5320A:
+    Serial.println(F("SIM5320A (American)")); break;
+  case SIM5320E:
+    Serial.println(F("SIM5320E (European)")); break;
+  case SIM7000A:
+    Serial.println(F("SIM7000A (American)")); break;
+  case SIM7000C:
+    Serial.println(F("SIM7000C (Chinese)")); break;
+  case SIM7000E:
+    Serial.println(F("SIM7000E (European)")); break;
+  case SIM7000G:
+    Serial.println(F("SIM7000G (Global)")); break;
+  case SIM7500A:
+    Serial.println(F("SIM7500A (American)")); break;
+  case SIM7500E:
+    Serial.println(F("SIM7500E (European)")); break;
+  default:
+    Serial.println(F("???")); break;
+}
+```
+---
