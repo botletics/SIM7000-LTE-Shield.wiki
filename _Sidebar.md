@@ -28,6 +28,8 @@
 
 [[FTP Image Transfer Tutorial]]
 
+[[Library Functions]]
+
 [[Updating Firmware]]
 
 [[MDM9206 SDK]]
