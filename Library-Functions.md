@@ -31,6 +31,9 @@ Some notes:
 - getBattPercent()
 - getBattVoltage()
 - unlockSIM()
+- getSIMCCID()
+- getNetworkStatus()
+- getRSSI()
 - 
 
 ---
@@ -624,3 +627,72 @@ if (!fona.unlockSIM(PIN)) {
 }
 ```
 ---
+## fona.getSIMCCID()
+### Description
+Get the SIM card's CCID number. This number is usually printed on the SIM card or the holder it came in.
+### Syntax
+fona.getSIMCCID(buffer)
+### Parameters
+- **buffer**: Buffer to hold the CCID
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+char buffer[21];
+fona.getSIMCCID(buffer); // Make sure the buffer is at least 21 bytes!
+Serial.print(F("SIM CCID = ")); Serial.println(buffer);
+```
+---
+## fona.getNetworkStatus()
+### Description
+Gets the network registration status of the modem.
+### Syntax
+fona.getNetworkStatus()
+### Parameters
+None
+### Returns
+uint8_t network status number
+### Example
+```
+// Read the network/cellular status
+uint8_t n = fona.getNetworkStatus();
+Serial.print(F("Network status "));
+Serial.print(n);
+Serial.print(F(": "));
+if (n == 0) Serial.println(F("Not registered"));
+if (n == 1) Serial.println(F("Registered (home)"));
+if (n == 2) Serial.println(F("Not registered (searching)"));
+if (n == 3) Serial.println(F("Denied"));
+if (n == 4) Serial.println(F("Unknown"));
+if (n == 5) Serial.println(F("Registered roaming"));
+```
+---
+## fona.getRSSI()
+### Description
+Get the network connection signal strength.
+### Syntax
+fona.getRSSI()
+### Parameters
+None
+### Returns
+uint8_t RSSI value
+### Example
+```
+// Read the raw RSSI value
+uint8_t n = fona.getRSSI();
+int8_t r;
+
+Serial.print(F("RSSI = ")); Serial.print(n); Serial.print(": ");
+
+// Convert raw RSSI to dBm
+if (n == 0) r = -115;
+if (n == 1) r = -111;
+if (n == 31) r = -52;
+if ((n >= 2) && (n <= 30)) {
+  r = map(n, 2, 30, -110, -54);
+}
+Serial.print(r); Serial.println(F(" dBm"));
+```
+---
+
