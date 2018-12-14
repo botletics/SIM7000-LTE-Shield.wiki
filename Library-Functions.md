@@ -10,6 +10,7 @@ Some notes:
 # List of functions
 - **[fona.begin()](#fona.begin())**
 - **[fona.setBaudrate()](#fona.setBaudrate())**
+- Stream functions: available(), write(), read(), peek(), flush()
 - **[fona.type()](#fona.type())**
 - **[fona.getIMEI()](#fona.getIMEI())**
 - **[fona.setFunctionality()](#fona.setFunctionality())**
@@ -105,6 +106,47 @@ void setup() {
 }
 
 void loop() {}
+```
+---
+## Stream functions
+### Description
+These functions pass the UART communication stream for the commands available(), write(), read(), peek(), and flush().
+### Syntax
+- fona.available()
+- fona.write(uint8_t x)
+- fona.read()
+- fona.peek()
+- fona.flush()
+### Parameters
+None. See [Arduino stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/) for more info.
+### Returns
+Nothing
+### Example
+```
+void loop() {
+  // Read and print out anything coming from the modem
+  Serial.print(F("FONA> "));
+  while (! Serial.available() ) {
+    if (fona.available()) {
+      Serial.write(fona.read());
+    }
+  }
+
+  // Read and print user command from serial monitor
+  // and perform an appropriate action depending on what it is
+  char command = Serial.read();
+  Serial.println(command);
+
+  // Check for the command
+  switch (command) {
+    case 'a': {
+      // Do something here
+    }
+    case 'b': {
+      // Do something else
+    }
+  }
+}
 ```
 ---
 ## fona.type()
