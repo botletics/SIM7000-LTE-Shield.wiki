@@ -2,9 +2,18 @@
 
 Here I'll attempt to concisely describe all available Arduino functions provided by the library, categorized by function. Each function should be preceded by the class "fona". For example, "fona.begin(115200)" or "fona.type()".
 
-The reason everything is still named "FONA" is because this library is based on [Adafruit's FONA library](https://github.com/adafruit/Adafruit_FONA) and it makes everything easier for users of Adafruit's library to transition to this one without any issues.
+Some notes:
+- The reason everything is still named "FONA" is because this library is based on [Adafruit's FONA library](https://github.com/adafruit/Adafruit_FONA) and it makes everything easier for users of Adafruit's library to transition to this one without any issues.
+- All the functions below can be modified in the Adafruit_FONA.cpp and Adafruit_FONA.h library files. The example snippets of code below may or may not be fully functional to be directly compiled and are there just for reference.
+- A function is assumed to work across all supported SIMCom modules unless otherwise specified.
 
-NOTE: All the functions below can be modified in the Adafruit_FONA.cpp and Adafruit_FONA.h library files. The example snippets of code below may or may not be fully functional to be directly compiled and are there just for reference.
+# List of functions
+- **[fona.begin()](fona.begin())**
+- **[fona.setBaudrate()](fona.setBaudrate())**
+- **[fona.type()](fona.type())**
+- **[fona.getIMEI()](fona.getIMEI())**
+- **[fona.setFunctionality()](fona.setFunctionality())**
+- **[fona.setNetworkSettings()](fona.setNetworkSettings())**
 
 ---
 ## fona.begin()
