@@ -1059,3 +1059,77 @@ fona.playDTMF(tone)
 fona.playDTMF('B'); // Play the note 'B'
 ```
 ---
+## fona.tuneFMradio()
+### Description
+Set the FM radio frequency.
+### Syntax
+fona.tuneFMradio(station)
+### Parameters
+- **station**: uint16_t ranging from 875-1080 (87.5MHz - 108.0MHz)
+### Returns
+- True if the AT command ran successfully
+- False if the station is outside the acceptable range or if AT command produced an error or timed out
+### Example
+```
+fona.tuneFMradio(901); // Listen to WABE Atlanta (NPR's station)
+```
+---
+## fona.FMradio()
+### Description
+Open or close FM radio.
+### Syntax
+fona.FMradio(onoff, channel)
+### Parameters
+- **onoff**: True or false (enable or disable)
+- **channel**: Either 0 (main audio channel) or 1 (aux audio channel), 0 by default
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+fona.FMradio(true, 1); // Enable FM radio on external headset
+```
+---
+## fona.setFMVolume()
+### Description
+Set the FM radio volume.
+### Syntax
+fona.setFMVolume(volume)
+### Parameters
+- **volume**: Volume level, 0-6
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+fona.setFMVolume(6); // Set the FM radio to max volume
+```
+---
+## fona.getFMVolume()
+### Description
+Get the current FM radio volume.
+### Syntax
+fona.getFMVolume(volume)
+### Parameters
+None
+### Returns
+int8_t FM volume as described in the previous function. Returns 0 if there was an error.
+### Example
+```
+int8_t FM_vol = fona.getFMVolume();
+```
+---
+## fona.getFMSignalLevel()
+### Description
+Get the signal level of an FM station.
+### Syntax
+fona.getFMSignalLevel(station)
+### Parameters
+- **station**: uint16_t station frequency ranging from 875-1080 (87.5MHz - 108.0MHz)
+### Returns
+int8_t signal level. Returns -1 if unsuccessful.
+### Example
+```
+int8_t signal_level = getFMSignalLevel(901); // Get signal level of WABE Atlanta
+```
+---
