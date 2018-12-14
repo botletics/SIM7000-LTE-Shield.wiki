@@ -96,7 +96,7 @@ fona.type()
 ### Parameters
 none
 ### Returns
-- The type of the SIMCom modem, one of the following: SIM800L, SIM800H, SIM808_V1, SIM808_V2, SIM5320A, SIM5320E, SIM7000A, SIM7000C, SIM7000E, SIM7000G, SIM7500A, SIM7500E.
+The type of the SIMCom modem, one of the following: SIM800L, SIM800H, SIM808_V1, SIM808_V2, SIM5320A, SIM5320E, SIM7000A, SIM7000C, SIM7000E, SIM7000G, SIM7500A, SIM7500E.
 ### Example
 ```
 uint8_t type;
@@ -178,5 +178,32 @@ fona.setFunctionality(1); // AT+CFUN=1
 
 // Software restart module
 fona.setFunctionality(6); // AT+CFUN=6
+```
+---
+## fona.setNetworkSettings()
+### Description
+This function sets the cellular network's APN and username/password (if applicable) so that the modem can connect to the network. This is usually required to gain access to the network and these credentials are typically specific to the SIM card and type of network you're using.
+### Syntax
+fona.setNetworkSettings(APN, username, password)
+### Parameters
+- **APN**: The APN from the cellular provider
+- **username**: The username, if applicable
+- **password**: The password, if applicable
+### Returns
+- True if parameters were saved successfully
+- False if parameters were not saved successfully
+### Example
+```
+// Configure an APN, username, and password.
+// You might need to do this to access your network's GPRS/data
+// network. Contact your provider for the exact APN, username,
+// and password values. Username and password are optional and
+// can be removed, but APN is required.
+// fona.setNetworkSettings(F("your APN"), F("your username"), F("your password"));
+
+// Examples (only use one of course!):
+fona.setNetworkSettings(F("m2m.com.attz")); // For AT&T IoT SIM card
+fona.setNetworkSettings(F("telstra.internet")); // For Telstra (Australia) SIM card - CAT-M1 (Band 28)
+fona.setNetworkSettings(F("hologram")); // For Hologram SIM card
 ```
 ---
