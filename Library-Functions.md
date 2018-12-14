@@ -1044,3 +1044,18 @@ fona.setMicVolume(channel, level)
 fona.setMicVolume(1, 10); // Use aux audio channel and set mic gain to +15.0dB
 ```
 ---
+## fona.playDTMF()
+### Description
+Set the microphone gain. Works on 2G voice-enabled modules only.
+### Syntax
+fona.playDTMF(tone)
+### Parameters
+- **tone**: char tone to play (the "note" basically). It can be 0-9, A, B, C, D, E, F, *, or #
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+fona.playDTMF('B'); // Play the note 'B'
+```
+---
