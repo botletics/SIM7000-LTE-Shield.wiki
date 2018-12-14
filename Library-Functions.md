@@ -8,12 +8,12 @@ Some notes:
 - A function is assumed to work across all supported SIMCom modules unless otherwise specified.
 
 # List of functions
-- **[#fona.begin()](fona.begin())**
-- **[#fona.setBaudrate()](fona.setBaudrate())**
-- **[#fona.type()](fona.type())**
-- **[#fona.getIMEI()](fona.getIMEI())**
-- **[#fona.setFunctionality()](fona.setFunctionality())**
-- **[#fona.setNetworkSettings()](fona.setNetworkSettings())**
+- **[fona.begin()](#fona.begin())**
+- **[fona.setBaudrate()](#fona.setBaudrate())**
+- **[fona.type()](#fona.type())**
+- **[fona.getIMEI()](#fona.getIMEI())**
+- **[fona.setFunctionality()](#fona.setFunctionality())**
+- **[fona.setNetworkSettings()](#fona.setNetworkSettings())**
 
 ---
 ## fona.begin()
