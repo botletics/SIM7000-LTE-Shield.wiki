@@ -18,11 +18,13 @@ Some notes:
 - **[fona.setPreferredMode()](fona.setPreferredMode())**
 - **[fona.setPreferredLTEMode()](fona.setPreferredLTEMode())**
 - **[fona.setOperatingBand()](fona.setOperatingBand())**
-- enableNetworkTimeSync()
 - enableSleepMode()
 - set_eDRX()
 - enablePSM()
 - setNetLED()
+- enableRTC()
+- readRTC()
+- 
 
 ---
 ## fona.begin()
@@ -331,20 +333,6 @@ fona.setOperatingBand("CAT-M", 12); // AT&T uses band 12
 fona.setOperatingBand("CAT-M", 13); // Verizon uses band 13
 ```
 ---
-## fona.enableNetworkTimeSync()
-### Description
-Enables network time sync with the AT+CLTS command so that the time queried by AT+CCLK? (see fona.getTime() function) will return the correct network time.
-### Syntax
-fona.enableNetworkTimeSync(onoff)
-### Parameters
-**onoff**: True or false (enable or disable)
-### Returns
-- True if the AT command ran successfully
-- False if the AT command produced an error or timed out
-### Example
-```
-fona.enableNetworkTimeSync(true);
-```
 ## fona.enableSleepMode()
 ### Description
 Enables or disables UART sleep mode using the AT+CSCLK command. Note that this command will not actually perform the sleep operation but is necessary for sleep to be enabled later. USB must be disconnected before sleep will take effect.
@@ -449,5 +437,42 @@ fona.setNetLED(true, 2, 64, 3000); // on/off, mode, timer_on, timer_off
 
 // We could also disable the LED altogether
 fona.setNetLED(false); // Disable network status LED
+```
+---
+## fona.enableRTC()
+### Description
+Enable UTC network time sync and local time stamp with the AT+CLTS command.
+### Syntax
+fona.enableRTC(onoff)
+### Parameters
+**onoff**: True or false (enable or disable)
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+fona.enableRTC(true);
+```
+---
+## fona.readRTC()
+### Description
+Read and parse the current time.
+### Syntax
+fona.readRTC(*year, *month, *day, *hour, *minute, *second)
+### Parameters
+- **year**: uint8_t integer for storing the two-digit year (not four digits like 2018)
+- **month**: uint8_t integer for storing the month
+- **day**: uint8_t integer for storing the day
+- **hour**: uint8_t integer for storing the hour
+- **minute**: uint8_t integer for storing the minute
+- **second**: uint8_t integer for storing the second
+### Returns
+- True if the AT command ran successfully and time was parsed
+- False if the AT command produced an error or timed out
+### Example
+```
+uint8_t year, month, day, hour, minute, second;
+fona.readRTC(&year, &month, &day, &hour, &minute, &second); // Get the time
+// Can also print out to serial for sanity check
 ```
 ---
