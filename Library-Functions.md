@@ -834,3 +834,60 @@ else {
 }
 ```
 ---
+## fona.getSMSSender()
+### Description
+Retrieve the sender of a specified SMS message and copy it as a string to the buffer.
+### Syntax
+fona.getSMSSender(sms_idx, sender, sender_len)
+### Parameters
+- **sms_idx**: uint8_t index of the SMS (SMS "slot")
+- **sender**: char buffer holding the sender's info
+- **sender_len**: int max number of characters to copy into the "sender" buffer
+### Returns
+- True if successful
+- False if no SMS was found in the slot specified by the SMS index
+### Example
+```
+// Retrieve the SMS sender's phone number
+uint8_t sms_idx = 3;
+char senderBuff[16];
+uint8_t maxlen = 30;
+
+if (! fona.getSMSSender(sms_idx, senderBuff, maxlen)) {
+  Serial.println("Didn't find SMS message in the slot!");
+}
+
+Serial.print(F("FROM: ")); Serial.println(senderBuff);
+```
+---
+## fona.sendUSSD()
+### Description
+Send a USSD message.
+### Syntax
+fona.sendUSSD(message, replybuffer, maxlen, &ussdlen)
+### Parameters
+- **message**: char array of the USSD message
+- **replybuffer**: char buffer to hold the message reply
+- **maxlen**: uint16_t max length of the reply that you want to read out
+- **ussdlen**: uint16_t length of the reply message
+### Returns
+- True if successful
+- False if unsuccessful
+### Example
+```
+uint16_t ussdlen;
+const char * message = "Ur whole base belong to us!";
+char replybuffer[255];
+
+if (!fona.sendUSSD(message, replybuffer, 250, &ussdlen)) {
+  Serial.println(F("Failed"));
+}
+else {
+  Serial.println(F("Sent!"));
+  Serial.print(F("***** USSD Reply"));
+  Serial.print(" ("); Serial.print(ussdlen); Serial.println(F(") bytes *****"));
+  Serial.println(replybuffer);
+  Serial.println(F("*****"));
+}
+```
+---
