@@ -1,6 +1,6 @@
 **NOTE: This page is still undergoing construction!**
 
-Here I'll attempt to concisely describe all available Arduino functions provided by the library, categorized by function. Each function should be preceded by the class "fona". For example, "fona.begin(115200)" or "fona.type()".
+Here I'll attempt to concisely describe all available Arduino functions provided by the library, categorized by function.
 
 Some notes:
 - The reason everything is still named "FONA" is because this library is based on [Adafruit's FONA library](https://github.com/adafruit/Adafruit_FONA) and it makes everything easier for users of Adafruit's library to transition to this one without any issues.
