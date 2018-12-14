@@ -8,7 +8,7 @@ Some notes:
 - A function is assumed to work across all supported SIMCom modules unless otherwise specified.
 
 # List of functions
-- **[fona.begin()](Library-Functions#begin)**
+- **[fona.begin()](Library-Functions#fona.begin())**
 - **[fona.setBaudrate()](#fona.setBaudrate())**
 - **[fona.type()](#fona.type())**
 - **[fona.getIMEI()](#fona.getIMEI())**
