@@ -43,6 +43,68 @@ Some notes:
 - deleteSMS()
 - getSMSSender()
 - sendUSSD()
+- setAudio()
+- setVolume()
+- getVolume()
+- playToolkitTone()
+- setMicVolume()
+- playDTMF()
+- tuneFMradio()
+- FMradio()
+- setFMVolume()
+- getFMVolume()
+- getFMSignalLevel()
+- enableGPRS()
+- GPRSstate()
+- getGSMLoc()
+- postData()
+- enableGPS()
+- GPSstatus()
+- getGPS()
+- enableGPSNMEA()
+- TCPconnect()
+- TCPclose()
+- TCPconnected()
+- TCPsend()
+- TCPavailable()
+- TCPread()
+- MQTTconnect()
+- MQTTdisconnect()
+- MQTTpublish()
+- MQTTsubscribe() - under development
+- MQTTunsubscribe()
+- MQTTreceive()
+- FTP_Connect()
+- FTP_Quit()
+- FTP_Rename()
+- FTP_Delete()
+- FTP_MDTM()
+- FTP_GET()
+- FTP_PUT()
+- HTTP_init()
+- HTTP_term()
+- HTTP_para_start()
+- HTTP_para_end()
+- HTTP_para()
+- HTTP_data()
+- HTTP_action()
+- HTTP_readall()
+- HTTP_ssl()
+- HTTP_GET_start()
+- HTTP_GET_end()
+- HTTP_POST_start()
+- HTTP_POST_end()
+- setUserAgent()
+- setHTTPSRedirect()
+- setPWM()
+- callPhone()
+- getCallStatus()
+- hangUp()
+- pickUp()
+- callerIdNotification()
+- incomingCallNumber()
+- expectReply()
+- sendCheckReply()
 
 ---
 ## fona.begin()
@@ -889,5 +951,96 @@ else {
   Serial.println(replybuffer);
   Serial.println(F("*****"));
 }
+```
+---
+## fona.setAudio()
+### Description
+Set audio to headset or speaker phone (external). Works on voice-enabled modules only.
+### Syntax
+fona.setAudio(option)
+### Parameters
+- **option**: One of the following options:
+  * 0 - Headset
+  * 1 - Speaker phone (external audio)
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+fona.setAudio(1); // Set to speaker phone for SIM800
+// OR, for different module:
+fona.setAudio(3); // Set to speaker phone for SIM7500
+```
+---
+## fona.setVolume()
+### Description
+Set the speaker volume. Works on voice-enabled modules only.
+### Syntax
+fona.setVolume(level)
+### Parameters
+- **level**: uint8_t volume level (depends on the module):
+  * For SIM800 volume level ranges from 0-100 (softest-loudest)
+  * For SIM5320 volume level ranges from 0-8 (softest-loudest)
+  * For SIM7500 volume level ranges from 0-5 (softest-loudest) with 4 being the default
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+fona.setVolume(80); // Set volume to 80% on SIM800
+// OR on a different module:
+fona.setVolume(5); // Max out volume for SIM7500
+```
+---
+## fona.getVolume()
+### Description
+Set the speaker volume. Works on voice-enabled modules only.
+### Syntax
+fona.getVolume()
+### Parameters
+None
+### Returns
+uint8_t volume level as described in the previous function.
+### Example
+```
+uint8_t volume = fona.getVolume();
+```
+---
+## fona.playToolkitTone()
+### Description
+Play toolkit tone (pre-defined tones unique to each module). Works on 2G and 3G voice-enabled modules only.
+### Syntax
+fona.playToolkitTone(tone, length)
+### Parameters
+- **tone**: See the corresponding AT command manual for a full list of the supported tones
+- **length**: uint16_t desired duration of the tone in milliseconds. The ranges differ between modules:
+  * SIM800: 10-15300000ms
+  * SIM5320: Up to 2^16 - 1 (uint16_t)
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+fona.playToolkitTone(8, 5000); // Play ringing tone for SIM800 for 5s
+```
+---
+## fona.setMicVolume()
+### Description
+Set the microphone gain. Works on 2G voice-enabled modules only.
+### Syntax
+fona.setMicVolume(channel, level)
+### Parameters
+- **channel**: One of the following integers corresponding to the audio channel:
+  * 0 - Main audio channel
+  * 1 - Aux audio channel
+  * 2 - Main audio channel hands free mode
+  * 3 - Aux audio channel hands free mode
+- **level**: The gain level, from 0-15 for SIM800. Check AT command manual for full list of corresponding gain levels in decibels (dB).
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+fona.setMicVolume(1, 10); // Use aux audio channel and set mic gain to +15.0dB
 ```
 ---
