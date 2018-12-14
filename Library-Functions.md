@@ -16,7 +16,7 @@ Some notes:
 - **[fona.setNetworkSettings()](#fona.setNetworkSettings())**
 
 ---
-## fona.begin()
+##fona.begin()
 ### Description
 This function begins serial (UART) communication with the module and works for all SIMCom modules. You must set up the serial context with the correct baud rate before using this command, whether software or hardware serial.
 ### Syntax
