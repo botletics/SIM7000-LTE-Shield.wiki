@@ -1344,3 +1344,141 @@ else {
 }
 ```
 ---
+## fona.enableGPSNMEA()
+### Description
+Enable NMEA output on USB's NMEA COM port. When you plug in the device via USB you should see this port.
+
+Note: You must [follow these instructions](https://github.com/botletics/SIM7000-LTE-Shield/wiki/USB-Drivers) to install the drivers before you can see the COM port.
+### Syntax
+fona.enableGPSNMEA(option)
+### Parameters
+- **option**: For modules other than the SIM808 it can either be 0 to disable NMEA output or 1 to enable. For the SIM808 please reference the AT+CGPSOUT command in the AT command manual for all the available options.
+### Returns
+- True if the AT commands ran successfully
+- False if any AT command produced an error or timed out
+### Example
+```
+fona.enableGPSNMEA(1); // Turn on NMEA output
+```
+---
+## fona.TCPconnect()
+### Description
+Connect to a server via TCP. Does not work on SIM5320.
+
+Note: Must enable GPRS/data before using TCP functions.
+### Syntax
+fona.TCPconnect(server, port)
+### Parameters
+- **server**: char array containing the server IP address or URL
+- **port**: uint16_t port number
+### Returns
+- True if connected to server successfully
+- False otherwise
+### Example
+```
+fona.enableGPRS(true); // Enable data first
+if (! fona.TCPconnect("xxx.xxx.x.x", 1883)) Serial.println(F("Failed to connect!")); // Connect to server via TCP
+```
+---
+## fona.TCPclose()
+### Description
+Close TCP connection.
+
+Note: Must enable GPRS/data before using TCP functions.
+### Syntax
+fona.TCPclose()
+### Parameters
+None
+### Returns
+- True if closed successfully
+- False otherwise
+### Example
+```
+fona.TCPclose(); // Close TCP connection
+```
+---
+## fona.TCPconnected()
+### Description
+Check if currently connected to a TCP server.
+
+Note: Must enable GPRS/data before using TCP functions.
+### Syntax
+fona.TCPconnected()
+### Parameters
+None
+### Returns
+- True if it is connected
+- False otherwise
+### Example
+```
+bool isConnected = fona.TCPconnected();
+```
+---
+## fona.TCPsend()
+### Description
+Send data to the server over TCP connection. Must be already connected to a server to send data.
+
+Note: Must enable GPRS/data before using TCP functions.
+### Syntax
+fona.TCPsend(packet, len)
+### Parameters
+- **packet**: char array containing the data being sent
+- **len**: uint8_t packet length
+### Returns
+- True if connected to server successfully
+- False otherwise
+### Example
+```
+fona.enableGPRS(true); // Enable data first
+if (! fona.TCPconnect("xxx.xxx.x.x", 1883)) Serial.println(F("Failed to connect!")); // Connect to server via TCP
+
+// Now let's send data
+char packet[] = "testing 123!!!";
+if (! fona.TCPsend(packet, sizeof(packet))) Serial.println(F("Failed to send!"));
+
+fona.TCPclose(); // Close TCP connection
+```
+---
+## fona.TCPavailable()
+### Description
+Check how many bytes are available to read via TCP.
+### Syntax
+fona.TCPavailable()
+### Parameters
+None
+### Returns
+uint16_t number of bytes available. Returns 0 if nothing is available.
+### Example
+```
+uint16_t numBytes = fona.TCPavailable();
+```
+---
+## fona.TCPread()
+### Description
+Read any available data via TCP.
+### Syntax
+fona.TCPread(buffer, len)
+### Parameters
+- **buffer**: char buffer to hold the contents
+- **len**: max length to read into the buffer
+### Returns
+uint16_t number of bytes read
+### Example
+```
+fona.enableGPRS(true); // Enable data first
+if (! fona.TCPconnect("xxx.xxx.x.x", 1883)) Serial.println(F("Failed to connect!")); // Connect to server via TCP
+
+// Now let's read data
+char replybuffer[255];
+uint16_t bytesRead = fona.TCPread(replybuffer, 250);
+
+if (bytesRead == 0) {
+  Serial.println(F("Failed to read / nothing available!"));
+}
+else {
+  Serial.print(F("Read ")); Serial.print(bytesRead); Serial.print(F(" bytes!"));
+}
+
+fona.TCPclose(); // Close TCP connection
+```
+---
