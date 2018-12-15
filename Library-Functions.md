@@ -1212,3 +1212,29 @@ else {
 }
 ```
 ---
+## fona.postData()
+### Description
+Post data via HTTP or HTTPS (depending on the module) GET or POST requests. The first method is for 2G and SIM7000 modules, whereas the second is for SIM5320 and SIM7500 (3G and 4G) modules.
+### Syntax
+- fona.postData(const char *request_type, const char *URL, const char *body, const char *token)
+- fona.postData(const char *server, uint16_t port, const char *connType, const char *URL, const char *body = "")
+### Parameters
+For the first function usage (2G/SIM7000 modules):
+- **request_type**: char array containing the type of request, either "GET" or "POST"
+- **URL**: char array containing the URL for the GET or POST request. Ex: "dweet.io/dweet/for/myDevice123?temp=75.4"
+- **body**: optional char array containing the JSON body of the POST request if applicable
+- **token**: optional char array containing the HTTP basic authentication token
+For the second usage (SIM5320/SIM7500 modules):
+- **server**: char array containing the server IP address or URL. Ex: "www.dweet.io" or "www.google.com"
+- **port**: char array containing the connection port
+- **connType**: char array containing the 
+- **URL**: char array containing the URL for the GET or POST request without the server address. Ex: "GET /dweet/for/myDevice123?temp=75.4"
+- **body**: optional char array containing the JSON body of the POST request if applicable
+### Returns
+- True if the server responds with an HTTP code of 200
+- False if any AT command produced an error or if the HTTP code was not 200
+### Example
+```
+Please see the "2" and "3" commands in the [LTE_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/LTE_Demo/LTE_Demo.ino) and the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for example usage of this function.
+```
+---
