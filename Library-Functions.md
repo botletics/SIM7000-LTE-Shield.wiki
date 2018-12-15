@@ -1134,3 +1134,81 @@ int8_t signal level. Returns -1 if unsuccessful.
 int8_t signal_level = getFMSignalLevel(901); // Get signal level of WABE Atlanta
 ```
 ---
+## fona.enableGPRS()
+### Description
+Enable cellular data (2G, 3G, or 4G LTE depending on what module you're using).
+### Syntax
+fona.enableGPRS(onoff)
+### Parameters
+- **onoff**: True or false (enable or disable)
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+if (!fona.enableGPRS(true)) {
+  Serial.println(F("Failed to enable data"));
+}
+```
+---
+## fona.GPRSstate()
+### Description
+Read the current GPRS state (enabled or disabled) with the AT+CGATT? function.
+### Syntax
+fona.GPRSstate()
+### Parameters
+None
+### Returns
+int8_t state. Returns -1 if there is an error.
+### Example
+```
+int8_t state = fona.GPRSstate();
+```
+---
+## fona.getGSMLoc()
+### Description
+Get the GSM location based on cell tower triangulation. The first version of the function reads out the reply and the second one parses the reply for latitude and longitude.
+
+Note: Only works on 2G and requires GPRS (data) to be enabled first.
+### Syntax
+- fona.getGSMLoc(&replycode, buff, maxlen)
+- fona.getGSMLoc(&lat, &long)
+### Parameters
+- **replycode**: uint16_t to store the reply code
+- **buff**: char buffer to store the GSM location response
+- **maxlen**: unt16_t max length to read from the response
+- **lat**: float for holding the latitude
+- **long**: float for holding the longitude
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+// Enable GPRS first
+fona.enableGPRS(true);
+
+// Get GSM location
+uint16_t returncode;
+char replybuffer[255];
+
+if (!fona.getGSMLoc(&returncode, replybuffer, 250))
+  Serial.println(F("Failed!"));
+if (returncode == 0) {
+  Serial.println(replybuffer);
+}
+else {
+  Serial.print(F("Fail code #")); Serial.println(returncode);
+}
+
+// Can also get lat/long directly
+float latitude, longitude;
+
+if (! fona.getGSMLoc(&latitude, &longitude) {
+  Serial.println(F("Failed!"));
+}
+else {
+  Serial.print(F("Lat: ")); Serial.println(latitude, 6); // Print 6 decimal places
+  Serial.print(F("Long: ")); Serial.println(longitude, 6);
+}
+```
+---
