@@ -8,7 +8,7 @@ Some notes:
 - A function is assumed to work across all supported SIMCom modules unless otherwise specified.
 
 # List of functions
-- fona.begin()
+- [fona.begin()](Library-Functions#fonabegin)
 - fona.setBaudrate()
 - Stream functions: available(), write(), read(), peek(), flush()
 - fona.type()
