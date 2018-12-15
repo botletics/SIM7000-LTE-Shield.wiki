@@ -1216,8 +1216,8 @@ else {
 ### Description
 Post data via HTTP or HTTPS (depending on the module) GET or POST requests. The first method is for 2G and SIM7000 modules, whereas the second is for SIM5320 and SIM7500 (3G and 4G) modules.
 ### Syntax
-- fona.postData(const char *request_type, const char *URL, const char *body, const char *token)
-- fona.postData(const char *server, uint16_t port, const char *connType, const char *URL, const char *body = "")
+- fona.postData(request_type, URL, body, token)
+- fona.postData(server, port, connType, URL, body)
 ### Parameters
 For the first function usage (2G/SIM7000 modules):
 - **request_type**: char array containing the type of request, either "GET" or "POST"
@@ -1236,5 +1236,111 @@ For the second usage (SIM5320/SIM7500 modules):
 ### Example
 ```
 Please see the "2" and "3" commands in the [LTE_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/LTE_Demo/LTE_Demo.ino) and the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for example usage of this function.
+```
+---
+## fona.enableGPS()
+### Description
+Enable or disable GPS. Only works on modules with GPS (SIM808, SIM5320, SIM7000, SIM7500).
+### Syntax
+fona.enableGPS(onoff)
+### Parameters
+- **onoff**: True or false (enable or disable)
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+fona.enableGPS(true); // Enable GPS
+```
+---
+## fona.GPSstatus()
+### Description
+Check whether or not the GPS has a fix on location.
+### Syntax
+fona.GPSstatus()
+### Parameters
+None
+### Returns
+int8_t status. Returns -1 if there was an error.
+- 0 - GPS fix is unknown or if GPS is not even enabled
+- 1 - No fix, but GPS is enabled (SIM808 V1 only)
+- 2 - 2D fix (SIM808 V1 only)
+- 3 - 3D fix
+```
+// Let's say we're using SIM808 V2 or SIM7000
+int8_t GPS_status = fona.GPSstatus();
+if (GPS_status == 0) {
+  Serial.println(F("GPS not even on!"));
+}
+else if (GPS_status == 3) {
+  Serial.println(F("Got a GPS fix!"));
+}
+```
+---
+## fona.getGPS()
+### Description
+Query the GPS location. Only works on modules with GPS (SIM808, SIM5320, SIM7000, SIM7500). There are two function definitions for different applications.
+### Syntax
+- fona.getGPS(arg, buffer, maxbuff)
+- fona.getGPS(&lat, &lon, &speed_kph, &heading, &altitude, &year, &month, &day, &hour, &min, &sec)
+### Parameters
+For the first function usage:
+- **arg**: uint8_t command argument (powers of 2, 0 by default) only for SIM808 V1. See SIM808 AT command manual for more details.
+- **buffer**: char array for containing the module reply with the GPS info
+- **maxbuff**: uint8_t maximum number of characters to read out into the buffer
+For the second usage:
+- **lat**: float for holding the latitude
+- **lon**: float for holding the longitude
+- **speed_kph**: float for holding the speed in kph
+- **heading**: float for holding the heading (degrees)
+- **altitude**: float for holding the altitude
+- **year**: optional uint16_t year (4 digits) parsed from the GPS info
+- **month**: optional uint8_t month parsed from the GPS info
+- **day**: optional uint8_t day parsed from the GPS info
+- **hour**: optional uint8_t hour parsed from the GPS info
+- **min**: optional uint8_t minute parsed from the GPS info
+- **sec**: optional float second parsed from the GPS info
+### Returns
+- For the first function usage, returns uint8_t reply length
+- For the second function usage, returns true or false based on whether everything ran OK
+### Example
+```
+// Let's just read out the GPS info response and store it in the buffer
+char replybuffer[255];
+
+if (! fona.getGPS(0, replybuffer, 250)) {
+  Serial.println(F("Error!"));
+}
+else {
+  Serial.print(F("GPS Info: ")); Serial.println(replybuffer);
+}
+
+// Now let's actually parse the GPS info
+float latitude, longitude, speed_kph, heading, altitude, second;
+uint16_t year;
+uint8_t month, day, hour, minute;
+
+// Use the top line if you want to parse UTC time data as well, the line below it if you don't care
+// if (fona.getGPS(&latitude, &longitude, &speed_kph, &heading, &altitude, &year, &month, &day, &hour, &minute, &second)) {
+if (! fona.getGPS(&latitude, &longitude, &speed_kph, &heading, &altitude)) { // Use this line instead if you don't want UTC time
+  Serial.println(F("Error!"));
+}
+else {
+  Serial.print(F("Latitude: ")); Serial.println(latitude, 6); // Print out 6 decimal places
+  Serial.print(F("Longitude: ")); Serial.println(longitude, 6);
+  Serial.print(F("Speed: ")); Serial.println(speed_kph);
+  Serial.print(F("Heading: ")); Serial.println(heading);
+  Serial.print(F("Altitude: ")); Serial.println(altitude);
+  // Comment out the stuff below if you don't care about UTC time
+  /*
+    Serial.print(F("Year: ")); Serial.println(year);
+    Serial.print(F("Month: ")); Serial.println(month);
+    Serial.print(F("Day: ")); Serial.println(day);
+    Serial.print(F("Hour: ")); Serial.println(hour);
+    Serial.print(F("Minute: ")); Serial.println(minute);
+    Serial.print(F("Second: ")); Serial.println(second);
+    Serial.println(F("---------------------"));
+  */
+}
 ```
 ---
