@@ -19,7 +19,7 @@ Some notes:
 - [fona.setPreferredLTEMode()](#fonasetpreferredltemode)
 - [fona.setOperatingBand()](#fonasetoperatingband)
 - [fona.enableSleepMode()](#fonaenablesleepmode)
-- [fona.set_eDRX()](#fonasetedrx)
+- [fona.set_eDRX()](#fonaset_edrx)
 - [fona.enablePSM()](#fonaenablepsm)
 - [fona.setNetLED()](#fonasetnetled)
 - [fona.enableRTC()](#fonaenablertc)
@@ -619,7 +619,7 @@ fona.powerDown(); // Shut off the module
 ---
 ## fona.getADCVoltage()
 ### Description
-Blah
+Read the voltage of the modem's ADC pin. Note: Please be aware of the maximum allowable voltage on this pin as specified in the hardware design manual of the modem.
 ### Syntax
 fona.getADCVoltage(&voltage)
 ### Parameters
@@ -828,7 +828,7 @@ int8_t sms_num = fona.getNumSMS();
 ---
 ## fona.readSMS()
 ### Description
-Blah
+Read a stored SMS message based on its index.
 ### Syntax
 fona.readSMS(sms_num, buffer, maxlen, &smslen)
 ### Parameters
