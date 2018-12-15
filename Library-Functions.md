@@ -1377,7 +1377,7 @@ fona.TCPconnect(server, port)
 ### Example
 ```
 fona.enableGPRS(true); // Enable data first
-if (! fona.TCPconnect("xxx.xxx.x.x", 1883)) Serial.println(F("Failed to connect!")); // Connect to server via TCP
+if (! fona.TCPconnect("xxx.xxx.x.x", 80)) Serial.println(F("Failed to connect!")); // Connect to server via TCP
 ```
 ---
 ## fona.TCPclose()
@@ -1430,7 +1430,7 @@ fona.TCPsend(packet, len)
 ### Example
 ```
 fona.enableGPRS(true); // Enable data first
-if (! fona.TCPconnect("xxx.xxx.x.x", 1883)) Serial.println(F("Failed to connect!")); // Connect to server via TCP
+if (! fona.TCPconnect("xxx.xxx.x.x", 80)) Serial.println(F("Failed to connect!")); // Connect to server via TCP
 
 // Now let's send data
 char packet[] = "testing 123!!!";
@@ -1466,7 +1466,7 @@ uint16_t number of bytes read
 ### Example
 ```
 fona.enableGPRS(true); // Enable data first
-if (! fona.TCPconnect("xxx.xxx.x.x", 1883)) Serial.println(F("Failed to connect!")); // Connect to server via TCP
+if (! fona.TCPconnect("xxx.xxx.x.x", 80)) Serial.println(F("Failed to connect!")); // Connect to server via TCP
 
 // Now let's read data
 char replybuffer[255];
