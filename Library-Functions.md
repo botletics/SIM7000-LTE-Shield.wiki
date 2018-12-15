@@ -865,7 +865,7 @@ fona.sendSMS(phoneNum, message)
 ### Example
 ```
 const char * phone_number = "12223334567"; // Include country code, only numbers
-const char * text_message = "Ur whole base belong to us!";
+const char * text_message = "All ur base ar belong 2 us!";
 
 if (!fona.sendSMS(phoneNum, textMessage)) {
   Serial.println(F("Failed to send"));
@@ -939,7 +939,7 @@ fona.sendUSSD(message, replybuffer, maxlen, &ussdlen)
 ### Example
 ```
 uint16_t ussdlen;
-const char * message = "Ur whole base belong to us!";
+const char * message = "All ur base ar belong 2 us!";
 char replybuffer[255];
 
 if (!fona.sendUSSD(message, replybuffer, 250, &ussdlen)) {
