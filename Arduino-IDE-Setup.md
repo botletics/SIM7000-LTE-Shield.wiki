@@ -30,3 +30,6 @@ If you want to use the temperature sensor you will also have to download the [Ad
 
 ### Adafruit MQTT Library
 For the "IoT_Example" sketch you might also need the [Adafruit MQTT library](https://github.com/adafruit/Adafruit_MQTT_Library) for MQTT with Adafruit IO
+
+### Library Functions
+It's recommended that you first go through the rest of the pages in this wiki to get a good hands-on understanding of how everything works, but once you become familiar with it feel free to check out [all the available library functions](https://github.com/botletics/SIM7000-LTE-Shield/wiki/Library-Functions) provided by this Arduino library.
