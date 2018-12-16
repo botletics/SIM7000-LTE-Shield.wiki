@@ -1220,7 +1220,7 @@ Post data via HTTP or HTTPS (depending on the module) GET or POST requests. The 
 - fona.postData(server, port, connType, URL, body)
 ### Parameters
 For the first function usage (2G/SIM7000 modules):
-- **request_type**: char array containing the type of request, either "GET" or "POST"
+- **request_type**: char array containing the type of request, either "GET", "POST", or "HEAD"
 - **URL**: char array containing the URL for the GET or POST request. Ex: "dweet.io/dweet/for/myDevice123?temp=75.4"
 - **body**: optional char array containing the JSON body of the POST request if applicable
 - **token**: optional char array containing the HTTP basic authentication token
@@ -1710,4 +1710,148 @@ fona.FTP_PUT(fileName, filePath, content, numBytes)
 ### Example
 Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
 
+---
+## fona.HTTP_init()
+### Description
+Initialize HTTP with AT+HTTPINIT command.
+### Syntax
+fona.HTTP_init()
+### Parameters
+None
+### Returns
+- True if the AT command ran successfully
+- False otherwise
+### Example
+```
+fona.HTTP_init(); // Initialize HTTP
+```
+---
+## fona.HTTP_term()
+### Description
+Terminate HTTP with AT+HTTPTERM command.
+### Syntax
+fona.HTTP_term()
+### Parameters
+None
+### Returns
+- True if the AT command ran successfully
+- False otherwise
+### Example
+```
+fona.HTTP_term(); // Terminate HTTP
+```
+---
+## fona.HTTP_para_start()
+### Description
+Start HTTP parameters with AT+HTTPPARA command. Note: this does not actually finish the AT command! See other HTTP functions for explanation.
+### Syntax
+fona.HTTP_para_start(parameter, quoted)
+### Parameters
+- **parameter**: flash string with parameter to set. Ex: F("URL") or F("CONTENT")
+- **quoted**: bool true or false for parameter to be in quotes or not
+### Returns
+Nothing
+### Example
+```
+// The following line prints this: AT+HTTPPARA="URL","
+fona.HTTP_para_start(F("URL"), true);
+```
+---
+## fona.HTTP_para_end()
+### Description
+Low-level function to end the AT+HTTPPARA command based on quoted or not. Note: this is not a complete AT command! See next function for a function that runs a full command.
+### Syntax
+fona.HTTP_para_end(quoted)
+### Parameters
+- **quoted**: bool true or false for parameter to be in quotes or not
+### Returns
+- True if the AT command ran successfully
+- False otherwise
+### Example
+```
+fona.HTTP_init(); // Begin HTTP
+fona.HTTP_para_start(F("URL")); // Star the AT+HTTPPARA command
+fonaSS.println("dweet.io/dweet/for/device123?foo=bar"); // Print the actual value using software/hardware serial
+fona.HTTP_para_end(true); // Finish the AT command
+// In total, this sends the command AT+HTTPPARA="URL","dweet.io/dweet/for/device123?foo=bar"
+```
+---
+## fona.HTTP_para()
+### Description
+Set HTTP parameters with the AT+HTTPPARA command.
+### Syntax
+fona.HTTP_para(parameter, value)
+### Parameters
+- **parameter**: flash string with parameter to set. Ex: F("URL") or F("CONTENT")
+- **value**: (string, flash string, or int32_t) value of the parameter. Ex: "dweet.io/dweet/for/device123?foo=bar"
+### Returns
+- True if the AT command ran successfully
+- False otherwise
+### Example
+```
+fona.HTTP_para(F("URL"), "dweet.io/dweet/for/device123?foo=bar"); // Set HTTP URL
+```
+---
+## fona.HTTP_data()
+### Description
+Input HTTP data with the AT+HTTPDATA command.
+### Syntax
+fona.HTTP_data(size, maxTime)
+### Parameters
+- **size**: uint32_t size of the data to input
+- **maxTime**: uint32_t max time (in ms) before timing out, 10s by default
+### Returns
+- True if it sees the response "DOWNLOAD" after sending the command
+- False otherwise
+### Example
+```
+fona.HTTP_data(120, 15000); // Run the command AT+HTTPDATA=32,15000
+```
+---
+## fona.HTTP_action()
+### Description
+Use the AT+HTTPACTION command.
+### Syntax
+fona.HTTP_action(method, status, datalen, timeout)
+### Parameters
+- **method**: uint8_t desired method, 0 for HTTP GET request or 1 for HTTP POST request. (Can use the pre-defined variables "FONA_HTTP_GET" or "FONA_HTTP_POST")
+- **status**: uint16_t number to store the HTTP status code
+- **datalen**: uint16_t length of the data for GET or POST
+- **timeout**: int32_t timeout in milliseconds
+### Returns
+- True if the AT command ran successfully
+- False otherwise
+### Example
+See HTTP_GET_start() function in Adafruit_FONA.cpp library file.
+
+---
+## fona.HTTP_readall()
+### Description
+Read the HTTP server response with the AT+HTTPREAD command.
+### Syntax
+fona.HTTP_readall(datalen)
+### Parameters
+- **datalen**: uint16_t expected length of the data to be read
+### Returns
+- True if the data that is read has the length equal to the expected length
+- False otherwise
+### Example
+```
+fona.HTTP_readall(150); // Read server response, expecting to read exactly 150 bytes
+```
+---
+## fona.HTTP_ssl()
+### Description
+Enable or disable SSL for HTTP using the AT+HTTPSSL command. Only works for SIM800.
+### Syntax
+fona.HTTP_ssl(onoff)
+### Parameters
+- **onoff**: True or false (enable or disable)
+### Returns
+- True if the command ran successfully
+- False otherwise
+### Example
+```
+fona.HTTP_ssl(true); // Set up HTTP to use SSL
+```
 ---
