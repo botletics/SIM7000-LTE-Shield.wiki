@@ -1484,21 +1484,104 @@ fona.TCPclose(); // Close TCP connection
 ---
 ## fona.MQTTconnect()
 ### Description
-Connect to MQTT broker via TCP.
+Send the connect packet to the MQTT broker.
 
-Note: Must have data enabled and must connect to the server via TCP before using this command.
+Note: Must have data enabled and must connect to the server via TCP/UDP before using this command.
 ### Syntax
 fona.MQTTconnect(protocol, clientID, username, password)
 ### Parameters
-- **protocol**: char array defining the MQTT protocol. Ex: "MQTT" or "MQIsdp" (for CloudMQTT specifically)
-- **protocol**: 
-- **protocol**: 
+- **protocol**: string defining the MQTT protocol. Ex: "MQTT" or "MQIsdp" (for CloudMQTT specifically)
+- **clientID**: string containing the client ID. This can be the device's IMEI number, custom name, etc.
+- **username**: string containing the username
+- **password**: string containing the password
 
 ### Returns
-- True if the AT command ran successfully
-- False if the AT command produced an error or timed out
+- True if successfully connected
+- False otherwise
 ### Example
-```
+Please see the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for examples on how to use the MQTT functions.
+---
+## fona.MQTTdisconnect()
+### Description
+Send disconnect packet to the MQTT broker. **NOTE: FUNCTION IS UNDER CONSTRUCTION!**
 
-```
+Note: Must have data enabled and must be connected to MQTT broker before using this command.
+### Syntax
+fona.MQTTdisconnect()
+### Parameters
+None
+
+### Returns
+- True if successfully disconnected
+- False otherwise
+### Example
+Please see the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for examples on how to use the MQTT functions.
+---
+## fona.MQTTpublish()
+### Description
+Publish data to an MQTT topic.
+
+Note: Must have data enabled and must be connected to MQTT broker before using this command.
+### Syntax
+fona.MQTTpublish(topic, message)
+### Parameters
+- **topic**: string MQTT topic (or channel) to publish data to
+- **message**: string packet content to send to the topic
+
+### Returns
+- True if successfully published data
+- False otherwise
+### Example
+Please see the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for examples on how to use the MQTT functions.
+---
+## fona.MQTTsubscribe()
+### Description
+Subscribe to an MQTT topic.
+
+Note: Must have data enabled and must be connected to MQTT broker before using this command.
+### Syntax
+fona.MQTTsubscribe(topic, QoS)
+### Parameters
+- **topic**: string MQTT topic (or channel) to publish data to
+- **QoS**: byte MQTT quality of service number
+
+### Returns
+- True if successfully subscribed to topic
+- False otherwise
+### Example
+Please see the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for examples on how to use the MQTT functions.
+---
+## fona.MQTTsubscribe()
+### Description
+Unsubscribe to an MQTT topic. **NOTE: FUNCTION IS UNDER CONSTRUCTION!**
+
+Note: Must have data enabled and must be connected to MQTT broker before using this command.
+### Syntax
+fona.MQTTunsubscribe(topic)
+### Parameters
+- **topic**: string MQTT topic (or channel) to unsubscribe from
+
+### Returns
+- True if successfully unsubscribed from topic
+- False otherwise
+### Example
+Please see the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for examples on how to use the MQTT functions.
+---
+## fona.MQTTreceive()
+### Description
+Unsubscribe to an MQTT topic. **NOTE: FUNCTION IS UNDER CONSTRUCTION!**
+
+Note: Must have data enabled and must be subscribed to an MQTT topic before using this command.
+### Syntax
+fona.MQTTreceive(topic, buf, maxlen)
+### Parameters
+- **topic**: string MQTT topic (or channel) to receive data from
+- **buf**: char buffer to hold the data content
+- **maxlen**: uint8_t max number of characters to read
+
+### Returns
+- True if successfully subscribed to topic
+- False otherwise
+### Example
+Please see the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for examples on how to use the MQTT functions.
 ---
