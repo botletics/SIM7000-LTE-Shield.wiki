@@ -4,7 +4,7 @@ Here I'll attempt to concisely describe all available Arduino functions provided
 
 Some notes:
 - The reason everything is still named "FONA" is because this library is based on [Adafruit's FONA library](https://github.com/adafruit/Adafruit_FONA) and it makes everything easier for users of Adafruit's library to transition to this one without any issues.
-- All the functions below can be modified in the Adafruit_FONA.cpp and Adafruit_FONA.h library files. The example snippets of code below may or may not be fully functional to be directly compiled and are there just for reference.
+- All the functions below can be modified in the Adafruit_FONA.cpp and Adafruit_FONA.h library files. The example snippets of code below may or may not be fully functional to be directly compiled and are only for reference. Relevant parts of code may need to be included and should be inferred from the example and comments provided.
 - A function is assumed to work across all supported SIMCom modules unless otherwise specified.
 
 # List of functions
