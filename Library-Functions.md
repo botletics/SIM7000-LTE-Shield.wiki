@@ -2114,8 +2114,12 @@ fonaSS.print("AT+CGDCONT=1,\"IP\",");
 fonaSS.println(APN);
 
 // Read the reply and see if it matches "OK"
-if (! fona.expectReply(F("OK")) ) Serial.println(F("Command failed!"));
-else Serial.println(F("Success!"));
+if (! fona.expectReply(F("OK")) ) {
+  Serial.println(F("Command failed!"));
+}
+else {
+  Serial.println(F("Success!"));
+}
 ```
 ---
 ## fona.sendCheckReply()
