@@ -1814,7 +1814,7 @@ Use the AT+HTTPACTION command.
 ### Syntax
 fona.HTTP_action(method, status, datalen, timeout)
 ### Parameters
-- **method**: uint8_t desired method, 0 for HTTP GET request or 1 for HTTP POST request. (Can use the pre-defined variables "FONA_HTTP_GET" or "FONA_HTTP_POST")
+- **method**: uint8_t desired method, 0 for HTTP GET request or 1 for HTTP POST request.
 - **status**: uint16_t number to store the HTTP status code
 - **datalen**: uint16_t length of the data for GET or POST
 - **timeout**: int32_t timeout in milliseconds
@@ -2088,6 +2088,56 @@ if (! fona.incomingCallNumber() ) {
 else {
   Serial.print(F("Caller number:"));
   Serial.println(callerNumber);
+}
+```
+---
+## fona.expectReply()
+### Description
+Read available lines into the buffer and check for a specific reply from the module. Use this command after sending an AT command to the module.
+### Syntax
+fona.expectReply(reply, timeout)
+### Parameters
+- **reply**: flash string of the expected reply. Ex: F("OK") or F("DOWNLOAD")
+- **timeout**: uint16_t timeout in milliseconds, 10s by default
+### Returns
+- True if the reply matches the expected reply
+- False otherwise
+### Example
+```
+// Use software serial to send AT command
+// Doing it this way is only really useful
+// when constructing a command composed of
+// several parts.
+const char * APN = "hologram";
+
+fonaSS.print("AT+CGDCONT=1,\"IP\",");
+fonaSS.println(APN);
+
+// Read the reply and see if it matches "OK"
+if (! fona.expectReply(F("OK")) ) Serial.println(F("Command failed!"));
+else Serial.println(F("Success!"));
+```
+---
+## fona.sendCheckReply()
+### Description
+Send a command and check the reply for a specific response.
+### Syntax
+fona.sendCheckReply(send, reply, timeout)
+### Parameters
+- **send**: string or flash string of the command being sent
+- **reply**: string or flash string of the expected reply
+- **timeout**: uint16_t timeout in milliseconds, 500ms by default
+### Returns
+- True if the reply was as expected
+- False if the reply was not as expected or timed out
+### Example
+```
+// Send command "AT+CREG?" and expect "OK" reply with 1s timeout
+if (! fona.sendCheckReply("AT+CREG?", "OK", 1000) ) {
+  Serial.println(F("Command failed!"));
+}
+else {
+  Serial.println(F("Success!"));
 }
 ```
 ---
