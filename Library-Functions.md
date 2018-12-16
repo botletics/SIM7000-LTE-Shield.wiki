@@ -1,5 +1,3 @@
-**NOTE: This page is still undergoing construction!**
-
 Here I'll attempt to concisely describe all available Arduino functions provided by the library, categorized by function.
 
 Some notes:
