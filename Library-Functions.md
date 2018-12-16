@@ -1855,3 +1855,81 @@ fona.HTTP_ssl(onoff)
 fona.HTTP_ssl(true); // Set up HTTP to use SSL
 ```
 ---
+## fona.HTTP_GET_start()
+### Description
+High-level function to perform an HTTP GET request.
+### Syntax
+fona.begin(url, status, datalen)
+### Parameters
+- **url**: char array containing the URL
+- **status**: uint16_t for storing HTTP status code
+- **datalen**: uint16_t length of the server response
+### Returns
+- True if the AT command ran successfully
+- False otherwise
+### Example
+See the "w" command in the [LTE_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/LTE_Demo/LTE_Demo.ino)
+---
+## fona.HTTP_GET_end()
+### Description
+End HTTP. Calls the function HTTP_term() and written by Adafruit probably just for the sake of naming the function to match the HTTP_GET_start() command.
+### Syntax
+fona.HTTP_GET_end()
+### Parameters
+None
+### Returns
+- True if the AT command ran successfully
+- False otherwise
+### Example
+```
+fona.HTTP_GET_end(); // Quit HTTP
+```
+---
+## fona.HTTP_POST_start()
+### Description
+High-level function to perform an HTTP POST request.
+### Syntax
+fona.HTTP_POST_start(url, contenttype, postdata, postdatalen, status, datalen)
+### Parameters
+- **url**: string containing the URL
+- **contenttype**: flash string value of the HTTP Conten-Type header. Ex: F("text/plain")
+- **postdata**: uint8_t data to post
+- **postdatalen**: uint16_t length of the data to post
+- **status**: uint16_t for storing HTTP status code
+- **datalen**: uint16_t length of the server response
+### Returns
+- True if the AT command ran successfully
+- False otherwise
+### Example
+See the "W" command in the [LTE_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/LTE_Demo/LTE_Demo.ino)
+---
+## fona.HTTP_POST_end()
+### Description
+End HTTP. Calls the function HTTP_term() and written by Adafruit probably just for the sake of naming the function to match the HTTP_POST_start() command.
+### Syntax
+fona.HTTP_POST_end()
+### Parameters
+None
+### Returns
+- True if the AT command ran successfully
+- False otherwise
+### Example
+```
+fona.HTTP_POST_end(); // Quit HTTP
+```
+---
+## fona.begin()
+### Description
+Blah
+### Syntax
+fona.begin(blah)
+### Parameters
+- **onoff**: True or false (enable or disable)
+### Returns
+- True if the AT command ran successfully
+- False otherwise
+### Example
+```
+
+```
+---
