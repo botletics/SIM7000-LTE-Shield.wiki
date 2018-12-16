@@ -1585,3 +1585,115 @@ fona.MQTTreceive(topic, buf, maxlen)
 ### Example
 Please see the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for examples on how to use the MQTT functions.
 ---
+## fona.FTP_connect()
+### Description
+Connect to FTP server.
+### Syntax
+fona.FTP_connect(serverIP, port, username, password)
+### Parameters
+- **serverIP**: string of server IP address
+- **port**: uint16_t port number
+- **username**: FTP username
+- **password**: FTP password
+### Returns
+- True if connected to server successfully
+- False otherwise
+### Example
+Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
+---
+## fona.FTP_Quit()
+### Description
+Quit FTP.
+### Syntax
+fona.FTP_Quit()
+### Parameters
+None
+### Returns
+- True if quit successfully
+- False otherwise
+### Example
+Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
+---
+## fona.FTP_Rename()
+### Description
+Rename a file on FTP server.
+### Syntax
+fona.FTP_Rename(filePath, oldName, newName)
+### Parameters
+- **filePath**: string with file path. Ex: "/" for root directory, "/photos/cats/" to get into another directory, etc.
+- **oldName**: string with old name of file. Ex: "lame123"
+- **newName**: string with new file name. Ex: "awesome123"
+### Returns
+- True if file rename was successful
+- False otherwise
+### Example
+Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
+---
+## fona.FTP_Delete()
+### Description
+Delete a file from FTP server.
+### Syntax
+fona.FTP_Delete(fileName, filePath)
+### Parameters
+- **fileName**: string with name of the file to delete. Ex: "deleteMe.txt"
+- **filePath**: string with file path. Ex: "/" for root directory, "/photos/cats/" to get into another directory, etc.
+### Returns
+- True if file was deleted successfully
+- False otherwise
+### Example
+Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
+---
+## fona.FTP_MDTM()
+### Description
+Get the last modification time (MDTM) of a file on the FTP server.
+### Syntax
+fona.FTP_MDTM(fileName, filePath, &year, &month, &day, &hour, &minute, &second)
+### Parameters
+- **fileName**: string with name of the file to get a timestamp of. Ex: "updated.txt"
+- **filePath**: string with file path. Ex: "/" for root directory, "/photos/cats/" to get into another directory, etc.
+- **year**: uint16_t year (4 digits)
+- **month**: uint8_t month
+- **day**: uint8_t day
+- **hour**: uint8_t hour
+- **minute**: uint8_t minute
+- **second**: uint8_t second
+### Returns
+- True if MDTM was obtained successfully
+- False otherwise
+### Example
+Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
+---
+## fona.FTP_GET()
+### Description
+Perform an FTP GET request to read data from the server. Automatically uses extended GET when requested number of bytes exceeds 1024 bytes.
+
+**NOTE: Function not fully tested!**
+### Syntax
+fona.FTP_GET(fileName, filePath, numBytes)
+### Parameters
+- **fileName**: string with name of the file to read data from. Ex: "plzdontread.txt"
+- **filePath**: string with file path. Ex: "/" for root directory, "/confidential/" to get into another directory, etc.
+- **numBytes**: uint16_t number of bytes to read from the file
+### Returns
+char buffer containing the data read from the file.
+### Example
+Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
+---
+## fona.FTP_PUT()
+### Description
+Perform an FTP PUT request to write data to a file on the server. Automatically uses extended PUT when number of bytes exceeds 1024 bytes.
+
+**NOTE: Function not fully tested!**
+### Syntax
+fona.FTP_PUT(fileName, filePath, content, numBytes)
+### Parameters
+- **fileName**: string with name of the file to read data from. Ex: "plzdontread.txt"
+- **filePath**: string with file path. Ex: "/" for root directory, "/confidential/" to get into another directory, etc.
+- **content**: string with content to put in the file. Ex: "lorem ipsum dolor sit amet"
+- **numBytes**: uint16_t number of bytes to read from the file
+### Returns
+- True if the FTP PUT was successful
+- False otherwise
+### Example
+Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
+---
