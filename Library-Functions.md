@@ -1500,6 +1500,7 @@ fona.MQTTconnect(protocol, clientID, username, password)
 - False otherwise
 ### Example
 Please see the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for examples on how to use the MQTT functions.
+
 ---
 ## fona.MQTTdisconnect()
 ### Description
@@ -1516,6 +1517,7 @@ None
 - False otherwise
 ### Example
 Please see the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for examples on how to use the MQTT functions.
+
 ---
 ## fona.MQTTpublish()
 ### Description
@@ -1533,6 +1535,7 @@ fona.MQTTpublish(topic, message)
 - False otherwise
 ### Example
 Please see the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for examples on how to use the MQTT functions.
+
 ---
 ## fona.MQTTsubscribe()
 ### Description
@@ -1550,6 +1553,7 @@ fona.MQTTsubscribe(topic, QoS)
 - False otherwise
 ### Example
 Please see the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for examples on how to use the MQTT functions.
+
 ---
 ## fona.MQTTsubscribe()
 ### Description
@@ -1566,6 +1570,7 @@ fona.MQTTunsubscribe(topic)
 - False otherwise
 ### Example
 Please see the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for examples on how to use the MQTT functions.
+
 ---
 ## fona.MQTTreceive()
 ### Description
@@ -1584,6 +1589,7 @@ fona.MQTTreceive(topic, buf, maxlen)
 - False otherwise
 ### Example
 Please see the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for examples on how to use the MQTT functions.
+
 ---
 ## fona.FTP_connect()
 ### Description
@@ -1600,6 +1606,7 @@ fona.FTP_connect(serverIP, port, username, password)
 - False otherwise
 ### Example
 Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
+
 ---
 ## fona.FTP_Quit()
 ### Description
@@ -1613,6 +1620,7 @@ None
 - False otherwise
 ### Example
 Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
+
 ---
 ## fona.FTP_Rename()
 ### Description
@@ -1628,6 +1636,7 @@ fona.FTP_Rename(filePath, oldName, newName)
 - False otherwise
 ### Example
 Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
+
 ---
 ## fona.FTP_Delete()
 ### Description
@@ -1642,6 +1651,7 @@ fona.FTP_Delete(fileName, filePath)
 - False otherwise
 ### Example
 Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
+
 ---
 ## fona.FTP_MDTM()
 ### Description
@@ -1662,6 +1672,7 @@ fona.FTP_MDTM(fileName, filePath, &year, &month, &day, &hour, &minute, &second)
 - False otherwise
 ### Example
 Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
+
 ---
 ## fona.FTP_GET()
 ### Description
@@ -1678,6 +1689,7 @@ fona.FTP_GET(fileName, filePath, numBytes)
 char buffer containing the data read from the file.
 ### Example
 Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
+
 ---
 ## fona.FTP_PUT()
 ### Description
@@ -1694,6 +1706,8 @@ fona.FTP_PUT(fileName, filePath, content, numBytes)
 ### Returns
 - True if the FTP PUT was successful
 - False otherwise
+
 ### Example
 Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
+
 ---
