@@ -1918,11 +1918,25 @@ None
 fona.HTTP_POST_end(); // Quit HTTP
 ```
 ---
-## fona.begin()
+## fona.setUserAgent()
 ### Description
-Blah
+Set the user agent, "FONA" by default if not explicitly set.
 ### Syntax
-fona.begin(blah)
+fona.setUserAgent(useragent)
+### Parameters
+- **useragent**: flash string user agent
+### Returns
+Nothing
+### Example
+```
+fona.setUserAgent(F("myAmazingDevice"));
+```
+---
+## fona.setHTTPSRedirect()
+### Description
+Enables redirects by setting the "REDIR" parameter to 1 in the AT+HTTPPARA command.
+### Syntax
+fona.setHTTPSRedirect(onoff)
 ### Parameters
 - **onoff**: True or false (enable or disable)
 ### Returns
@@ -1930,6 +1944,22 @@ fona.begin(blah)
 - False otherwise
 ### Example
 ```
-
+fona.setHTTPSRedirect(true); // Enable redirects
+```
+---
+## fona.setPWM()
+### Description
+Generate pulse width modulation (PWM) for buzzer. Only works for SIM800 and SIM808.
+### Syntax
+fona.setPWM(freq, duty)
+### Parameters
+- **freq**: uint16_t frequency, 0-2000 Hz (0 turns it off)
+- **duty**: uint8_t PWM duty cycle, 50% by default
+### Returns
+- True if the AT command ran successfully
+- False otherwise
+### Example
+```
+fona.setPWM(1000); // Set to 1kHz
 ```
 ---
