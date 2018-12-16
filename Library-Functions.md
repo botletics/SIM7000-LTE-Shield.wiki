@@ -1963,3 +1963,131 @@ fona.setPWM(freq, duty)
 fona.setPWM(1000); // Set to 1kHz
 ```
 ---
+## fona.callPhone()
+### Description
+Call a phone!
+### Syntax
+fona.callPhone(phonenum)
+### Parameters
+- **phonenum**: string with the phone number, including country code but only digits (excluding "+" sign or dashes). Ex: if your phone number is +1 222-333-4444 then you should use "12223334444"
+### Returns
+- True if the call was successful
+- False otherwise
+### Example
+```
+const char * phone_number = "12223334444"; // Include country code but only numbers!
+
+if (!fona.callPhone(phone_number)) {
+  Serial.println(F("Call failed"));
+}
+else {
+  Serial.println(F("Sent!"));
+}
+```
+---
+## fona.getCallStatus()
+### Description
+Get the current call status.
+### Syntax
+fona.getCallStatus()
+### Parameters
+None
+### Returns
+uint8_t call status, either one of the values below. Returns 1 if failed.
+- 0 - Ready
+- 2 - Unknown
+- 3 - Ringing
+- 4 - Call in progress
+### Example
+```
+uint8_t callstat = fona.getCallStatus();
+
+switch (callstat) {
+  case 0: Serial.println(F("Ready")); break;
+  case 1: Serial.println(F("Could not get status")); break;
+  case 3: Serial.println(F("Ringing (incoming)")); break;
+  case 4: Serial.println(F("Ringing/in progress (outgoing)")); break;
+  default: Serial.println(F("Unknown")); break;
+}
+```
+---
+## fona.hangUp()
+### Description
+Hang up from a call.
+### Syntax
+fona.hangUp()
+### Parameters
+None
+### Returns
+- True if hang up successful
+- False otherwise
+### Example
+```
+if (! fona.hangUp()) {
+  Serial.println(F("Failed"));
+}
+else {
+  Serial.println(F("OK!"));
+}
+```
+---
+## fona.pickUp()
+### Description
+Pick up an incoming phone call.
+### Syntax
+fona.pickUp()
+### Parameters
+None
+### Returns
+- True if successful
+- False otherwise
+### Example
+```
+if (! fona.pickUp()) {
+  Serial.println(F("Failed"));
+}
+else {
+  Serial.println(F("OK!"));
+}
+```
+---
+## fona.callerIdNotification()
+### Description
+Set calling line identification presentation parameters. This feature allows you to set up an interrupt whenever the modem receives a phone call.
+### Syntax
+fona.callerIdNotification(onoff, interrupt)
+### Parameters
+- **onoff**: True or false (enable or disable)
+- **interrupt**: uint8_t interrupt pin number. See the Arduino [attachInterrupt() function](https://www.arduino.cc/reference/en/language/functions/external-interrupts/attachinterrupt/) for more details.
+### Returns
+- True if the AT command ran successfully
+- False otherwise
+### Example
+```
+// Let's assume we're using an Arduino Uno
+callerIdNotification(true, 0); // Enable interrupt on digital pin 2 (INT0)
+```
+---
+## fona.incomingCallNumber()
+### Description
+Extract the number of the caller.
+### Syntax
+fona.incomingCallNumber(phonenum)
+### Parameters
+- **phonenum**: char buffer to hold the caller's number
+### Returns
+- True if successful
+- False if there's no incoming call to begin with
+### Example
+```
+char callerNumber[12]; // Buffer to hold the phone number
+
+if (! fona.incomingCallNumber() ) {
+  Serial.println(F("No incoming call!"));
+}
+else {
+  Serial.print(F("Caller number:"));
+  Serial.println(callerNumber);
+}
+```
+---
