@@ -1482,3 +1482,23 @@ else {
 fona.TCPclose(); // Close TCP connection
 ```
 ---
+## fona.MQTTconnect()
+### Description
+Connect to MQTT broker via TCP.
+
+Note: Must have data enabled and must connect to the server via TCP before using this command.
+### Syntax
+fona.MQTTconnect(protocol, clientID, username, password)
+### Parameters
+- **protocol**: char array defining the MQTT protocol. Ex: "MQTT" or "MQIsdp" (for CloudMQTT specifically)
+- **protocol**: 
+- **protocol**: 
+
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+
+```
+---
