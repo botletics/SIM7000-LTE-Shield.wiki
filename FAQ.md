@@ -66,7 +66,7 @@ In order to get the most efficient support, if you can't solve your problem afte
 
 **Hardware:** Arduino Uno, Mega, Leonardo, Raspberry Pi, Espruino Pico, etc. (Please describe your setup)
 
-**Modem:** SIM7000 shield and version (A-A, A-V, C, E, G)
+**Modem:** SIM7000 shield and version (A, C, E, G)
 
 **SIM Card:** Hologram SIM, AT&T Trio SIM, other? Is the SIM registered online? NOTE: You will most likely need a LTE CAT-M1 or NB-IoT SIM card from a *local provider* if you are outside the USA. Hologram does not have wide coverage for CAT-M1/NB-IoT outside the USA as these are relatively new technology.
 
