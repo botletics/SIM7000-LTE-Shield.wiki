@@ -43,6 +43,8 @@ A: The first thing you should do is make sure your SIM card is activated online.
 
 A: This is a common problem that occurs when you don't have a LiPo battery connected to the shield and is particularly important for SIM7000C, E, and G modules which support GSM fallback (which draws lots of current) but can also happen on SIM7000A units. If you get this issue and are sure you have CAT-M1 or NB-IoT connection in your area but want to try it without using a battery, try using "AT+CNMP=38" to set the module to only use LTE mode (and not GSM) and also "AT+COPS=0".
 
+Another (albeit rare) possibility is that the SIM card is somewhat defective. This can cause the module to shut down after a certain period of time or other side effects such as only being able to receive text message but not being able to send them.
+
 **_Q: I can't send any text messages from my Hologram SIM card within the US. Help!_**
 
 A: If you are able to run the AT commands to send text messages but you never actually receive the text, please use the comand **AT+COPS?** to check if you are on Verizon's network. If you are, an easy fix would be to use **AT+COPS=?** to see the full list of available networks and connect to AT&T's LTE CAT-M network instead. Verizon apparently blocks the Hologram SIM card's country code (+88). For more information regarding this, please see [this question on the Hologram forum](https://community.hologram.io/t/sms-messaging-send-message-not-being-received-by-verizon-text-client/2079/2)
