@@ -60,7 +60,7 @@ Maybe you're a helicopter mom and want to track exactly where your teen is drivi
 
 ## MQTT Protocol
 ### MQTT Setup
-If you aren't using MQTT you can skip this step. However, if you are using MQTT then listen up! In this example we will be sending data to either [Adafruit IO](https://io.adafruit.com/) or [CloudMQTT](https://www.cloudmqtt.com/). As such, the obvious thing to do is to login or create an account on Adafruit IO or CloudMQTT or both.
+If you aren't using MQTT you can skip this step. However, if you are using MQTT then listen up! In this example we will be sending data to either [Adafruit IO](https://io.adafruit.com/) or [CloudMQTT](https://www.cloudmqtt.com/). As such, the obvious thing to do is to login or create an account on Adafruit IO or CloudMQTT or both. It should be noted that the Adafruit MQTT implementation should theoretically work with any compatible MQTT broker, not just AdafruitIO.
 
 You'll also have to make sure to uncomment the "PROTOCOL_MQTT_AIO" line if you're using Adafruit IO and if you're using CloudMQTT then you should uncomment "PROTOCOL_MQTT_CLOUDMQTT" as described in a previous section.
 
