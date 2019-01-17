@@ -24,8 +24,6 @@
 
 [[SMS Messages]]
 
-[[Amazon AWS Tutorial]]
-
 [[FTP Image Transfer Tutorial]]
 
 [[Library Functions]]
