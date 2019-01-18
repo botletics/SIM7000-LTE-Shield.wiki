@@ -1287,6 +1287,7 @@ For the first function usage:
 - **arg**: uint8_t command argument (powers of 2, 0 by default) only for SIM808 V1. See SIM808 AT command manual for more details.
 - **buffer**: char array for containing the module reply with the GPS info
 - **maxbuff**: uint8_t maximum number of characters to read out into the buffer
+
 For the second usage:
 - **lat**: float for holding the latitude
 - **lon**: float for holding the longitude
