@@ -1214,7 +1214,7 @@ else {
 ### Description
 Post data via HTTP or HTTPS (depending on the module) GET or POST requests. The first method is for 2G and SIM7000 modules, whereas the second is for SIM5320 and SIM7500 (3G and 4G) modules.
 ### Syntax
-- fona.postData(request_type, URL, body, token)
+- fona.postData(request_type, URL, body, token, bodylen)
 - fona.postData(server, port, connType, URL, body)
 ### Parameters
 For the first function usage (2G/SIM7000 modules):
@@ -1222,6 +1222,7 @@ For the first function usage (2G/SIM7000 modules):
 - **URL**: char array containing the URL for the GET or POST request. Ex: "dweet.io/dweet/for/myDevice123?temp=75.4"
 - **body**: optional char array containing the JSON body of the POST request if applicable
 - **token**: optional char array containing the HTTP basic authentication token
+- **bodylen**: optional uint32_t length of the JSON body. Particularly useful if the body length is very long or passed to the function as a pointer (for example, posting an image)
 
 For the second usage (SIM5320/SIM7500 modules):
 - **server**: char array containing the server IP address or URL. Ex: "www.dweet.io" or "www.google.com"
