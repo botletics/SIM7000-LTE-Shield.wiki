@@ -1222,6 +1222,7 @@ For the first function usage (2G/SIM7000 modules):
 - **URL**: char array containing the URL for the GET or POST request. Ex: "dweet.io/dweet/for/myDevice123?temp=75.4"
 - **body**: optional char array containing the JSON body of the POST request if applicable
 - **token**: optional char array containing the HTTP basic authentication token
+
 For the second usage (SIM5320/SIM7500 modules):
 - **server**: char array containing the server IP address or URL. Ex: "www.dweet.io" or "www.google.com"
 - **port**: char array containing the connection port
