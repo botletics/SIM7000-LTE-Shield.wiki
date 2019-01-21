@@ -36,7 +36,7 @@ Telekom with cheaper prices but no LTE support)
 - Singapore: 
 - Finland: 
 - Denmark: 
-- Switzerland: 
+- Switzerland: Confirmed to work with "[m2m for business SIM card](https://www.swisscom.ch/de/business/enterprise/angebot/iot.html) (available only on request)" with APN "swisscom-test.m2m.ch". Connected networks: "Swisscom LTE CAT-M1 network" and "Swisscom NB-IoT network" (B20)
 - Hungary:
 - Bolivia: 
 - United Kingdom: 
