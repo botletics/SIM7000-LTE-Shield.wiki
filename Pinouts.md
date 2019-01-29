@@ -78,13 +78,15 @@ If you are using hardware serial you will need to wire up TX and RX of the hardw
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM%20Card%20Insertion%20v5.jpg]]
 
-- **LTE/GNSS Antenna** - On the right side of the board there are two standard uFL connectors for the LTE antenna and GPS antenna. Both of these antennas are actually combined in a single dual LTE/GPS antenna that is included in the purchase of the shield. This is absolutely essential for proper operation so go ahead and snap the antenna on!
+- **LTE/GNSS Antenna** - On the right side of the board there are two standard uFL connectors for the LTE antenna and GPS antenna. Both of these antennas are actually combined in a single dual LTE/GPS antenna that is included in the shield kit. This is absolutely essential for proper operation so go ahead and snap the antenna on!
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Antenna%20Front.jpg]]
 
 The antenna also has 3M adhesive on the back if in case you want to stick it onto something.
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Antenna%20Back.jpg]]
+
+The botletics SIM7000 shield version v6 and later have a solder jumper labeled "ACTV" for enabling the use of an active GPS antenna. Please note that this will, however, that this will continuously drain power even when the module is off (as long as the antenna is connected) and therefore is not suitable for low-power applications.
 
 ## LED's
 - **Done Charging LED** - This green LED lights up if the battery if fully-charged, or in the case where you don't have a battery connected, is normally on when you power the shield. This LED indicates that the voltage being supplied to the module is around 4.2V. If you don't have the battery plugged in you might see this LED start flashing, especially during data transmission. This is because it's meant to charge a LiPo battery and if it's not there, the voltage dipping because of current draw spikes from the cellular module can trick it into thinking that the battery is not fully-charged. This is by no means a matter of concern unless the module starts rebooting, in which case you'll want to attach a LiPo battery. In fact, it's actually quite cool because you can see when the module is drawing more current!
