@@ -5,6 +5,10 @@ To use the shield simply plug the shield into an Arduino, insert a compatible SI
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000%20Shield%20Annotated%20Diagram%20Production%20v5.jpg]]
 
+Revision v6 further includes a pushbutton connected to the PWRKEY pin on the SIM7000 module to manually power it on and off, as well as an active GPS jumper setting:
+
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000%20Shield%20v6%20Annotated%20Diagram.jpg]]
+
 There's also the option to choose your own custom logic voltage level to use the board with other platforms like ESP8266, ESP32, Raspberry Pi, and anything else you can think of!
 
 You can [order the shield on Amazon.com](http://a.co/d/9I8XhHX)
