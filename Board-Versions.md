@@ -10,6 +10,8 @@ As of March 2018 SIMCom distributed the SIM7000A module in two versions, the SIM
 
 **25 Oct 18 Update**: SIMCom combined the SIM7000A-A and SIM7000A-V versions into a single SIM7000A version via firmware (1351B03SIM7000A).
 
+**30 Jan 19 Update**: All botletics SIM7000A shields with revision v6 and upward will be the combined SIM7000A version.
+
 Generally speaking the suffix denotes the region. For example, "A" for "American", "C" for "Chinese", "E" for "European", and the "G" is for "Global" (basically all the previous versions combined into a single module!). These regions are called ITU regions and correspond to the highlighted geographical areas shown in the map below:
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/ITU%20Regions.png]]
