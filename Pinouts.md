@@ -93,7 +93,7 @@ The botletics SIM7000 shield version v6 and later have a solder jumper labeled "
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/DONE%20LED%20Closeup%20v6.jpg]]
 
-- **SIM7000 Power** - This green LED (labeled "PWR") indicates the power state of the SIM7000 module. Just because this LED is off doesn't mean that the module doesn't have power, because you can command the SIM7000 to shut down. If you want to disable this LED you can cut the jumper trace next to it on the board using a razor blade.
+- **SIM7000 Power** - This green LED (labeled "PWR") indicates the power state of the SIM7000 module. Just because this LED is off doesn't mean that the module doesn't have power, because you can command the SIM7000 to shut down. If you want to disable this LED you can cut the jumper trace next to it on the board using a razor blade. On version v6 boards and later, you can press and hold the button for at least 72ms to turn on the module on (takes about 4.2s) and hold it for at least 1.2s and release to turn it back off (see pin D6 in the [Logic Pins section above](https://github.com/botletics/SIM7000-LTE-Shield/wiki/Pinouts#logic-pins)).
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/PWR%20LED%20Closeup%20v6.jpg]]
 
