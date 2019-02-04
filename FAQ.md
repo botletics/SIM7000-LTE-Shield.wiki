@@ -31,9 +31,9 @@ A: This is perfectly normal! The power LED only turns on when the PWRKEY pin is 
 
 A: If your shield is plugged into an Arduino board (or otherwise has 5V connected to the shield's "5V" pin) and your shield turns off shortly after powering up, check the polarity on your LiPo battery's JST connector. It has been reported several times that some batteries have reversed polarity, causing a voltage conflict and ultimately making the module shut down. There is a "+" sign marked on the left side of the JST connector on the shield; make sure your battery's red wire is on that side!
 
-**_Q: The shield still isn't turning on, even after running the example sketch._**
+**_Q: The shield still isn't turning on, even after running the example sketch, or it turns on and won't establish communication with the module._**
 
-A: In rare cases the physical connection between the stacking female headers and the Arduino headers may not be entirely secure. To debug the problem, try using a male-to-male jumper wire to temporarily connect the PWRKEY pin to GND for less than half a second or so and see if the shield turns on. If it does, the physical connection of the headers might be an issue. To remedy this, tin the stacking female header contacts (mainly 5V/GND, TX/RX, and PWRKEY pin) with a small amount of solder to make the connection more secure and see if that helps.
+A: In some cases the physical connection between the stacking female headers and the Arduino headers may not be entirely secure. To debug the problem, try using a male-to-male jumper wire to temporarily connect the PWRKEY pin to GND for less than half a second or so (on v6 boards there is a pushbutton to do this easily) and see if the shield turns on. If it does, the physical connection of the headers might be an issue. To remedy this, tin the stacking female header contacts (mainly 5V/GND and pins 6, 10, and 11) with a small amount of solder to make the connection more secure and see if that helps.
 
 **_Q: My shield isn't connecting to the network with a SIM card is inserted. How do I fix this?_**
 
