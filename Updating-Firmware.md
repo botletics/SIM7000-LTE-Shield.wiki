@@ -17,11 +17,11 @@ For those of you updating the SIM7000E module, it may be worth checking out [thi
 - By now you should have followed [a previous tutorial](https://github.com/botletics/SIM7000-LTE-Shield/wiki/USB-Drivers) to install the drivers. Double-check to make sure you see the COM ports in Device Manager if you don't remember if you installed the drivers or not.
 
 ## Updating Firmware
-- First of all, please go to the [Firmware folder on Github](https://github.com/botletics/SIM7000-LTE-Shield/tree/master/SIM7000%20Documentation/Firmware%20Updater%20Tool) and download all the files.
+- First of all, go to the [firmware folder on Github](https://github.com/botletics/SIM7000-LTE-Shield/tree/master/SIM7000%20Documentation/Firmware) to get the firmware file corresponding to your module (e.g., "1351B03SIM7000A" for a SIM7000A module). The file name indicates the firmware version number; for example, an older version might have "1351B01" at the beginning. Unzip the contents to a convenient location.
 
-- Unzip the firmware file (like "1351B05V07SIM7000E.rar") to a convenient location. The file name indicates the firmware version number. For example, an older version might have "1351B01" at the beginning.
+- Next, go to the [firmware updater tool folder on Github](https://github.com/botletics/SIM7000-LTE-Shield/tree/master/SIM7000%20Documentation/Firmware%20Updater%20Tool) and download all the files.
 
-- Go to the "QPST Tool" folder in Github and collect the files together as you see them on Github (unfortunately I could not upload a zip file because it was too large for Github). You basically need the entire "QPST Tool" folder to be on your computer. Run the "QPST.X.X.XXX.msi" file and follow the installation procedures. (You may also need to run the setup.exe file first.)
+- Go to the "QPST Tool" folder and collect the files together as you see them on Github (unfortunately I could not upload a zip file because it was too large for Github). You basically need the entire "QPST Tool" folder to be on your computer. Run the "QPST.X.X.XXX.msi" file and follow the installation procedures. (You may also need to run the setup.exe file first.)
 
 - Unzip the "SIM7000 QDL V1.34 Only for Update.zip" file to the same location as the other files and run the "sim7000 qdl v1.XX only for update.exe" file. In the folder you should also see a Word doc named "SIM7000 QDL Only for update User Guide". Follow the instructions in that document and you should be good to go!
 
