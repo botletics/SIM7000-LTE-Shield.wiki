@@ -34,6 +34,8 @@
 
 [[Current Consumption]]
 
+[[Raspberry Pi]]
+
 # Other
 [[FAQ]]
 
