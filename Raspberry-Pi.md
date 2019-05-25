@@ -1,4 +1,4 @@
-The following information was posted by @bliteknight in issue #15:
+The following information was posted by @bliteknight in issue #15 and explains how to use the Botletics SIM7000 shield with Raspberry Pi:
 ----------
 Just an update, and possible tutorial to get this board working successfully with the Raspberry PI:
 
