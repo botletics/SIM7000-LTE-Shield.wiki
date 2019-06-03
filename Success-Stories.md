@@ -26,7 +26,7 @@ Your feedback is greatly appreciated!
 - Australia: Works on Telstra network on B28 CAT-M. Waiting for results for B1 and B3 and NB-IoT
 - Netherlands: Works with Vodafone NB-IoT SIM card and T-Mobile NB-IoT SIM card with UDP IP data connectivity
 - Spain: Works on Telefonica 2G network and Vodafone NB-IoT
-- Sweden: Sends data via HTTP on GSM network. Works on Telia, Tele2/Comviq and Hallon/tre
+- Sweden: Sends data via HTTP on GSM network. Works on Telia, Tele2/Comviq and Hallon/tre on NB-IoT
 - Norway: Works on GSM network!
 - Taiwan: Works with local Taiwanese SIM card
 - Turkey: Connects to Turk Telekom 2G network with Hologram SIM card. Waiting for feedback on NB-IoT.
