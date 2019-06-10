@@ -13,16 +13,11 @@ In an attempt to provide more detailed info, if you would like to contribute, pl
 Your feedback is greatly appreciated!
 
 ## SIM7000A Version
-### Successes
 - United States: Works all over the United States with the Hologram SIM card on both Verizon and AT&T LTE CAT-M1 networks
 - Canada: Works on Telus and Bell's LTE CAT-M networks using their CAT-M SIM cards
 - I can't wait to test it on the T-Mobile NB-IoT network which should be launching soon!
 
-### Failures
-- So far no complaints!
-
 ## SIM7000E Version
-### Successes
 - Australia: Works on Telstra network on B28 CAT-M. Waiting for results for B1 and B3 and NB-IoT
 - Netherlands: Works with Vodafone NB-IoT SIM card and T-Mobile NB-IoT SIM card with UDP IP data connectivity
 - Spain: Works on Telefonica 2G network and Vodafone NB-IoT
@@ -43,12 +38,7 @@ Telekom with cheaper prices but no LTE support)
 - New Zealand: 
 - France: 
 
-### Failures
-- So far no complaints!
-- IP data connectivity does not work on the Vodafone NB-IoT network in the Netherlands (network limitation)
-
 ## SIM7000C Version
-### Successes
 - Singapore: Works on LTE CAT-M1 with Telco SIM card
 - China: 
 - Hong Kong: 
@@ -58,17 +48,14 @@ Telekom with cheaper prices but no LTE support)
 - South Korea: 
 - India: 
 
-### Failures
-- None yet!
-
 ## SIM7000G Version
 This version should work in any place where the SIM7000A/C/E versions operate, but let's document it anyway!
-### Successes
+
 - United States: Works great on either Verizon or AT&T LTE CAT-M1 networks, just like SIM7000A. Also can connect to GSM!
+- Canada: Works on the Rogers LTE-M network in Vancouver with the Hologram SIM card. 2G also works.
 - Australia: Works great on Telstra network
 - Malaysia:
 - Bolivia:
 - China:
 - Mexico:
-- Canada:
 - Norway:
