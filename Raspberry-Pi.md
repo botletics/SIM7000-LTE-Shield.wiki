@@ -1,20 +1,20 @@
-The following information was posted by @bliteknight in issue #15 and explains how to use the Botletics SIM7000 shield with Raspberry Pi:
+Update by @cellphonedude (6/30/19): Before compiling run `sudo apt-get install libperl-dev libgtk2.0-dev libgudev-1.0-dev`
+
+The following information was posted by @bliteknight in issue #15 (but may be edited from the original text) and explains how to use the Botletics SIM7000 shield with Raspberry Pi:
 
 ## Using with Raspberry Pi
-Just an update, and possible tutorial to get this board working successfully with the Raspberry PI:
+Before you beign, you'll need the following:
+- A  LiPo battery as stated in the wiki - I used a 3.7V 1800mAH LiPo
+- A micro USB male-to-male connector - I spliced two cables to make one, power is not needed, just the data cables (white & green)
 
-Before we beign, you will need to have these two things to make this work
-- a lipo battery as stated - I used a 3.7 1800 mah lipo
-- a micro usb male to male connector - I spliced two cables to make one, power is not needed, just the data cables (white & green)
-
-The reason for the lipo battery is to supply enough current so the board can function without turning off the pi.
-The reason for the micro usb cable is because we are going to use this board as a QMI modem and not mess with any of the AT commands stuff. It is still supported but I'd rather just have a internet connection and my choice of communication protocol to use.
+The reason for the LiPo battery is to supply enough current so the board can function without turning off the Pi.
+The reason for the micro USB cable is because we are going to use this board as a QMI modem and not mess with any of the AT commands stuff. It is still supported but I'd rather just have a internet connection and my choice of communication protocol to use.
 
 **Step 1**: Install the latest stretch image
-i'm using 2019-04-08-raspbian-stretch-lite and once you've gotten your configuration setup the way you want via raspi-config (ssh, timezone, locale etc) you are ready to begin the setup.
+I'm using 2019-04-08-raspbian-stretch-lite and once you've gotten your configuration setup the way you want via raspi-config (ssh, timezone, locale etc) you are ready to begin the setup.
 
 **Step 2**: Power the device
-The pi zero has a 5v out which can be connected to the 5v in on the board (the one close to the two ground points); Just wire / solder / the 5v to 5V and the pi ground to ground. The battery full light should come on and say on when it has power. If the lte (blue led) is not blinking, hold down the power on switch for a couple seconds to turn it on. Once both lights are active plug in the device via the micro usb male to male cable.
+The Pi zero has a 5V out which can be connected to the 5V in on the board (the one close to the two ground points); Just wire / solder / the 5V to 5V and the pi ground to ground. The battery full light should come on and say on when it has power. If the LTE (blue led) is not blinking, hold down the power on switch for a couple seconds to turn it on. Once both lights are active plug in the device via the micro USB male-to-male cable.
 
 **Step 3**: Check for device detection
 Run this command
@@ -24,7 +24,7 @@ you should see ttyUSB0 ttyUSB1 ttyUSB2 ttyUSB3 ttyUSB04
 Also, if you run 
 `ifconfig`
 You should see a **wwan0** device listed
-If you don't see this then you might need to install the drivers like mentioned above, but going off a fresh image for the pi zero I did not encounter this issue.
+If you don't see this then you might need to install the drivers like mentioned above, but going off a fresh image for the Pi zero I did not encounter this issue.
 To test AT commands, I would install gammu
 `sudo apt install gammu `
 then create a config file at this location ~/.gammurc
@@ -50,7 +50,7 @@ cd libqmi-1.22.4
 ./configure --prefix=/usr --disable-static
 make && sudo make install
 ```
-This will take a long time on the pi zero w, about 30 mins to complete. If you have a pi3 I would do it on there and run 
+This will take a long time on the Pi zero w, about 30 mins to complete. If you have a Pi3 I would do it on there and run 
 `make -j 4 && sudo make install`
 to speed things up
 
