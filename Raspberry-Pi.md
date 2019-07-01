@@ -1,4 +1,4 @@
-Update by @cellphonedude (6/30/19): Before compiling run `sudo apt-get install libperl-dev libgtk2.0-dev libgudev-1.0-dev`
+Update by @cellphonedude (6/30/19): As a prerequisite for Raspbian buster, run `sudo apt-get install libperl-dev libgtk2.0-dev libgudev-1.0-dev`
 
 The following information was posted by @bliteknight in issue #15 (but may be edited from the original text) and explains how to use the Botletics SIM7000 shield with Raspberry Pi:
 
