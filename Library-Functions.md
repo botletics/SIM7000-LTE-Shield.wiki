@@ -74,6 +74,13 @@ Some notes:
 - [fona.MQTTsubscribe()](#fonamqttsubscribe)
 - [fona.MQTTunsubscribe()](#fonamqttunsubscribe)
 - [fona.MQTTreceive()](#fonamqttreceive)
+- [fona.MQTT_setParameter()](#fonamqtt_setparameter)
+- [fona.MQTT_connect()](#fonamqtt_connect)
+- [fona.MQTT_connectionStatus()](#fonamqtt_connectionstatus)
+- [fona.MQTT_subscribe()](#fonamqtt_subscribe)
+- [fona.MQTT_unsubscribe()](#fonamqtt_unsubscribe)
+- [fona.MQTT_publish()](#fonamqtt_publish)
+- [fona.MQTT_dataFormatHex()](#fonamqtt_dataFormatHex)
 - [fona.FTP_Connect()](#fonaftp_connect)
 - [fona.FTP_Quit()](#fonaftp_quit)
 - [fona.FTP_Rename()](#fonaftp_rename)
@@ -238,7 +245,7 @@ Returns the modem type.
 ### Syntax
 fona.type()
 ### Parameters
-none
+None
 ### Returns
 The type of the SIMCom modem, one of the following: SIM800L, SIM800H, SIM808_V1, SIM808_V2, SIM5320A, SIM5320E, SIM7000A, SIM7000C, SIM7000E, SIM7000G, SIM7500A, SIM7500E.
 ### Example
@@ -1271,9 +1278,8 @@ For the second usage (SIM5320/SIM7500 modules):
 - True if the server responds with an HTTP code of 200
 - False if any AT command produced an error or if the HTTP code was not 200
 ### Example
-```
 Please see the "2" and "3" commands in the [LTE_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/LTE_Demo/LTE_Demo.ino) and the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for example usage of this function.
-```
+
 ---
 ## fona.enableGPS()
 ### Description
@@ -1627,6 +1633,132 @@ fona.MQTTreceive(topic, buf, maxlen)
 - False otherwise
 ### Example
 Please see the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for examples on how to use the MQTT functions.
+
+---
+## fona.MQTT_setParameter()
+### Description
+Sets the MQTT parameters (see MQTT app note for more details on parameter values). One must use the fona.MQTT_connect(true) command to actually invoke the MQTT connection.
+
+Note: This is only for the SIM7000 and will not work on 2G or 3G modules.
+### Syntax
+fona.MQTT_setParameter(parameterTag, parameterValue, serverPort)
+### Parameters
+- **parameterTag**: string parameter tag. Can be "CLIENTID", "URL", "KEEPTIME", "CLEANSS", "USERNAME", "PASSWORD", "QOS", "TOPIC", "MESSAGE", or "RETAIN"
+- **parameterValue**: string parameter value corresponding to the parameter tag
+- **serverPort**: uint16_t server port (optional, 0 by default to indicate no port number was assigned if not applicable to to the parameter tag)
+
+### Returns
+- True if successfully set MQTT parameter
+- False otherwise
+### Example
+Please see the [SIM7000_MQTT_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/SIM7000_MQTT_Demo/SIM7000_MQTT_Demo.ino) for how to use the MQTT functions.
+
+---
+## fona.MQTT_connect()
+### Description
+Connects to or disconnects from the MQTT server with the AT+SMCONN or AT+SMDISC commands after setting MQTT parameters with the fona.MQTT_setParameter() function.
+
+Note: This is only for the SIM7000 and will not work on 2G or 3G modules.
+### Syntax
+fona.MQTT_connect(yesno)
+### Parameters
+- **yesno**: bool true or false for connect or disconnect
+
+### Returns
+- True if command was successful
+- False otherwise
+### Example
+Please see the [SIM7000_MQTT_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/SIM7000_MQTT_Demo/SIM7000_MQTT_Demo.ino) for how to use the MQTT functions.
+
+---
+## fona.MQTT_connectionStatus()
+### Description
+Gets the current MQTT connection status.
+
+Note: This is only for the SIM7000 and will not work on 2G or 3G modules.
+### Syntax
+fona.MQTT_connectionStatus()
+### Parameters
+None
+
+### Returns
+- True if currently connected
+- False otherwise
+### Example
+Please see the [SIM7000_MQTT_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/SIM7000_MQTT_Demo/SIM7000_MQTT_Demo.ino) for how to use the MQTT functions.
+
+---
+## fona.MQTT_subscribe()
+### Description
+Subscribes to a specified MQTT topic with quality of service (QoS) setting.
+
+Note: This is only for the SIM7000 and will not work on 2G or 3G modules.
+### Syntax
+fona.MQTT_subscribe(topic, QoS)
+### Parameters
+- **topic**: string MQTT topic name to subscribe to
+- **QoS**: byte quality of service, from 0-2
+
+### Returns
+- True if successfully subscribed to MQTT topic
+- False otherwise
+### Example
+Please see the [SIM7000_MQTT_Demo sketch]( https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/SIM7000_MQTT_Demo/SIM7000_MQTT_Demo.ino) for how to use the MQTT functions.
+
+---
+## fona.MQTT_unsubscribe()
+### Description
+Unsubscribe from MQTT topic.
+
+Note: This is only for the SIM7000 and will not work on 2G or 3G modules.
+### Syntax
+fona.MQTT_unsubscribe(topic)
+### Parameters
+- **topic**: string MQTT topic name to unsubscribe from
+
+### Returns
+- True if successfully unsubscribed from MQTT topic
+- False otherwise
+### Example
+Please see the [SIM7000_MQTT_Demo sketch]( https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/SIM7000_MQTT_Demo/SIM7000_MQTT_Demo.ino) for how to use the MQTT functions.
+
+---
+## fona.MQTT_publish()
+### Description
+Publish a message to an MQTT topic.
+
+Note: This is only for the SIM7000 and will not work on 2G or 3G modules.
+### Syntax
+fona.MQTT_publish(topic, message, contentLength, QoS, retain)
+### Parameters
+- **topic**: string MQTT topic name to send message to
+- **message**: string message to send to the topic, up to 512 bytes long
+- **contentLength**: uint16_t length of the message in bytes
+- **QoS**: byte quality of service, from 0-2
+- **retain**: byte server retain flag, 0 or 1
+
+### Returns
+- True if successfully sent message to MQTT topic
+- False otherwise
+### Example
+Please see the [SIM7000_MQTT_Demo sketch]( https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/SIM7000_MQTT_Demo/SIM7000_MQTT_Demo.ino) for how to use the MQTT functions.
+
+---
+## fona.MQTT_dataFormatHex()
+### Description
+Change MQTT data format to hex or back to normal.
+
+Note: This is only for the SIM7000 and will not work on 2G or 3G modules.
+### Syntax
+fona.MQTT_dataFormatHex(yesno)
+### Parameters
+- **yesno**: bool true or false (hex or normal)
+
+### Returns
+- True if successfully set data format
+- False otherwise
+### Example
+Please see the [SIM7000_MQTT_Demo sketch]( https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/SIM7000_MQTT_Demo/SIM7000_MQTT_Demo.ino) for how to use the MQTT functions.
 
 ---
 ## fona.FTP_connect()
