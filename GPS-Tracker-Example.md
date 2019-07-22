@@ -1,3 +1,5 @@
+**UPDATE (7/22/19)**: Please see the [SIM7000_MQTT_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/SIM7000_MQTT_Demo/SIM7000_MQTT_Demo.ino) for an example on how to implement the newly-added dedicated MQTT functions for the SIM7000.
+
 ## Intro
 A great way to use the SIM7000 shield is for asset tracking. This can be used in many situations for things like fleet management (like seeing where pizza delivery vehicles are) and is a great way to test the GPS and remote capabilities of your device!
 
