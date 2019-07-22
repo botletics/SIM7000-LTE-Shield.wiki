@@ -15,6 +15,8 @@ Some notes:
 - [fona.setNetworkSettings()](#fonasetnetworksettings)
 - [fona.setPreferredMode()](#fonasetpreferredmode)
 - [fona.setPreferredLTEMode()](#fonasetpreferredltemode)
+- [fona.openWirelessConnection()](#fonaopenwirelessconnection)
+- [fona.wirelessConnStatus()](#fonawirelessconnstatus)
 - [fona.setOperatingBand()](#fonasetoperatingband)
 - [fona.enableSleepMode()](#fonaenablesleepmode)
 - [fona.set_eDRX()](#fonaset_edrx)
@@ -388,6 +390,41 @@ fona.setPreferredLTEMode(mode)
 ### Example
 ```
 fona.setPreferredLTEMode(1); // Use LTE CAT-M only, not NB-IoT
+```
+---
+## fona.openWirelessConnection()
+### Description
+Opens or closes the wireless connection using the AT+CNACT command. Set the APN with the setNetworkSettings() function before calling this function so that it will use the correct APN when called.
+
+Note: This is only for the LTE class and will not work on 2G or 3G modules.
+### Syntax
+fona.openWirelessConnection(onoff)
+### Parameters
+**onoff**: True or false (enable or disable)
+### Returns
+- True if the AT command ran successfully
+- False if the AT command produced an error or timed out
+### Example
+```
+fona.openWirelessConnection(true); // Enable connection
+```
+---
+## fona.wirelessConnStatus()
+### Description
+Checks the wireless connection status using the AT+CNACT? command.
+
+Note: This is only for the LTE class and will not work on 2G or 3G modules.
+### Syntax
+fona.wirelessConnStatus()
+### Parameters
+None
+### Returns
+- True if the device is connected (AT command responds with "+CNACT: 1")
+- False if the command errors or times out, or if device is not connected ("+CNACT: 0")
+### Example
+```
+bool isConnected = fona.wirelessConnStatus();
+if (isConnected) Serial.println("Device is connected!");
 ```
 ---
 ## fona.setOperatingBand()
