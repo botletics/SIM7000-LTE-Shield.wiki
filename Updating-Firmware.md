@@ -19,9 +19,9 @@ For those of you updating the SIM7000E module, it may be worth checking out [thi
 ## Updating Firmware
 - First of all, go to the [firmware folder on Github](https://github.com/botletics/SIM7000-LTE-Shield/tree/master/SIM7000%20Documentation/Firmware) to get the firmware file corresponding to your module (e.g., "1351B03SIM7000A" for a SIM7000A module). The file name indicates the firmware version number; for example, an older version might have "1351B01" at the beginning. Unzip the contents to a convenient location.
 
-- Download the [firmware update files from Dropbox](https://www.dropbox.com/sh/bdthjyzuo0yq1fs/AAAVINFeEOG_kkYQxgH2_9Cda?dl=0) (the stuff was too large to upload on GitHub) and unzip the files.
+- Download the [firmware update files from Dropbox](https://www.dropbox.com/sh/bdthjyzuo0yq1fs/AAAVINFeEOG_kkYQxgH2_9Cda?dl=0) (the stuff was too large to upload on GitHub) and unzip the files. You should now have the "QPST Tool" as well as the "SIM7000 QDL V1.XX Only for Update" folders unzipped on your computer in the same location.
 
-- You should now have the "QPST Tool" as well as the "SIM7000 QDL V1.XX Only for Update" folders unzipped on your computer in the same location. Next, run the "setup.exe" file in the QPST Tool folder then run the "QPST.X.X.XXX.msi" file and follow the installation procedures.
+- Next, run the "setup.exe" file in the QPST Tool folder then run the "QPST.X.X.XXX.msi" file and follow the installation procedures.
 
 - Now in the QDL tool folder, run "setup.exe" in the "Volume" folder. Go through the installation wizard and after installing you should be able to search for a tool called "sim7000 qdl v1.XX only for update" when you go to the Windows search menu (on Windows 10 simply type "sim7000" and you should see it appear; pin to Start if needed for convenience). Also, in the QDL tool folder you should see a user guide document. Follow the instructions in that document and you should be good to go!
 
