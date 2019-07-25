@@ -21,10 +21,12 @@ For those of you updating the SIM7000E module, it may be worth checking out [thi
 
 - Next, go to the [firmware updater tool folder on Github](https://github.com/botletics/SIM7000-LTE-Shield/tree/master/SIM7000%20Documentation/Firmware%20Updater%20Tool) and download all the files.
 
-- Go to the "QPST Tool" folder and collect the files together as you see them on Github (unfortunately I could not upload a zip file because it was too large for Github). You basically need the entire "QPST Tool" folder to be on your computer. Run the "QPST.X.X.XXX.msi" file and follow the installation procedures. (You may also need to run the setup.exe file first.)
+- Download [the firmware update files from Dropbox](https://www.dropbox.com/sh/bdthjyzuo0yq1fs/AAAVINFeEOG_kkYQxgH2_9Cda?dl=0) (the stuff was too large to upload on GitHub) and unzip the files.
 
-- Unzip the "SIM7000 QDL V1.34 Only for Update.zip" file to the same location as the other files and run the "sim7000 qdl v1.XX only for update.exe" file. In the folder you should also see a Word doc named "SIM7000 QDL Only for update User Guide". Follow the instructions in that document and you should be good to go!
+- You should now have the "QPST Tool" as well as the "SIM7000 QDL V1.XX Only for Update" folders unzipped on your computer in the same location. Next, run the "setup.exe" file in the QPST Tool folder then run the "QPST.X.X.XXX.msi" file and follow the installation procedures.
 
-NOTE: If you get the following prompt in the background while running the QDL tool, don't worry about it, the application should still work fine.
+- Now in the QDL tool folder, run "setup.exe" in the "Volume" folder. Go through the installer wizard and after installing you should be able to search for a tool called "sim7000 qdl v1.XX only for update" when you go to the Windows search menu (on Windows 10 simply type "sim7000" and you should see it appear; pin to Start if needed for convenience). Also, in the QDL tool folder you should see a user guide document. Follow the instructions in that document and you should be good to go!
+
+NOTE: If you get the following prompt in the background after running the QDL tool, don't worry about it, the application should still work fine:
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/QDL%20Tool%20Windows%20Compatibility%20Prompt.PNG]]
