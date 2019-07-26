@@ -23,7 +23,7 @@ For those of you updating the SIM7000E module, it may be worth checking out [thi
 
 - Next, run the "setup.exe" file in the QPST Tool folder then run the "QPST.X.X.XXX.msi" file and follow the installation procedures.
 
-- Now in the QDL tool folder, run "setup.exe" in the "Volume" folder. Go through the installation wizard and after installing you should be able to search for a tool called "sim7000 qdl v1.XX only for update" when you go to the Windows search menu (on Windows 10 simply type "sim7000" and you should see it appear; pin to Start if needed for convenience). Also, in the QDL tool folder you should see a user guide document. Follow the instructions in that document and you should be good to go!
+- Now in the QDL tool folder, run "setup.exe" in the "Volume" folder. Go through the installation wizard and after installing you should see a shortcut appear on your Desktop called "sim7000 qdl v1.XX only for update" and you should also be able to find it in the Windows Start menu (on Windows 10 simply type "sim7000" and you should see it appear). Also, in the QDL tool folder you should see a user guide document. Follow the instructions in that document and you should be good to go!
 
 NOTE: If you get the following prompt in the background after running the QDL tool, don't worry about it, the application should still work fine:
 
