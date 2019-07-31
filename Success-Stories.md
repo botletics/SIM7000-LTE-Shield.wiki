@@ -12,7 +12,7 @@ In an attempt to provide more detailed info, if you would like to contribute, pl
 Your feedback is greatly appreciated!
 
 ## SIM7000A Version
-- United States: Works all over the United States with the Hologram SIM card on both Verizon and AT&T LTE CAT-M1 networks
+- United States: Works all over the United States with the Hologram SIM card on both Verizon and AT&T LTE CAT-M1 networks. Also works with the [AT&T Trio SIM card](https://marketplace.att.com/products/trio-sim-trial) as well as the Freedom Pop and Straight Talk SIM cards (see [this person who tested them](https://thealaskalinuxuser.wordpress.com/2019/05/16/testing-other-sim-cards-with-the-arduino-lte-shield-from-botletics/)).
 - Canada: Works on Telus and Bell's LTE CAT-M networks using their CAT-M SIM cards
 - I can't wait to test it on the T-Mobile NB-IoT network which should be launching soon!
 
