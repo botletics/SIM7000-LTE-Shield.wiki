@@ -1,5 +1,4 @@
-For those of you who would like to know where the shield is tested to work, check this out! If you get it working, please email me at botletics 'at' gmail.com, especially if you got it working in a different location than those in this list!
-
+For those of you who would like to know where the shield is tested to work, check this out! If you get it working, please email me at botletics 'at' gmail.com, especially if you got it working in a different location than those in this list! Also, if you would like to share a project you've done using this shield, please do share to be included in the running list of projects!
 
 In an attempt to provide more detailed info, if you would like to contribute, please copy/paste, fill out, and email the following form to me so I can add it here:
 
@@ -59,3 +58,7 @@ This version should work in any place where the SIM7000A/C/E versions operate, b
 - China:
 - Mexico:
 - Norway:
+
+## Projects using Botletics SIM7000 Shield
+- "Bone Phone" by AlaskaLinuxUser ([learn more](https://thealaskalinuxuser.wordpress.com/?s=lte))
+- Raspberry Pi with SIM7000 ([see demo video in Spanish](https://www.youtube.com/watch?v=n6UZFMUlyvQ))
