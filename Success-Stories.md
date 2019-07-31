@@ -28,24 +28,9 @@ Your feedback is greatly appreciated!
 Telekom with cheaper prices but no LTE support)
 - Belgium: Works on the NB-IoT network with the orange.allthingstalk SIM card
 - Switzerland: Confirmed to work with "[m2m for business SIM card](https://www.swisscom.ch/de/business/enterprise/angebot/iot.html) (available only on request)" with APN "swisscom-test.m2m.ch". Connected networks: "Swisscom LTE CAT-M1 network" and "Swisscom NB-IoT network" (B20)
-- Singapore: 
-- Finland: 
-- Denmark: 
-- Hungary:
-- Bolivia: 
-- United Kingdom: 
-- New Zealand: 
-- France: 
 
 ## SIM7000C Version
 - Singapore: Works on LTE CAT-M1 with Telco SIM card
-- China: 
-- Hong Kong: 
-- Japan: 
-- Australia: 
-- South Africa: 
-- South Korea: 
-- India: 
 
 ## SIM7000G Version
 This version should work in any place where the SIM7000A/C/E versions operate, but let's document it anyway!
@@ -53,11 +38,6 @@ This version should work in any place where the SIM7000A/C/E versions operate, b
 - United States: Works great on either Verizon or AT&T LTE CAT-M1 networks, just like SIM7000A. Also can connect to GSM!
 - Canada: Works on the Rogers LTE-M network in Vancouver with the Hologram SIM card. 2G also works.
 - Australia: Works great on Telstra network
-- Malaysia:
-- Bolivia:
-- China:
-- Mexico:
-- Norway:
 
 ## 3rd-Party Projects using Botletics SIM7000 Shield
 - "Bone Phone" by AlaskaLinuxUser ([learn more](https://thealaskalinuxuser.wordpress.com/?s=lte))
