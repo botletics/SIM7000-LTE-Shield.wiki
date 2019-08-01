@@ -58,6 +58,8 @@ A: If you simply cannot connect to the network and it always says not connected 
 A: This particular problem was reported by a user of the SIM7000E running firmware version 1351B03SIM7000E and was fixed by updating the firmware version to 1351B05V01SIM7000E.
 
 ## Getting Help
+UPDATE (8/1/19): Please use the [Botletics community forum](https://community.botletics.com/) for questions!
+
 In order to get the most efficient support, if you can't solve your problem after reading the FAQ above or by reading [this page of the wiki](https://github.com/botletics/SIM7000-LTE-Shield/wiki/Connecting-to-Network), please copy/paste and fill out the info below and include this in your [request for support](https://www.botletics.com/contact/):
 
 **Problem Description:** Not turning on, not connecting to network, not able to establish serial communication with the shield, power cycling, etc. (please be descriptive)
