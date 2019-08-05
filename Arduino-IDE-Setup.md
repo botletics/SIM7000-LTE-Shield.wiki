@@ -11,7 +11,7 @@ If you plan on using an ESP32 with the Arduino IDE, please see [this Github page
 
 ## Installing Libraries
 ### Cellular Library
-To download the Arduino library go to [the releases page](https://github.com/botletics/SIM7000-LTE-Shield/releases) and download the zip file. Extract it to your Arduino IDE library location, which by default is C:\Users\YOUR_USERNAME\Documents\Arduino\libraries. **If you had previously installed the [Adafruit FONA library](https://github.com/adafruit/Adafruit_FONA) or variants of it, please save a copy of it elsewhere and delete it first** so that they don't conflict. Note that although the name of the library folder is "Botletics_SIMCom_Library_v1.x.x" the library itself will be "Adafruit_FONA" because this is an updated version of the Adafruit FONA library.
+To download the Arduino library go to [the releases page](https://github.com/botletics/SIM7000-LTE-Shield/releases) and download the zip file of the latest release. Extract it to your Arduino IDE library location, which by default is C:\Users\YOUR_USERNAME\Documents\Arduino\libraries. **If you had previously installed the [Adafruit FONA library](https://github.com/adafruit/Adafruit_FONA) or variants of it, please save a copy of it elsewhere and delete it first** so that they don't conflict. Note that although the name of the library folder is "Botletics_SIMCom_Library_v1.x.x" the library itself will be "Adafruit_FONA" because this is an updated version of the Adafruit FONA library.
 
 Alternatively, if you want to download the entire repo (including things like media, schematics, etc.) you can go to the [main page](https://github.com/botletics/NB-IoT-Shield) of this Github repo and on the right hand side click "Clone or download" and "Download ZIP"
 
