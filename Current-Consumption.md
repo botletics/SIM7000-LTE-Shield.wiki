@@ -73,6 +73,7 @@ For example, if we are in sleep mode and want a cycle length of 40.96s on LTE CA
 
 ### Power Saving Mode (PSM)
 This mode allegedly draws only 9uA while remaining registered to the network and able to receive text messages as well, but this has yet to be successfully tested. The following procedure is supposedly what makes it enter PSM mode:
+* Run AT+CSCLK=1 to enable slow clock
 * Run AT+CPSMS=1 to enable PSM
 * Restart module
 
