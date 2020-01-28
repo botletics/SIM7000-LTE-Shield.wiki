@@ -23,7 +23,7 @@ By default the logic voltage is set to 5V but if you have, say, a 3.3V microcont
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/Logic%20Voltage%20Selection%20Jumper.PNG]]
 
-However, it should be noted that supplying your own logic voltage will also switch the temperature sensor to that new logic voltage, but since the temperature sensor operates from 2.7-5.5V you won't be able to use the temperature sensor if the voltage is too low. However, you can still communicate with the SIM7000 down to 1.8V as long as it has an adequate power supply on the 5V pin (see previous section).
+However, it should be noted that supplying your own logic voltage will also switch the temperature sensor to that new logic voltage, but since the temperature sensor operates from 2.7-5.5V you won't be able to use the temperature sensor if the voltage is too low. However, you can still communicate with the SIM7000 down to 1.8V as long as it has an adequate power supply from a LiPo battery (see previous section).
 
 ### External Host Board Wiring
 If you're wiring up the shield to an external microcontroller board, then you can use a quick and dirty trick to avoid having to set the solder jumper above. All you have to do is make the following key connections (MCU --> Shield):
