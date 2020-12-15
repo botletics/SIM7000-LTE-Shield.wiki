@@ -68,7 +68,7 @@ Some notes:
 - [fona.TCPsend()](#fonatcpsend)
 - [fona.TCPavailable()](#fonatcpavailable)
 - [fona.TCPread()](#fonatcpread)
-- [fona.MQTTconnect()](#fonamqqtconnect)
+- [fona.MQTTconnect()](#fonamqttconnect)
 - [fona.MQTTdisconnect()](#fonamqttdisconnect)
 - [fona.MQTTpublish()](#fonamqttpublish)
 - [fona.MQTTsubscribe()](#fonamqttsubscribe)
