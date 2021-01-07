@@ -1529,7 +1529,7 @@ fona.TCPclose(); // Close TCP connection
 ---
 ## fona.addRootCA()
 ### Description
-Add a root CA certificate for SSL to be used in TCP commands. To use it, set "#define SSL_FONA 1" in Adafruit_FONA.h
+Add a root CA certificate for SSL to be used in TCP commands. To use it, set `#define SSL_FONA 1` in Adafruit_FONA.h
 ### Syntax
 fona.addRootCA(root_cert)
 ### Parameters
