@@ -653,7 +653,7 @@ Power on the modem by pulsing the PWRKEY pin LOW for a certain duration (depende
 ### Syntax
 fona.powerOn(FONA_PWRKEY)
 ### Parameters
-**FONA_PWRKEY**: uint8_t PWRKEY pin number
+- **FONA_PWRKEY**: uint8_t PWRKEY pin number
 ### Returns
 Nothing
 ### Example
