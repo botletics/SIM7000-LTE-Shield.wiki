@@ -26,6 +26,7 @@ Some notes:
 - [fona.readRTC()](#fonareadrtc)
 - [fona.enableNTPTimeSync()](#fonaenablentptimesync)
 - [fona.getTime()](#fonagettime)
+- [fona.powerOn()](#fonapoweron)
 - [fona.powerDown()](#fonapowerdown)
 - [fona.getADCVoltage()](#fonagetadcvoltage)
 - [fona.getBattPercent()](#fonagetbattpercent)
@@ -644,6 +645,21 @@ char buffer[23];
 
 fona.getTime(buffer, 23); // Make sure replybuffer is at least 23 bytes!
 Serial.print(F("Time = ")); Serial.println(buffer);
+```
+---
+## fona.powerOn()
+### Description
+Power on the modem by pulsing the PWRKEY pin LOW for a certain duration (dependent on the module). Initializes the PWRKEY pin as a digital OUTPUT.
+### Syntax
+fona.powerOn(FONA_PWRKEY)
+### Parameters
+**FONA_PWRKEY**: uint8_t PWRKEY pin number
+### Returns
+Nothing
+### Example
+```
+const uint8_t FONA_PWRKEY = 6; // for botletics SIM7000 shield
+fona.powerOn(FONA_PWRKEY); // Power on the module
 ```
 ---
 ## fona.powerDown()
