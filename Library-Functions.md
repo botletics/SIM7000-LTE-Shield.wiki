@@ -1529,7 +1529,7 @@ fona.TCPclose(); // Close TCP connection
 ---
 ## fona.addRootCA()
 ### Description
-Add a root CA certificate for SSL to be used in TCP commands.
+Add a root CA certificate for SSL to be used in TCP commands. To use it, set "#define SSL_FONA 1" in Adafruit_FONA.h
 ### Syntax
 fona.addRootCA(root_cert)
 ### Parameters
@@ -1539,21 +1539,29 @@ True if the root CA was added successfully
 False otherwise
 ### Example
 ```
-fona.enableGPRS(true); // Enable data first
-if (! fona.TCPconnect("xxx.xxx.x.x", 80)) Serial.println(F("Failed to connect!")); // Connect to server via TCP
+const char* root_ca= \
+"-----BEGIN CERTIFICATE-----\n" \
+"MIICiTCCAg+gAwIBAgIQH0evqmIAcFBUTAGem2OZKjAKBggqhkjOPQQDAzCBhTEL\n" \
+"MAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UE\n" \
+"BxMHU2FsZm9yZDEaMBgGA1UEChMRQ09NT0RPIENBIExpbWl0ZWQxKzApBgNVBAMT\n" \
+"IkNPTU9ETyBFQ0MgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkwHhcNMDgwMzA2MDAw\n" \
+"MDAwWhcNMzgwMTE4MjM1OTU5WjCBhTELMAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdy\n" \
+"ZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UEBxMHU2FsZm9yZDEaMBgGA1UEChMRQ09N\n" \
+"T0RPIENBIExpbWl0ZWQxKzApBgNVBAMTIkNPTU9ETyBFQ0MgQ2VydGlmaWNhdGlv\n" \
+"biBBdXRob3JpdHkwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAQDR3svdcmCFYX7deSR\n" \
+"FtSrYpn1PlILBs5BAH+X4QokPB0BBO490o0JlwzgdeT6+3eKKvUDYEs2ixYjFq0J\n" \
+"cfRK9ChQtP6IHG4/bC8vCVlbpVsLM5niwz2J+Wos77LTBumjQjBAMB0GA1UdDgQW\n" \
+"BBR1cacZSBm8nZ3qQUfflMRId5nTeTAOBgNVHQ8BAf8EBAMCAQYwDwYDVR0TAQH/\n" \
+"BAUwAwEB/zAKBggqhkjOPQQDAwNoADBlAjEA7wNbeqy3eApyt4jf/7VGFAkK+qDm\n" \
+"fQjGGoe9GKhzvSbKYAydzpmfz1wPMOG+FDHqAjAU9JM8SaczepBGR7NjfRObTrdv\n" \
+"GDeAU/7dIOA1mjbRxwG55tzd8/8dLDoWV9mSOdY=\n" \
+"-----END CERTIFICATE-----\n";
 
-// Now let's read data
-char replybuffer[255];
-uint16_t bytesRead = fona.TCPread(replybuffer, 250);
-
-if (bytesRead == 0) {
-  Serial.println(F("Failed to read / nothing available!"));
-}
-else {
-  Serial.print(F("Read ")); Serial.print(bytesRead); Serial.print(F(" bytes!"));
-}
-
-fona.TCPclose(); // Close TCP connection
+fona.addRootCA(root_ca);
+fona.TCPconnect("blah.io", 8883); // Connect with SSL
+fona.TCPsend("test", 5);
+fona.TCPclose();
+// etc...
 ```
 ---
 ## fona.MQTTconnect()
