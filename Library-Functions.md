@@ -68,6 +68,7 @@ Some notes:
 - [fona.TCPsend()](#fonatcpsend)
 - [fona.TCPavailable()](#fonatcpavailable)
 - [fona.TCPread()](#fonatcpread)
+- [fona.addRootCA()](#fonaaddrootca)
 - [fona.MQTTconnect()](#fonamqttconnect)
 - [fona.MQTTdisconnect()](#fonamqttdisconnect)
 - [fona.MQTTpublish()](#fonamqttpublish)
@@ -1507,6 +1508,35 @@ fona.TCPread(buffer, len)
 - **len**: max length to read into the buffer
 ### Returns
 uint16_t number of bytes read
+### Example
+```
+fona.enableGPRS(true); // Enable data first
+if (! fona.TCPconnect("xxx.xxx.x.x", 80)) Serial.println(F("Failed to connect!")); // Connect to server via TCP
+
+// Now let's read data
+char replybuffer[255];
+uint16_t bytesRead = fona.TCPread(replybuffer, 250);
+
+if (bytesRead == 0) {
+  Serial.println(F("Failed to read / nothing available!"));
+}
+else {
+  Serial.print(F("Read ")); Serial.print(bytesRead); Serial.print(F(" bytes!"));
+}
+
+fona.TCPclose(); // Close TCP connection
+```
+---
+## fona.addRootCA()
+### Description
+Add a root CA certificate for SSL to be used in TCP commands.
+### Syntax
+fona.addRootCA(root_cert)
+### Parameters
+- **root_cert**: char array of the root CA certificate
+### Returns
+True if the root CA was added successfully
+False otherwise
 ### Example
 ```
 fona.enableGPRS(true); // Enable data first
