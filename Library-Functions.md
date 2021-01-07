@@ -1535,8 +1535,8 @@ fona.addRootCA(root_cert)
 ### Parameters
 - **root_cert**: char array of the root CA certificate
 ### Returns
-True if the root CA was added successfully
-False otherwise
+- True if the root CA was added successfully
+- False otherwise
 ### Example
 ```
 const char* root_ca= \
