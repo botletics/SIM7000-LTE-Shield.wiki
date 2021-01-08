@@ -1545,7 +1545,7 @@ fona.TCPclose(); // Close TCP connection
 ---
 ## fona.addRootCA()
 ### Description
-Add a root CA certificate for SSL to be used in TCP commands. To use it, set `#define SSL_FONA 1` in Adafruit_FONA.h. In Chrome, you can find a site's root CA by clicking on the padlock next to the URL -> Certificate -> Details -> Copy to File -> Base-64 encoded
+Add a root CA certificate for SSL to be used in TCP commands. To use it, set `#define SSL_FONA 1` in Adafruit_FONA.h. In Chrome, you can find a site's root CA by clicking on the padlock next to the URL / Certificate / Details / Copy to File / Base-64 encoded
 ### Syntax
 fona.addRootCA(root_cert)
 ### Parameters
@@ -1590,7 +1590,7 @@ const char root_ca = \
 "-----END CERTIFICATE-----\n";
 
 fona.addRootCA(root_ca);
-fona.TCPconnect("blah.io", 8883); // Connect with SSL
+fona.TCPconnect("dweet.io", 8883); // Connect with SSL
 fona.TCPsend("test", 5);
 fona.TCPclose();
 // etc...
