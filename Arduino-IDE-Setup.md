@@ -7,7 +7,9 @@ If you're going to use an ESP8266 copy and paste the following URL into File -> 
 Then you can go into Tools -> Board -> Boards Manager and search for "esp8266 by ESP8266 Community" and install the package.
 
 ## ESP32 Arduino Setup
-If you plan on using an ESP32 with the Arduino IDE, please see [this Github page](https://github.com/espressif/arduino-esp32) which has instructions on how to install the ESP32 Arduino package on Windows or Mac.
+If you plan on using an ESP32 with the Arduino IDE, please see copy and paste the following URL into File -> Preferences -> Additional Board Manager URLs: https://dl.espressif.com/dl/package_esp32_index.json
+
+Then you can go into Tools -> Board -> Boards Manager and search for "esp32 by Espressif Systems" and install the package.
 
 ## Installing Libraries
 ### Cellular Library
