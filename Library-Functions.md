@@ -2258,9 +2258,9 @@ Perform HTTP GET request.
 
 Note: This is only for the LTE class and will not work on 2G or 3G modules.
 ### Syntax
-fona.HTTP_GET(URL)
+fona.HTTP_GET(URI)
 ### Parameters
-- **URL**: string with the request server domain
+- **URI**: query string with name/value pairs
 ### Returns
 - True if the GET request was successful
 - False otherwise
@@ -2276,8 +2276,9 @@ Perform HTTP POST request.
 
 Note: This is only for the LTE class and will not work on 2G or 3G modules.
 ### Syntax
-fona.HTTP_POST(body, bodylen)
+fona.HTTP_POST(URI, body, bodylen)
 ### Parameters
+- **URI**: string with the URI
 - **body**: string with the JSON body
 - **bodylen**: length of the JSON body in bytes
 ### Returns
@@ -2285,10 +2286,10 @@ fona.HTTP_POST(body, bodylen)
 - False otherwise
 ### Example
 ```
-fona.HTTP_connect("http://dweet.io/dweet/for/{device_ID}"); // Connect to server
+fona.HTTP_connect("http://dweet.io"); // Connect to server
 fona.HTTP_addHeader("Content-Type", "application/json", 16); // Add header if needed
 char body[100] = "{\"temp\":21.3,\"humidity\":56.7}"; // Format JSON body
-fona.HTTP_POST(body, strlen(body)); // HTTP POST
+fona.HTTP_POST("/dweet/for/{device_ID}", body, strlen(body)); // HTTP POST
 ```
 ---
 ## fona.setPWM()
