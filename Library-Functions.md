@@ -105,6 +105,11 @@ Some notes:
 - [fona.HTTP_POST_end()](#fonahttp_post_end)
 - [fona.setUserAgent()](#fonasetuseragent)
 - [fona.setHTTPSRedirect()](#fonasethttpsredirect)
+- [fona.HTTP_connect()](#fonahttp_connect)
+- [fona.HTTP_addHeader()](#fonahttp_addHeader)
+- [fona.HTTP_addPara()](#fonahttp_addPara)
+- [fona.HTTP_GET()](#fonahttp_get)
+- [fona.HTTP_POST()](#fonahttp_post)
 - [fona.setPWM()](#fonasetpwm)
 - [fona.callPhone()](#fonacallphone)
 - [fona.getCallStatus()](#fonagetcallstatus)
@@ -2185,6 +2190,66 @@ fona.setHTTPSRedirect(onoff)
 ### Example
 ```
 fona.setHTTPSRedirect(true); // Enable redirects
+```
+---
+## fona.HTTP_connect()
+### Description
+Connects to a server via HTTP
+
+Note: This is only for the LTE class and will not work on 2G or 3G modules. By default, sets max body length to 1024 bytes and max header length to 350 bytes
+### Syntax
+fona.HTTP_connect(server)
+### Parameters
+- **server**: char array containing the server IP address or URL. Ex: "http://dweet.io" or "http://httpbin.org"
+### Returns
+- True if connected to server successfully
+- False otherwise
+### Example
+```
+fona.HTTP_connect("http://httpbin.org");
+```
+---
+## fona.HTTP_addHeader()
+### Description
+Add HTTP header.
+
+Note: This is only for the LTE class and will not work on 2G or 3G modules.
+### Syntax
+fona.HTTP_addHeader(type, value, maxlen)
+### Parameters
+- **type**: string with the HTTP header. Ex: "User-Agent", "Connection", etc.
+- **value**: string with the value corresponding to the header
+- **maxlen**: max length of the tag or the value in bytes, whiever is larger
+### Returns
+- True if the AT command ran successfully
+- False otherwise
+### Example
+```
+fona.HTTP_addHeader("User-Agent", "SIM7070", 7);
+fona.HTTP_addHeader("Cache-control", "no-cache", 8);
+fona.HTTP_addHeader("Connection", "keep-alive", 10);
+fona.HTTP_addHeader("Accept", "*\"*", 3);
+```
+---
+## fona.HTTP_addPara()
+### Description
+Add HTTP parameter.
+
+Note: This is only for the LTE class and will not work on 2G or 3G modules.
+### Syntax
+fona.HTTP_addPara(key, value, maxlen)
+### Parameters
+- **key**: string with the HTTP parameter
+- **value**: string with the value corresponding to the header
+- **maxlen**: max length of the key or the value in bytes, whiever is larger
+### Returns
+- True if the AT command ran successfully
+- False otherwise
+### Example
+```
+// Add JSON body parameters for HTTP POST
+fona.HTTP_addPara("temperature", "21.8", 12);
+fona.HTTP_addPara("humidity", "57.5", 9);
 ```
 ---
 ## fona.setPWM()
