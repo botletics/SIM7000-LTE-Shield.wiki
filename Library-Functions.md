@@ -428,8 +428,8 @@ fona.wirelessConnStatus()
 ### Parameters
 None
 ### Returns
-- True if the device is connected (AT command responds with "+CNACT: 1")
-- False if the command errors or times out, or if device is not connected ("+CNACT: 0")
+- True if the device is connected
+- False if the command errors or times out, or if device is not connected
 ### Example
 ```
 bool isConnected = fona.wirelessConnStatus();
