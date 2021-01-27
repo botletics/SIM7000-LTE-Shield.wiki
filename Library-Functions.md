@@ -2240,7 +2240,7 @@ Note: This is only for the LTE class and will not work on 2G or 3G modules.
 fona.HTTP_addPara(key, value, maxlen)
 ### Parameters
 - **key**: string with the HTTP parameter
-- **value**: string with the value corresponding to the header
+- **value**: string with the value corresponding to the parameter
 - **maxlen**: max length of the key or the value in bytes, whiever is larger
 ### Returns
 - True if the AT command ran successfully
@@ -2250,6 +2250,45 @@ fona.HTTP_addPara(key, value, maxlen)
 // Add JSON body parameters for HTTP POST
 fona.HTTP_addPara("temperature", "21.8", 12);
 fona.HTTP_addPara("humidity", "57.5", 9);
+```
+---
+## fona.HTTP_GET()
+### Description
+Perform HTTP GET request.
+
+Note: This is only for the LTE class and will not work on 2G or 3G modules.
+### Syntax
+fona.HTTP_GET(URL)
+### Parameters
+- **URL**: string with the request server domain
+### Returns
+- True if the GET request was successful
+- False otherwise
+### Example
+```
+fona.HTTP_connect("http://dweet.io");
+fona.HTTP_GET("/dweet/for/{device_ID}?temperature=21.3&humidity=56.7");
+```
+---
+## fona.HTTP_POST()
+### Description
+Perform HTTP POST request.
+
+Note: This is only for the LTE class and will not work on 2G or 3G modules.
+### Syntax
+fona.HTTP_POST(body, bodylen)
+### Parameters
+- **body**: string with the JSON body
+- **bodylen**: length of the JSON body in bytes
+### Returns
+- True if the POST request was successful
+- False otherwise
+### Example
+```
+fona.HTTP_connect("http://dweet.io/dweet/for/{device_ID}"); // Connect to server
+fona.HTTP_addHeader("Content-Type", "application/json", 16); // Add header if needed
+char body[100] = "{\"temp\":21.3,\"humidity\":56.7}"; // Format JSON body
+fona.HTTP_POST(body, strlen(body)); // HTTP POST
 ```
 ---
 ## fona.setPWM()
