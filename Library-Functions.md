@@ -2248,8 +2248,8 @@ fona.HTTP_addPara(key, value, maxlen)
 ### Example
 ```
 // Add JSON body parameters for HTTP POST
-fona.HTTP_addPara("temperature", "21.8", 12);
-fona.HTTP_addPara("humidity", "57.5", 9);
+fona.HTTP_addPara("temperature", "21.8", 11);
+fona.HTTP_addPara("humidity", "57.5", 8);
 ```
 ---
 ## fona.HTTP_GET()
