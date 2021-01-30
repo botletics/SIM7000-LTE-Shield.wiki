@@ -12,7 +12,7 @@ In an attempt to provide more detailed info, if you would like to contribute, pl
 Your feedback is greatly appreciated!
 
 ## SIM7000A Version
-- United States: Works all over the United States with the Hologram SIM card on the AT&T LTE CAT-M1 network. Also works with the [AT&T Trio SIM card](https://marketplace.att.com/products/trio-sim-trial) as well as the Freedom Pop and Straight Talk SIM cards (see [this person who tested them](https://thealaskalinuxuser.wordpress.com/2019/05/16/testing-other-sim-cards-with-the-arduino-lte-shield-from-botletics/)) and the [Thingsmobile SIM card](https://www.thingsmobile.com/business). Note: As of July 2020, it seems that AT&T created two IoT plans: [North America plan](https://marketplace.att.com/products/att-iot-dataplans-lte-north-america) and [international plan](https://marketplace.att.com/products/att-iot-dataplans-lte-international). Prior to February 2020 connection using the Hologram SIM on the Verizon LTE CAT-M network also worked, but since then they stopped allowing the devices onto their network.
+- United States: Works all over the United States with the Hologram SIM card on the AT&T and T-Mobile LTE CAT-M1 network. Also works with the [AT&T Trio SIM card](https://marketplace.att.com/products/trio-sim-trial) as well as the Freedom Pop and Straight Talk SIM cards (see [this person who tested them](https://thealaskalinuxuser.wordpress.com/2019/05/16/testing-other-sim-cards-with-the-arduino-lte-shield-from-botletics/)) and the [Thingsmobile SIM card](https://www.thingsmobile.com/business). Note: As of July 2020, it seems that AT&T created two IoT plans: [North America plan](https://marketplace.att.com/products/att-iot-dataplans-lte-north-america) and [international plan](https://marketplace.att.com/products/att-iot-dataplans-lte-international). Prior to February 2020 connection using the Hologram SIM on the Verizon LTE CAT-M network also worked, but since then they stopped allowing the devices onto their network.
 - Canada: Works on Telus and Bell's LTE CAT-M networks using their CAT-M SIM cards
 - I can't wait to test it on the T-Mobile NB-IoT network which should be launching soon!
 
@@ -35,7 +35,7 @@ Telekom with cheaper prices but no LTE support)
 ## SIM7000G Version
 This version should work in any place where the SIM7000A/C/E versions operate, but let's document it anyway!
 
-- United States: Works great on either Verizon or AT&T LTE CAT-M1 networks, just like SIM7000A. Also can connect to GSM!
+- United States: Works great on AT&T and T-Mobile LTE CAT-M1 networks, just like SIM7000A. Also can connect to GSM!
 - Canada: Works on the Rogers LTE-M network in Vancouver with the Hologram SIM card. 2G also works.
 - Australia: Works great on Telstra network
 
