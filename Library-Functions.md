@@ -1387,7 +1387,7 @@ uint16_t year;
 uint8_t month, day, hour, minute;
 
 // Use the top line if you want to parse UTC time data as well, the line below it if you don't care
-// if (fona.getGPS(&latitude, &longitude, &speed_kph, &heading, &altitude, &year, &month, &day, &hour, &minute, &second)) {
+// if (! fona.getGPS(&latitude, &longitude, &speed_kph, &heading, &altitude, &year, &month, &day, &hour, &minute, &second)) {
 if (! fona.getGPS(&latitude, &longitude, &speed_kph, &heading, &altitude)) { // Use this line instead if you don't want UTC time
   Serial.println(F("Error!"));
 }
