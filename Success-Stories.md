@@ -1,3 +1,5 @@
+**NOTE:** Prior to Feb 2020, connection with the SIM7000 using the Hologram SIM on the Verizon LTE CAT-M network in the US worked, but since then Verizon has stopped allowing devices that are not officially Verizon-certified onto their network.
+
 For those of you who would like to know where the shield is tested to work, check this out! If you get it working and would like to share, please create a post on the [Botletics community forum](https://community.botletics.com/), and I can add it to the list! Also, if you would like to share a project you've done using this shield, please do share to be included in the running list of projects!
 
 In an attempt to provide more detailed info, if you would like to contribute, please copy/paste, fill out, and email the following form to me so I can add it here:
