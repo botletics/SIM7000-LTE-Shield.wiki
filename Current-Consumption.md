@@ -46,6 +46,7 @@ Below are the measured values while connected to the AT&T LTE CAT-M1 network (LT
 In this mode the module is still registered to the network and can receive text messages but significantly reduces power consumption. The module can enter sleep mode by the following steps:
 * Run AT+CSCLK=1 (it won't sleep if set to 0)
 * Disconnect USB (won't sleep with USB connected)
+* Make sure DTR pin is pulled up
 
 After disconnecting the USB connection the module should now draw about 1.5mA with the NET LED disabled (via AT+CNETLIGHT=0). There is no need to restart the module for this to take effect. However, the current consumption spikes to about 12mA every few seconds in this mode (see the e-DRX mode below, this frequency can be set).
 
