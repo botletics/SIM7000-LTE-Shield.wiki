@@ -1,5 +1,7 @@
 **NOTE:** You will need a LiPo battery (preferably 1000mAH or greater capacity) in order to successfully complete the firmware update! If you somehow mess up and something goes wrong (like it shows SIM7000A instead of SIM7000E), follow [these instructions](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/SIM7000%20Documentation/Firmware%20Updater%20Tool/How%20to%20Update%20SIM7000%20FW%20version%20with%20QPST.pdf) to restore it.
 
+If the update hangs on the message "Waiting to switch to download mode", see [this solution](https://github.com/botletics/SIM7000-LTE-Shield/issues/178#issuecomment-1151474087)
+
 ## Check Current Firmware Version
 - To check the current firmware version send the command "AT+CGMR" either via micro USB on the AT command port or via the AT command test example sketch. It should reply with the version number. For example, it might respond with "Revision:1351B01SIM7000A". The version number you are mostly interested about is "B01".
 
@@ -24,5 +26,3 @@
 NOTE: If you get the following prompt in the background after running the QDL tool, don't worry about it, the application should still work fine:
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/QDL%20Tool%20Windows%20Compatibility%20Prompt.PNG]]
-
-If the update hangs on the message "Waiting to switch to download mode", see [this solution](https://github.com/botletics/SIM7000-LTE-Shield/issues/178#issuecomment-1151474087)
