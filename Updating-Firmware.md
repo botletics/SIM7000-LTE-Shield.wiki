@@ -24,3 +24,5 @@
 NOTE: If you get the following prompt in the background after running the QDL tool, don't worry about it, the application should still work fine:
 
 [[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/QDL%20Tool%20Windows%20Compatibility%20Prompt.PNG]]
+
+If the update hangs on the message "Waiting to switch to download mode", see [this solution](https://github.com/botletics/SIM7000-LTE-Shield/issues/178#issuecomment-1151474087)
