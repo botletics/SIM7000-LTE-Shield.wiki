@@ -51,7 +51,7 @@ Since the module initialization code starts at 115200 baud rate and switches the
 
 - To test if you can actually do something with your module, enter "w". It will prompt you to enter the URL of the webpage you want to read, and copy/paste the example URL "**dweet.io/get/latest/dweet/for/sim7000test123**" and press enter. Shortly thereafter it should give you the message "**{"this":"failed","with":404,"because":"we couldn't find this"}**"
 
-- Now let's test sending dummy data to [dweet.io](http://dweet.io/), a free cloud API by entering "2" in the serial monitor. You should see it run through some AT commands and get a "200" status code while the AT commands run smoothly. If you get a 601 code please check if you actually initialized the 4G connection with the command "G", and if you get 404 make sure your URL is correct!
+- Now let's test sending dummy data to [dweet.io](http://dweet.io/), a free cloud API by entering "2" in the serial monitor. You should see it run through some AT commands and get a "200" status code while the AT commands run smoothly. If you get a 601 code please check if you actually initialized the 4G connection with the command "G", and if you get 404 make sure your URL is correct! If you want to use SSL, open the "Adafruit_FONA.h" library file and set "SSL_FONA" to 1, then change the URL in the Arduino sketch to "https://"
 
 [[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Send%20to%20Dweet.JPG]]
 
