@@ -12,6 +12,9 @@ If you plan on using an ESP32 with the Arduino IDE, simply copy and paste the fo
 Then you can go into Tools -> Board -> Boards Manager and search for "esp32 by Espressif Systems" and install the package.
 
 ## Installing Libraries
+
+**NOTE**: On 11/2/22 the entire library moved from this repo to [a new repo](https://github.com/botletics/Botletics-SIM7000) under a different name ("Botletics-SIM7000") to comply with Arduino Library Manager specs and remove dependency from the Adafruit_FONA library so that they don't conflict if both installed. You can now install the Botltics-SIM7000 library via the Library Manager.
+
 ### Cellular Library
 To download the Arduino library go to [the releases page](https://github.com/botletics/SIM7000-LTE-Shield/releases) and download the zip file of the latest release. Extract it to your Arduino IDE library location, which by default is C:\Users\YOUR_USERNAME\Documents\Arduino\libraries. **If you had previously installed the [Adafruit FONA library](https://github.com/adafruit/Adafruit_FONA) or variants of it, please save a copy of it elsewhere and delete it first** so that they don't conflict. Note that although the name of the library folder is "Botletics_SIMCom_Library_v1.x.x" the library itself will be "Adafruit_FONA" because this is an updated version of the Adafruit FONA library.
 
