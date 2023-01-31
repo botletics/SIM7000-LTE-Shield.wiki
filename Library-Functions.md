@@ -1,132 +1,131 @@
 Here I'll attempt to concisely describe all available Arduino functions provided by the library, categorized by function.
 
 Some notes:
-- The reason everything is still named "FONA" is because this library is based on [Adafruit's FONA library](https://github.com/adafruit/Adafruit_FONA) and it makes everything easier for users of Adafruit's library to transition to this one without any issues.
-- All the functions below can be modified in the Adafruit_FONA.cpp and Adafruit_FONA.h library files. The example snippets of code below may or may not be fully functional to be directly compiled and are only for reference. Relevant parts of code may need to be included and should be inferred from the example and comments provided.
+- All the functions below can be modified in the BotleticsSIM7000.cpp and BotleticsSIM7000.h library files. The example snippets of code below may or may not be fully functional to be directly compiled and are only for reference. Relevant parts of code may need to be included and should be inferred from the example and comments provided.
 - A function is assumed to work across all supported SIMCom modules unless otherwise specified.
 
 # List of functions
-- [fona.begin()](#fonabegin)
-- [fona.setBaudrate()](#fonasetbaudrate)
+- [modem.begin()](#modembegin)
+- [modem.setBaudrate()](#modemsetbaudrate)
 - [Stream functions: available(), write(), read(), peek(), flush()](#stream-functions)
-- [fona.type()](#fonatype)
-- [fona.getIMEI()](#fonagetimei)
-- [fona.setFunctionality()](#fonasetfunctionality)
-- [fona.setNetworkSettings()](#fonasetnetworksettings)
-- [fona.setPreferredMode()](#fonasetpreferredmode)
-- [fona.setPreferredLTEMode()](#fonasetpreferredltemode)
-- [fona.openWirelessConnection()](#fonaopenwirelessconnection)
-- [fona.wirelessConnStatus()](#fonawirelessconnstatus)
-- [fona.setOperatingBand()](#fonasetoperatingband)
-- [fona.enableSleepMode()](#fonaenablesleepmode)
-- [fona.set_eDRX()](#fonaset_edrx)
-- [fona.enablePSM()](#fonaenablepsm)
-- [fona.setNetLED()](#fonasetnetled)
-- [fona.enableRTC()](#fonaenablertc)
-- [fona.readRTC()](#fonareadrtc)
-- [fona.enableNTPTimeSync()](#fonaenablentptimesync)
-- [fona.getTime()](#fonagettime)
-- [fona.powerOn()](#fonapoweron)
-- [fona.powerDown()](#fonapowerdown)
-- [fona.getADCVoltage()](#fonagetadcvoltage)
-- [fona.getBattPercent()](#fonagetbattpercent)
-- [fona.getBattVoltage()](#fonagetbattvoltage)
-- [fona.unlockSIM()](#fonaunlocksim)
-- [fona.getSIMCCID()](#fonagetsimccid)
-- [fona.getNetworkStatus()](#fonagetnetworkstatus)
-- [fona.getRSSI()](#fonagetrssi)
-- [fona.getNetworkInfo()](#fonagetnetworkinfo)
-- [fona.setSMSInterrupt()](#fonasetsmsinterrupt)
-- [fona.getSMSInterrupt()](#fonagetsmsinterrupt)
-- [fona.getNumSMS()](#fonagetnumsms)
-- [fona.readSMS()](#fonareadsms)
-- [fona.sendSMS()](#fonasendsms)
-- [fona.deleteSMS()](#fonadeletesms)
-- [fona.getSMSSender()](#fonagetsmssender)
-- [fona.sendUSSD()](#fonasendussd)
-- [fona.setAudio()](#fonasetaudio)
-- [fona.setVolume()](#fonasetvolume)
-- [fona.getVolume()](#fonagetvolume)
-- [fona.playToolkitTone()](#fonaplaytoolkittone)
-- [fona.setMicVolume()](#fonasetmicvolume)
-- [fona.playDTMF()](#fonaplaydtmf)
-- [fona.tuneFMradio()](#fonatunefmradio)
-- [fona.FMradio()](#fonafmradio)
-- [setFMVolume()](#fonasetfmvolume)
-- [fona.getFMVolume()](#fonagetfmvolume)
-- [fona.getFMSignalLevel()](#fonagetfmsignallevel)
-- [fona.enableGPRS()](#fonaenablegprs)
-- [fona.GPRSstate()](#fonagprsstate)
-- [fona.getGSMLoc()](#fonagetgsmloc)
-- [fona.postData()](#fonapostdata)
-- [fona.enableGPS()](#fonaenablegps)
-- [fona.GPSstatus()](#fonagpsstatus)
-- [fona.getGPS()](#fonagetgps)
-- [fona.enableGPSNMEA()](#fonaenablegpsnmea)
-- [fona.TCPconnect()](#fonatcpconnect)
-- [fona.TCPclose()](#fonatcpclose)
-- [fona.TCPconnected()](#fonatcpconnected)
-- [fona.TCPsend()](#fonatcpsend)
-- [fona.TCPavailable()](#fonatcpavailable)
-- [fona.TCPread()](#fonatcpread)
-- [fona.addRootCA()](#fonaaddrootca)
-- [fona.MQTTconnect()](#fonamqttconnect)
-- [fona.MQTTdisconnect()](#fonamqttdisconnect)
-- [fona.MQTTpublish()](#fonamqttpublish)
-- [fona.MQTTsubscribe()](#fonamqttsubscribe)
-- [fona.MQTTunsubscribe()](#fonamqttunsubscribe)
-- [fona.MQTTreceive()](#fonamqttreceive)
-- [fona.MQTT_setParameter()](#fonamqtt_setparameter)
-- [fona.MQTT_connect()](#fonamqtt_connect)
-- [fona.MQTT_connectionStatus()](#fonamqtt_connectionstatus)
-- [fona.MQTT_subscribe()](#fonamqtt_subscribe)
-- [fona.MQTT_unsubscribe()](#fonamqtt_unsubscribe)
-- [fona.MQTT_publish()](#fonamqtt_publish)
-- [fona.MQTT_dataFormatHex()](#fonamqtt_dataFormatHex)
-- [fona.FTP_Connect()](#fonaftp_connect)
-- [fona.FTP_Quit()](#fonaftp_quit)
-- [fona.FTP_Rename()](#fonaftp_rename)
-- [fona.FTP_Delete()](#fonaftp_delete)
-- [fona.FTP_MDTM()](#fonaftp_mdtm)
-- [fona.FTP_GET()](#fonaftp_get)
-- [fona.FTP_PUT()](#fonaftp_put)
-- [fona.HTTP_init()](#fonahttp_init)
-- [fona.HTTP_term()](#fonahttp_term)
-- [fona.HTTP_para_start()](#fonahttp_para_start)
-- [fona.HTTP_para_end()](#fonahttp_para_end)
-- [fona.HTTP_para()](#fonahttp_para)
-- [fona.HTTP_data()](#fonahttp_data)
-- [fona.HTTP_action()](#fonahttp_action)
-- [fona.HTTP_readall()](#fonahttp_readall)
-- [fona.HTTP_ssl()](#fonahttp_ssl)
-- [fona.HTTP_GET_start()](#fonahttp_get_start)
-- [fona.HTTP_GET_end()](#fonahttp_get_end)
-- [fona.HTTP_POST_start()](#fonahttp_post_start)
-- [fona.HTTP_POST_end()](#fonahttp_post_end)
-- [fona.setUserAgent()](#fonasetuseragent)
-- [fona.setHTTPSRedirect()](#fonasethttpsredirect)
-- [fona.HTTP_connect()](#fonahttp_connect)
-- [fona.HTTP_addHeader()](#fonahttp_addHeader)
-- [fona.HTTP_addPara()](#fonahttp_addPara)
-- [fona.HTTP_GET()](#fonahttp_get)
-- [fona.HTTP_POST()](#fonahttp_post)
-- [fona.setPWM()](#fonasetpwm)
-- [fona.callPhone()](#fonacallphone)
-- [fona.getCallStatus()](#fonagetcallstatus)
-- [fona.hangUp()](#fonahangup)
-- [fona.pickUp()](#fonapickup)
-- [fona.callerIdNotification()](#fonacalleridnotification)
-- [fona.incomingCallNumber()](#fonaincomingcallnumber)
-- [fona.expectReply()](#fonaexpectreply)
-- [fona.sendCheckReply()](#fonasendcheckreply)
+- [modem.type()](#modemtype)
+- [modem.getIMEI()](#modemgetimei)
+- [modem.setFunctionality()](#modemsetfunctionality)
+- [modem.setNetworkSettings()](#modemsetnetworksettings)
+- [modem.setPreferredMode()](#modemsetpreferredmode)
+- [modem.setPreferredLTEMode()](#modemsetpreferredltemode)
+- [modem.openWirelessConnection()](#modemopenwirelessconnection)
+- [modem.wirelessConnStatus()](#modemwirelessconnstatus)
+- [modem.setOperatingBand()](#modemsetoperatingband)
+- [modem.enableSleepMode()](#modemenablesleepmode)
+- [modem.set_eDRX()](#modemset_edrx)
+- [modem.enablePSM()](#modemenablepsm)
+- [modem.setNetLED()](#modemsetnetled)
+- [modem.enableRTC()](#modemenablertc)
+- [modem.readRTC()](#modemreadrtc)
+- [modem.enableNTPTimeSync()](#modemenablentptimesync)
+- [modem.getTime()](#modemgettime)
+- [modem.powerOn()](#modempoweron)
+- [modem.powerDown()](#modempowerdown)
+- [modem.getADCVoltage()](#modemgetadcvoltage)
+- [modem.getBattPercent()](#modemgetbattpercent)
+- [modem.getBattVoltage()](#modemgetbattvoltage)
+- [modem.unlockSIM()](#modemunlocksim)
+- [modem.getSIMCCID()](#modemgetsimccid)
+- [modem.getNetworkStatus()](#modemgetnetworkstatus)
+- [modem.getRSSI()](#modemgetrssi)
+- [modem.getNetworkInfo()](#modemgetnetworkinfo)
+- [modem.setSMSInterrupt()](#modemsetsmsinterrupt)
+- [modem.getSMSInterrupt()](#modemgetsmsinterrupt)
+- [modem.getNumSMS()](#modemgetnumsms)
+- [modem.readSMS()](#modemreadsms)
+- [modem.sendSMS()](#modemsendsms)
+- [modem.deleteSMS()](#modemdeletesms)
+- [modem.getSMSSender()](#modemgetsmssender)
+- [modem.sendUSSD()](#modemsendussd)
+- [modem.setAudio()](#modemsetaudio)
+- [modem.setVolume()](#modemsetvolume)
+- [modem.getVolume()](#modemgetvolume)
+- [modem.playToolkitTone()](#modemplaytoolkittone)
+- [modem.setMicVolume()](#modemsetmicvolume)
+- [modem.playDTMF()](#modemplaydtmf)
+- [modem.tuneFMradio()](#modemtunefmradio)
+- [modem.FMradio()](#modemfmradio)
+- [setFMVolume()](#modemsetfmvolume)
+- [modem.getFMVolume()](#modemgetfmvolume)
+- [modem.getFMSignalLevel()](#modemgetfmsignallevel)
+- [modem.enableGPRS()](#modemenablegprs)
+- [modem.GPRSstate()](#modemgprsstate)
+- [modem.getGSMLoc()](#modemgetgsmloc)
+- [modem.postData()](#modempostdata)
+- [modem.enableGPS()](#modemenablegps)
+- [modem.GPSstatus()](#modemgpsstatus)
+- [modem.getGPS()](#modemgetgps)
+- [modem.enableGPSNMEA()](#modemenablegpsnmea)
+- [modem.TCPconnect()](#modemtcpconnect)
+- [modem.TCPclose()](#modemtcpclose)
+- [modem.TCPconnected()](#modemtcpconnected)
+- [modem.TCPsend()](#modemtcpsend)
+- [modem.TCPavailable()](#modemtcpavailable)
+- [modem.TCPread()](#modemtcpread)
+- [modem.addRootCA()](#modemaddrootca)
+- [modem.MQTTconnect()](#modemmqttconnect)
+- [modem.MQTTdisconnect()](#modemmqttdisconnect)
+- [modem.MQTTpublish()](#modemmqttpublish)
+- [modem.MQTTsubscribe()](#modemmqttsubscribe)
+- [modem.MQTTunsubscribe()](#modemmqttunsubscribe)
+- [modem.MQTTreceive()](#modemmqttreceive)
+- [modem.MQTT_setParameter()](#modemmqtt_setparameter)
+- [modem.MQTT_connect()](#modemmqtt_connect)
+- [modem.MQTT_connectionStatus()](#modemmqtt_connectionstatus)
+- [modem.MQTT_subscribe()](#modemmqtt_subscribe)
+- [modem.MQTT_unsubscribe()](#modemmqtt_unsubscribe)
+- [modem.MQTT_publish()](#modemmqtt_publish)
+- [modem.MQTT_dataFormatHex()](#modemmqtt_dataFormatHex)
+- [modem.FTP_Connect()](#modemftp_connect)
+- [modem.FTP_Quit()](#modemftp_quit)
+- [modem.FTP_Rename()](#modemftp_rename)
+- [modem.FTP_Delete()](#modemftp_delete)
+- [modem.FTP_MDTM()](#modemftp_mdtm)
+- [modem.FTP_GET()](#modemftp_get)
+- [modem.FTP_PUT()](#modemftp_put)
+- [modem.HTTP_init()](#modemhttp_init)
+- [modem.HTTP_term()](#modemhttp_term)
+- [modem.HTTP_para_start()](#modemhttp_para_start)
+- [modem.HTTP_para_end()](#modemhttp_para_end)
+- [modem.HTTP_para()](#modemhttp_para)
+- [modem.HTTP_data()](#modemhttp_data)
+- [modem.HTTP_action()](#modemhttp_action)
+- [modem.HTTP_readall()](#modemhttp_readall)
+- [modem.HTTP_ssl()](#modemhttp_ssl)
+- [modem.HTTP_GET_start()](#modemhttp_get_start)
+- [modem.HTTP_GET_end()](#modemhttp_get_end)
+- [modem.HTTP_POST_start()](#modemhttp_post_start)
+- [modem.HTTP_POST_end()](#modemhttp_post_end)
+- [modem.setUserAgent()](#modemsetuseragent)
+- [modem.setHTTPSRedirect()](#modemsethttpsredirect)
+- [modem.HTTP_connect()](#modemhttp_connect)
+- [modem.HTTP_addHeader()](#modemhttp_addHeader)
+- [modem.HTTP_addPara()](#modemhttp_addPara)
+- [modem.HTTP_GET()](#modemhttp_get)
+- [modem.HTTP_POST()](#modemhttp_post)
+- [modem.setPWM()](#modemsetpwm)
+- [modem.callPhone()](#modemcallphone)
+- [modem.getCallStatus()](#modemgetcallstatus)
+- [modem.hangUp()](#modemhangup)
+- [modem.pickUp()](#modempickup)
+- [modem.callerIdNotification()](#modemcalleridnotification)
+- [modem.incomingCallNumber()](#modemincomingcallnumber)
+- [modem.expectReply()](#modemexpectreply)
+- [modem.sendCheckReply()](#modemsendcheckreply)
 
 ---
 # Function Explanations
-## fona.begin()
+## modem.begin()
 ### Description
 This function begins serial (UART) communication with the module and works for all SIMCom modules. You must set up the serial context with the correct baud rate before using this command, whether software or hardware serial.
 ### Syntax
-fona.begin(port)
+modem.begin(port)
 ### Parameters
 **port**: This can either be a software serial or hardware serial port which is used for UART communication with the modem.
 ### Returns
@@ -134,26 +133,26 @@ fona.begin(port)
 - False if initialization failed (timed out)
 ### Example
 ```
-#include "Adafruit_FONA.h" // https://github.com/botletics/SIM7000-LTE-Shield/tree/master/Code
+#include "BotleticsSIM7000.h" // https://github.com/botletics/Botletics-SIM7000/tree/main/src
 #include <SoftwareSerial.h>
 
-#define FONA_TX 10 // Microcontroller RX, module TX
-#define FONA_RX 11 // Microcontroller TX, module RX
+#define TX 10 // Microcontroller RX, module TX
+#define RX 11 // Microcontroller TX, module RX
 
-SoftwareSerial fonaSS = SoftwareSerial(FONA_TX, FONA_RX);
-SoftwareSerial *fonaSerial = &fonaSS;
+SoftwareSerial modemSS = SoftwareSerial(TX, RX);
+SoftwareSerial *modemSerial = &modemSS;
 
-Adafruit_FONA_LTE fona = Adafruit_FONA_LTE(); // Instantiate FONA LTE class
+Botletics_modem_LTE modem = Botletics_modem_LTE(); // Instantiate modem LTE class
 
 void setup() {
-  fonaSS.begin(115200); // Default SIM7000 shield baud rate
+  modemSS.begin(115200); // Default SIM7000 shield baud rate
 
   Serial.println(F("Configuring to 9600 baud"));
-  fonaSS.println("AT+IPR=9600"); // Manually set baud rate regardless of whether or not modem is actually on 115200
+  modemSS.println("AT+IPR=9600"); // Manually set baud rate regardless of whether or not modem is actually on 115200
   delay(100); // Short pause to let the command run
-  fonaSS.begin(9600);
-  if (! fona.begin(fonaSS)) {
-    Serial.println(F("Couldn't find FONA"));
+  modemSS.begin(9600);
+  if (! modem.begin(modemSS)) {
+    Serial.println(F("Couldn't find modem"));
     while (1); // Don't proceed if it couldn't find the device
   }
 }
@@ -161,13 +160,13 @@ void setup() {
 void loop() {}
 ```
 ---
-## fona.setBaudrate()
+## modem.setBaudrate()
 ### Description
 This switches the baud rate for communication with the modem over UART.
 ### Syntax
-fona.setBaudrate(baud)
+modem.setBaudrate(baud)
 ### Parameters
-**baud**: The desired baud rate that you want the module to switch to. For example, 4800, 9600, 115200, etc. Please note that you must be on the correct baud rate to begin with in order to communicate with the module, otherwise sending this command won't do you any good! For example, if your module is currently on 115200 baud and you want to switch to 9600, you must first start UART communication at 115200 before you can use fona.setBaudRate(9600) to switch to 9600 baud.
+**baud**: The desired baud rate that you want the module to switch to. For example, 4800, 9600, 115200, etc. Please note that you must be on the correct baud rate to begin with in order to communicate with the module, otherwise sending this command won't do you any good! For example, if your module is currently on 115200 baud and you want to switch to 9600, you must first start UART communication at 115200 before you can use modem.setBaudRate(9600) to switch to 9600 baud.
 
 NOTE: Software serial is not reliable on 115200 baud and therefore the example code changes it to a lower value. 9600 works well in almost all applications, but 115200 works great with hardware serial.
 ### Returns
@@ -175,31 +174,31 @@ NOTE: Software serial is not reliable on 115200 baud and therefore the example c
 - False if the AT command produced an error or timed out
 ### Example
 ```
-#include "Adafruit_FONA.h" // https://github.com/botletics/SIM7000-LTE-Shield/tree/master/Code
+#include "BotleticsSIM7000.h" // https://github.com/botletics/Botletics-SIM7000/tree/main/src
 #include <SoftwareSerial.h>
 
-#define FONA_TX 10 // Microcontroller RX, module TX
-#define FONA_RX 11 // Microcontroller TX, module RX
+#define TX 10 // Microcontroller RX, module TX
+#define RX 11 // Microcontroller TX, module RX
 
-SoftwareSerial fonaSS = SoftwareSerial(FONA_TX, FONA_RX);
-SoftwareSerial *fonaSerial = &fonaSS;
+SoftwareSerial modemSS = SoftwareSerial(TX, RX);
+SoftwareSerial *modemSerial = &modemSS;
 
-Adafruit_FONA_LTE fona = Adafruit_FONA_LTE();
+Botletics_modem_LTE modem = Botletics_modem_LTE();
 
 void setup() {
-  fonaSS.begin(115200); // Default SIM7000 shield baud rate
+  modemSS.begin(115200); // Default SIM7000 shield baud rate
 
   Serial.println(F("Configuring to 9600 baud"));
-  fonaSS.println("AT+IPR=9600"); // Manually set baud rate regardless of whether or not modem is actually on 115200
+  modemSS.println("AT+IPR=9600"); // Manually set baud rate regardless of whether or not modem is actually on 115200
   delay(100); // Short pause to let the command run
-  fonaSS.begin(9600);
-  if (! fona.begin(fonaSS)) {
-    Serial.println(F("Couldn't find FONA"));
+  modemSS.begin(9600);
+  if (! modem.begin(modemSS)) {
+    Serial.println(F("Couldn't find modem"));
     while (1); // Don't proceed if it couldn't find the device
   }
 
   Serial.println(F("Switching to 4800 baud"));
-  fona.setBaudrate(4800); // Must already have been able to communicate with modem before this!
+  modem.setBaudrate(4800); // Must already have been able to communicate with modem before this!
 }
 
 void loop() {}
@@ -209,11 +208,11 @@ void loop() {}
 ### Description
 These functions pass the UART communication stream for the commands available(), write(), read(), peek(), and flush().
 ### Syntax
-- fona.available()
-- fona.write(uint8_t x)
-- fona.read()
-- fona.peek()
-- fona.flush()
+- modem.available()
+- modem.write(uint8_t x)
+- modem.read()
+- modem.peek()
+- modem.flush()
 ### Parameters
 None. See [Arduino stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/) for more info.
 ### Returns
@@ -222,10 +221,10 @@ Nothing
 ```
 void loop() {
   // Read and print out anything coming from the modem
-  Serial.print(F("FONA> "));
+  Serial.print(F("modem> "));
   while (! Serial.available() ) {
-    if (fona.available()) {
-      Serial.write(fona.read());
+    if (modem.available()) {
+      Serial.write(modem.read());
     }
   }
 
@@ -246,11 +245,11 @@ void loop() {
 }
 ```
 ---
-## fona.type()
+## modem.type()
 ### Description
 Returns the modem type.
 ### Syntax
-fona.type()
+modem.type()
 ### Parameters
 None
 ### Returns
@@ -258,8 +257,8 @@ The type of the SIMCom modem, one of the following: SIM800L, SIM800H, SIM808_V1,
 ### Example
 ```
 uint8_t type;
-type = fona.type();
-Serial.println(F("FONA is OK"));
+type = modem.type();
+Serial.println(F("modem is OK"));
 Serial.print(F("Found "));
 switch (type) {
   case SIM800L:
@@ -291,11 +290,11 @@ switch (type) {
 }
 ```
 ---
-## fona.getIMEI()
+## modem.getIMEI()
 ### Description
 Reads the IMEI number length and stores the actual IMEI number to the supplied buffer. The IMEI number is a globally-unique, manufacturer-assigned ID and which can also be found printed on the sticker label of the modem. This is very useful for obtaining unique IDs for posting data in which multiple devices are involved, without having to generate and store IDs on your own.
 ### Syntax
-fona.getIMEI(imei)
+modem.getIMEI(imei)
 ### Parameters
 **imei**: Character array buffer for storing the IMEI number
 ### Returns
@@ -305,7 +304,7 @@ fona.getIMEI(imei)
 char imei[16] = {0}; // MUST use a 16 character buffer for IMEI!
 
 // Print module IMEI number
-uint8_t imeiLen = fona.getIMEI(imei);
+uint8_t imeiLen = modem.getIMEI(imei);
 if (imeiLen > 0) {
   Serial.print("Module IMEI: "); Serial.println(imei);
 }
@@ -313,11 +312,11 @@ if (imeiLen > 0) {
 // Can then use IMEI as device ID!
 ```
 ---
-## fona.setFunctionality()
+## modem.setFunctionality()
 ### Description
 Sets the functionality mode of the module using the AT+CFUN command.
 ### Syntax
-fona.setFunctionality(option)
+modem.setFunctionality(option)
 ### Parameters
 **option**: Can choose from the list below:
 - 0 - Minimum functionality
@@ -332,17 +331,17 @@ fona.setFunctionality(option)
 ### Example
 ```
 // Set modem to full functionality
-fona.setFunctionality(1); // AT+CFUN=1
+modem.setFunctionality(1); // AT+CFUN=1
 
 // Software restart module
-fona.setFunctionality(6); // AT+CFUN=6
+modem.setFunctionality(6); // AT+CFUN=6
 ```
 ---
-## fona.setNetworkSettings()
+## modem.setNetworkSettings()
 ### Description
 This function sets the cellular network's APN and username/password (if applicable) so that the modem can connect to the network. This is usually required to gain access to the network and these credentials are typically specific to the SIM card and type of network you're using.
 ### Syntax
-fona.setNetworkSettings(APN, username, password)
+modem.setNetworkSettings(APN, username, password)
 ### Parameters
 - **APN**: The APN from the cellular provider
 - **username**: The username, if applicable
@@ -357,21 +356,21 @@ fona.setNetworkSettings(APN, username, password)
 // network. Contact your provider for the exact APN, username,
 // and password values. Username and password are optional and
 // can be removed, but APN is required.
-// fona.setNetworkSettings(F("your APN"), F("your username"), F("your password"));
+// modem.setNetworkSettings(F("your APN"), F("your username"), F("your password"));
 
 // Examples (only use one of course!):
-fona.setNetworkSettings(F("m2m.com.attz")); // For AT&T IoT SIM card
-fona.setNetworkSettings(F("telstra.internet")); // For Telstra (Australia) SIM card - CAT-M1 (Band 28)
-fona.setNetworkSettings(F("hologram")); // For Hologram SIM card
+modem.setNetworkSettings(F("m2m.com.attz")); // For AT&T IoT SIM card
+modem.setNetworkSettings(F("telstra.internet")); // For Telstra (Australia) SIM card - CAT-M1 (Band 28)
+modem.setNetworkSettings(F("hologram")); // For Hologram SIM card
 ```
 ---
-## fona.setPreferredMode()
+## modem.setPreferredMode()
 ### Description
 Sets the preferred mode of operation (connection type) using the AT+CNMP command.
 
 Note: This is only for the LTE class and will not work on 2G or 3G modules.
 ### Syntax
-fona.setPreferredMode(mode)
+modem.setPreferredMode(mode)
 ### Parameters
 **mode**: An integer that corresponds to the desired mode. Below are the acceptable inputs:
 - 2 - Automatic
@@ -383,16 +382,16 @@ fona.setPreferredMode(mode)
 - False if the AT command produced an error or timed out
 ### Example
 ```
-fona.setPreferredMode(38); // Use LTE only, not 2G
+modem.setPreferredMode(38); // Use LTE only, not 2G
 ```
 ---
-## fona.setPreferredLTEMode()
+## modem.setPreferredLTEMode()
 ### Description
 Sets the preferred mode of operation between LTE CAT-M and NB-IoT using the AT+CMNB command.
 
 Note: This only works for the SIM7000 modem.
 ### Syntax
-fona.setPreferredLTEMode(mode)
+modem.setPreferredLTEMode(mode)
 ### Parameters
 **mode**: An integer that corresponds to the desired mode. Below are the acceptable inputs:
 - 1 - CAT-M
@@ -403,16 +402,16 @@ fona.setPreferredLTEMode(mode)
 - False if the AT command produced an error or timed out
 ### Example
 ```
-fona.setPreferredLTEMode(1); // Use LTE CAT-M only, not NB-IoT
+modem.setPreferredLTEMode(1); // Use LTE CAT-M only, not NB-IoT
 ```
 ---
-## fona.openWirelessConnection()
+## modem.openWirelessConnection()
 ### Description
 Opens or closes the wireless connection using the AT+CNACT command. Set the APN with the setNetworkSettings() function before calling this function so that it will use the correct APN when called.
 
 Note: This is only for the LTE class and will not work on 2G or 3G modules.
 ### Syntax
-fona.openWirelessConnection(onoff)
+modem.openWirelessConnection(onoff)
 ### Parameters
 **onoff**: True or false (enable or disable)
 ### Returns
@@ -420,16 +419,16 @@ fona.openWirelessConnection(onoff)
 - False if the AT command produced an error or timed out
 ### Example
 ```
-fona.openWirelessConnection(true); // Enable connection
+modem.openWirelessConnection(true); // Enable connection
 ```
 ---
-## fona.wirelessConnStatus()
+## modem.wirelessConnStatus()
 ### Description
 Checks the wireless connection status using the AT+CNACT? command.
 
 Note: This is only for the LTE class and will not work on 2G or 3G modules.
 ### Syntax
-fona.wirelessConnStatus()
+modem.wirelessConnStatus()
 ### Parameters
 None
 ### Returns
@@ -437,17 +436,17 @@ None
 - False if the command errors or times out, or if device is not connected
 ### Example
 ```
-bool isConnected = fona.wirelessConnStatus();
+bool isConnected = modem.wirelessConnStatus();
 if (isConnected) Serial.println("Device is connected!");
 ```
 ---
-## fona.setOperatingBand()
+## modem.setOperatingBand()
 ### Description
 Sets the LTE CAT-M or NB-IoT band to operate on using the AT+CBANDCFG command.
 
 Note: Only works on the SIM7000 modem.
 ### Syntax
-fona.setOperatingBand(mode, band)
+modem.setOperatingBand(mode, band)
 ### Parameters
 - **mode**: A string, either "CAT-M" or "NB-IOT"
 - **band**: An integer corresponding to the EUTRAN band number.
@@ -457,17 +456,17 @@ fona.setOperatingBand(mode, band)
 ### Example
 ```
 // Force the SIM7000 to use AT&T LTE CAT-M only
-fona.setOperatingBand("CAT-M", 12); // AT&T uses band 12
+modem.setOperatingBand("CAT-M", 12); // AT&T uses band 12
 
 // Force the SIM7000 to use Verizon LTE CAT-M only
-fona.setOperatingBand("CAT-M", 13); // Verizon uses band 13
+modem.setOperatingBand("CAT-M", 13); // Verizon uses band 13
 ```
 ---
-## fona.enableSleepMode()
+## modem.enableSleepMode()
 ### Description
 Enables or disables UART sleep mode using the AT+CSCLK command. Note that this command will not actually perform the sleep operation but is necessary for sleep to be enabled later. USB must be disconnected before sleep will take effect.
 ### Syntax
-fona.enableSleepMode(onoff)
+modem.enableSleepMode(onoff)
 ### Parameters
 **onoff**: True or false (enable or disable)
 ### Returns
@@ -475,16 +474,16 @@ fona.enableSleepMode(onoff)
 - False if the AT command produced an error or timed out
 ### Example
 ```
-fona.enableSleepMode(true);
+modem.enableSleepMode(true);
 ```
 ---
-## fona.set_eDRX()
+## modem.set_eDRX()
 ### Description
 Sets the extended-DRX parameters using the AT+CEDRXS command. E-DRX mode significantly reduces power consumption by cutting down the sampling rate while still remaining connected to the network. Note that whatever e-DRX value you set there will be a delay time for receiving incoming messages (like SMS).
 
 Note: Only works on SIM7000 modem.
 ### Syntax
-fona.set_eDRX(mode, connType, eDRX_val)
+modem.set_eDRX(mode, connType, eDRX_val)
 ### Parameters
 - **mode**: An integer, one of the following options:
   * 0 - Disable the use of eDRX
@@ -516,16 +515,16 @@ fona.set_eDRX(mode, connType, eDRX_val)
 - False if the AT command produced an error or timed out
 ### Example
 ```
-fona.set_eDRX(1, 4, "0010"); // Enable eDRX on CAT-M with 20.48s sampling rate
+modem.set_eDRX(1, 4, "0010"); // Enable eDRX on CAT-M with 20.48s sampling rate
 ```
 ---
-## fona.enablePSM()
+## modem.enablePSM()
 ### Description
 Enables or disables power saving mode (PSM) using the AT+CPSMS command. PSM drastically reduces the power consumption while remaining connected to the network and can even wake up a host microcontroller from the ring indicator (RI) pin when incoming SMS messages are received (in theory, see below).
 
-Note: This sounds good on paper but has yet to be confirmed on the SIM7000 in real life. Moreover, the fona.enableSleepMode(true) command must be used before this will work and USB port must be disconnected.
+Note: This sounds good on paper but has yet to be confirmed on the SIM7000 in real life. Moreover, the modem.enableSleepMode(true) command must be used before this will work and USB port must be disconnected.
 ### Syntax
-fona.enablePSM(onoff)
+modem.enablePSM(onoff)
 ### Parameters
 **onoff**: True or false (enable or disable)
 ### Returns
@@ -533,17 +532,17 @@ fona.enablePSM(onoff)
 - False if the AT command produced an error or timed out
 ### Example
 ```
-fona.enableSleepMode(true);
-fona.enablePSM(true);
+modem.enableSleepMode(true);
+modem.enablePSM(true);
 ```
 ---
-## fona.setNetLED()
+## modem.setNetLED()
 ### Description
 Sets the function of the network status LED (for the Botletics SIM7000 shield it's the blue LED labeled "NET").
 
 Note: Only works on the SIM7000 modem.
 ### Syntax
-fona.setNetLED(onoff, mode, timer_on, timer_off)
+modem.setNetLED(onoff, mode, timer_on, timer_off)
 ### Parameters
 - **onoff**: True or false (enable or disable)
 - **mode**: Integer, one of the following options:
@@ -563,17 +562,17 @@ Default settings for <mode>,<timer_on>,<timer_off> are the following:
 ### Example
 ```
 // Set the LED to periodically blink 64ms on and 3s off when connected to a network
-fona.setNetLED(true, 2, 64, 3000); // on/off, mode, timer_on, timer_off
+modem.setNetLED(true, 2, 64, 3000); // on/off, mode, timer_on, timer_off
 
 // We could also disable the LED altogether
-fona.setNetLED(false); // Disable network status LED
+modem.setNetLED(false); // Disable network status LED
 ```
 ---
-## fona.enableRTC()
+## modem.enableRTC()
 ### Description
 Enable UTC network time sync and local time stamp with the AT+CLTS command.
 ### Syntax
-fona.enableRTC(onoff)
+modem.enableRTC(onoff)
 ### Parameters
 **onoff**: True or false (enable or disable)
 ### Returns
@@ -581,14 +580,14 @@ fona.enableRTC(onoff)
 - False if the AT command produced an error or timed out
 ### Example
 ```
-fona.enableRTC(true);
+modem.enableRTC(true);
 ```
 ---
-## fona.readRTC()
+## modem.readRTC()
 ### Description
 Read and parse the current time.
 ### Syntax
-fona.readRTC(&year, &month, &day, &hour, &minute, &second)
+modem.readRTC(&year, &month, &day, &hour, &minute, &second)
 ### Parameters
 - **year**: uint8_t integer for storing the two-digit year (not four digits like 2018)
 - **month**: uint8_t integer for storing the month
@@ -602,7 +601,7 @@ fona.readRTC(&year, &month, &day, &hour, &minute, &second)
 ### Example
 ```
 uint8_t year, month, day, hour, minute, second;
-fona.readRTC(&year, &month, &day, &hour, &minute, &second); // Parse the time
+modem.readRTC(&year, &month, &day, &hour, &minute, &second); // Parse the time
 
 // Can also print out to serial for sanity check
 Serial.print(F("Year: ")); Serial.println(year);
@@ -613,11 +612,11 @@ Serial.print(F("Minute: ")); Serial.println(minute);
 Serial.print(F("Second: ")); Serial.println(second);
 ```
 ---
-## fona.enableNTPTimeSync()
+## modem.enableNTPTimeSync()
 ### Description
 Manage time syncing with an NTP server.
 ### Syntax
-fona.enableNTPTimeSync(onoff, ntpserver)
+modem.enableNTPTimeSync(onoff, ntpserver)
 ### Parameters
 - **onoff**: True or false (enable or disable)
 - **ntpserver**: Flash string of the NTP server, F("pool.ntp.org") by default
@@ -627,16 +626,16 @@ fona.enableNTPTimeSync(onoff, ntpserver)
 ### Example
 ```
 // Enable NTP time sync
-if (!fona.enableNTPTimeSync(true, F("pool.ntp.org")))
+if (!modem.enableNTPTimeSync(true, F("pool.ntp.org")))
   Serial.println(F("Failed to enable"));
 break;
 ```
 ---
-## fona.getTime()
+## modem.getTime()
 ### Description
 Get the current local time and store it in a buffer.
 ### Syntax
-fona.getTime(buffer, maxlen)
+modem.getTime(buffer, maxlen)
 ### Parameters
 - **buffer**: Char buffer for storing the time
 - **maxlen**: Max length to read from the time
@@ -648,30 +647,30 @@ fona.getTime(buffer, maxlen)
 // Read the time
 char buffer[23];
 
-fona.getTime(buffer, 23); // Make sure replybuffer is at least 23 bytes!
+modem.getTime(buffer, 23); // Make sure replybuffer is at least 23 bytes!
 Serial.print(F("Time = ")); Serial.println(buffer);
 ```
 ---
-## fona.powerOn()
+## modem.powerOn()
 ### Description
 Power on the modem by pulsing the PWRKEY pin LOW for a certain duration (dependent on the module). Initializes the PWRKEY pin as a digital OUTPUT.
 ### Syntax
-fona.powerOn(FONA_PWRKEY)
+modem.powerOn(modem_PWRKEY)
 ### Parameters
-- **FONA_PWRKEY**: uint8_t PWRKEY pin number
+- **modem_PWRKEY**: uint8_t PWRKEY pin number
 ### Returns
 Nothing
 ### Example
 ```
-const uint8_t FONA_PWRKEY = 6; // for botletics SIM7000 shield
-fona.powerOn(FONA_PWRKEY); // Power on the module
+const uint8_t modem_PWRKEY = 6; // for botletics SIM7000 shield
+modem.powerOn(modem_PWRKEY); // Power on the module
 ```
 ---
-## fona.powerDown()
+## modem.powerDown()
 ### Description
 Shut down the modem via software (lowest power consumption state). The module will no longer be able to do anything and will not wake up unless powered back on from the PWRKEY pin.
 ### Syntax
-fona.powerDown()
+modem.powerDown()
 ### Parameters
 None
 ### Returns
@@ -679,14 +678,14 @@ None
 - False if the AT command produced an error or timed out
 ### Example
 ```
-fona.powerDown(); // Shut off the module
+modem.powerDown(); // Shut off the module
 ```
 ---
-## fona.getADCVoltage()
+## modem.getADCVoltage()
 ### Description
 Read the voltage of the modem's ADC pin. Note: Please be aware of the maximum allowable voltage on this pin as specified in the hardware design manual of the modem.
 ### Syntax
-fona.getADCVoltage(&voltage)
+modem.getADCVoltage(&voltage)
 ### Parameters
 - **voltage**: uint16_t for storing the voltage value in mV
 ### Returns
@@ -695,7 +694,7 @@ fona.getADCVoltage(&voltage)
 ### Example
 ```
 uint16_t adc;
-if (! fona.getADCVoltage(&adc)) {
+if (! modem.getADCVoltage(&adc)) {
   Serial.println(F("Failed to read ADC"));
 }
 else {
@@ -703,11 +702,11 @@ else {
 }
 ```
 ---
-## fona.getBattPercent()
+## modem.getBattPercent()
 ### Description
 Returns the battery percentage of the 3.7V LiPo battery powering the modem.
 ### Syntax
-fona.getBattPercent(&percent)
+modem.getBattPercent(&percent)
 ### Parameters
 - **percent**: uint16_t for storing the battery percentage
 ### Returns
@@ -715,7 +714,7 @@ fona.getBattPercent(&percent)
 - False if the command produced an error or timed out
 ### Example
 ```
-if (! fona.getBattPercent(&vbat)) {
+if (! modem.getBattPercent(&vbat)) {
   Serial.println(F("Failed to read Batt"));
 }
 else {
@@ -723,11 +722,11 @@ else {
 }
 ```
 ---
-## fona.getBattVoltage()
+## modem.getBattVoltage()
 ### Description
 Returns the supply voltage of the modem (which is the battery voltage if the modem is being powered by a battery).
 ### Syntax
-fona.getBattVoltage(&voltage)
+modem.getBattVoltage(&voltage)
 ### Parameters
 - **voltage**: uint16_t for storing the battery voltage
 ### Returns
@@ -735,7 +734,7 @@ fona.getBattVoltage(&voltage)
 - False if the command produced an error or timed out
 ### Example
 ```
-if (! fona.getBattVoltage(&vbat)) {
+if (! modem.getBattVoltage(&vbat)) {
   Serial.println(F("Failed to read Batt"));
 }
 else {
@@ -743,11 +742,11 @@ else {
 }
 ```
 ---
-## fona.unlockSIM()
+## modem.unlockSIM()
 ### Description
 Unlock SIM card with PIN.
 ### Syntax
-fona.unlockSIM(pin)
+modem.unlockSIM(pin)
 ### Parameters
 - **pin**: SIM card pin code
 ### Returns
@@ -757,16 +756,16 @@ fona.unlockSIM(pin)
 ```
 char PIN[5] = "1234"; // SIM card PIN
 
-if (!fona.unlockSIM(PIN)) {
+if (!modem.unlockSIM(PIN)) {
   Serial.println(F("Failed to unlock SIM card"));
 }
 ```
 ---
-## fona.getSIMCCID()
+## modem.getSIMCCID()
 ### Description
 Get the SIM card's CCID number. This number is usually printed on the SIM card or the holder it came in.
 ### Syntax
-fona.getSIMCCID(buffer)
+modem.getSIMCCID(buffer)
 ### Parameters
 - **buffer**: Buffer to hold the CCID
 ### Returns
@@ -775,15 +774,15 @@ fona.getSIMCCID(buffer)
 ### Example
 ```
 char buffer[21];
-fona.getSIMCCID(buffer); // Make sure the buffer is at least 21 bytes!
+modem.getSIMCCID(buffer); // Make sure the buffer is at least 21 bytes!
 Serial.print(F("SIM CCID = ")); Serial.println(buffer);
 ```
 ---
-## fona.getNetworkStatus()
+## modem.getNetworkStatus()
 ### Description
 Gets the network registration status of the modem.
 ### Syntax
-fona.getNetworkStatus()
+modem.getNetworkStatus()
 ### Parameters
 None
 ### Returns
@@ -791,7 +790,7 @@ uint8_t network status number
 ### Example
 ```
 // Read the network/cellular status
-uint8_t n = fona.getNetworkStatus();
+uint8_t n = modem.getNetworkStatus();
 Serial.print(F("Network status "));
 Serial.print(n);
 Serial.print(F(": "));
@@ -803,11 +802,11 @@ if (n == 4) Serial.println(F("Unknown"));
 if (n == 5) Serial.println(F("Registered roaming"));
 ```
 ---
-## fona.getRSSI()
+## modem.getRSSI()
 ### Description
 Get the network connection signal strength.
 ### Syntax
-fona.getRSSI()
+modem.getRSSI()
 ### Parameters
 None
 ### Returns
@@ -815,7 +814,7 @@ uint8_t RSSI value
 ### Example
 ```
 // Read the raw RSSI value
-uint8_t n = fona.getRSSI();
+uint8_t n = modem.getRSSI();
 int8_t r;
 
 Serial.print(F("RSSI = ")); Serial.print(n); Serial.print(": ");
@@ -830,11 +829,11 @@ if ((n >= 2) && (n <= 30)) {
 Serial.print(r); Serial.println(F(" dBm"));
 ```
 ---
-## fona.getNetworkInfo()
+## modem.getNetworkInfo()
 ### Description
 Get the network name, connection type, band, and other related information using AT+COPS? and AT+CPSI? commands.
 ### Syntax
-fona.getNetworkInfo()
+modem.getNetworkInfo()
 ### Parameters
 None
 ### Returns
@@ -842,14 +841,14 @@ None
 - False if unsuccessful
 ### Example
 ```
-fona.getNetworkInfo();
+modem.getNetworkInfo();
 ```
 ---
-## fona.setSMSInterrupt()
+## modem.setSMSInterrupt()
 ### Description
 Disable or enable the interrupt functionality to be triggered by incoming SMS and/or other things. This feature can be used to trigger the ring indicator (RI) pin to do things like wake up or alert the microcontroller when a certain even occurs.
 ### Syntax
-fona.setSMSInterrupt(option)
+modem.setSMSInterrupt(option)
 ### Parameters
 - **option**: Pick from the options below:
   * 0 - Off
@@ -860,42 +859,42 @@ fona.setSMSInterrupt(option)
 - False if the AT command produced an error or timed out
 ### Example
 ```
-fona.setSMSInterrupt(1); // Enable interrupt to be triggered by TCPIP, FTP and URC
+modem.setSMSInterrupt(1); // Enable interrupt to be triggered by TCPIP, FTP and URC
 ```
 ---
-## fona.getSMSInterrupt()
+## modem.getSMSInterrupt()
 ### Description
 Get the interrupt functionality option as described in the previous function.
 ### Syntax
-fona.getSMSInterrupt()
+modem.getSMSInterrupt()
 ### Parameters
 None
 ### Returns
 uint8_t option number as described in the previous function.
 ### Example
 ```
-uint8_t option = fona.getSMSInterrupt();
+uint8_t option = modem.getSMSInterrupt();
 ```
 ---
-## fona.getNumSMS()
+## modem.getNumSMS()
 ### Description
 Get the number of stored SMS messages.
 ### Syntax
-fona.getNumSMS()
+modem.getNumSMS()
 ### Parameters
 None
 ### Returns
 int8_t number of SMS. Returns -1 if there was an error.
 ### Example
 ```
-int8_t sms_num = fona.getNumSMS();
+int8_t sms_num = modem.getNumSMS();
 ```
 ---
-## fona.readSMS()
+## modem.readSMS()
 ### Description
 Read a stored SMS message based on its index.
 ### Syntax
-fona.readSMS(sms_num, buffer, maxlen, &smslen)
+modem.readSMS(sms_num, buffer, maxlen, &smslen)
 ### Parameters
 - **sms_num**: uint8_t index of the SMS you want to read, starting from 0
 - **buffer**: Character buffer to hold the contents of the SMS
@@ -910,16 +909,16 @@ uint8_t sms_num = 2;
 char SMS_content[255];
 uint16_t maxlen = 200; // Maybe we only want to read a max of 200
 uint16_t smslen = 0;
-if (!fona.readSMS(sms_num, SMS_content, maxlen, &smslen)) {
+if (!modem.readSMS(sms_num, SMS_content, maxlen, &smslen)) {
   Serial.println(F("Failed to read SMS!"));
 }
 ```
 ---
-## fona.sendSMS()
+## modem.sendSMS()
 ### Description
 Send a text message (SMS) to a phone number.
 ### Syntax
-fona.sendSMS(phoneNum, message)
+modem.sendSMS(phoneNum, message)
 ### Parameters
 - **phoneNum**: Char array with phone number with country code (only numbers, no "+" symbol or anything else!)
 - **message**: Char array with SMS message content
@@ -931,7 +930,7 @@ fona.sendSMS(phoneNum, message)
 const char * phone_number = "12223334567"; // Include country code, only numbers
 const char * text_message = "All ur base ar belong 2 us!";
 
-if (!fona.sendSMS(phoneNum, textMessage)) {
+if (!modem.sendSMS(phoneNum, textMessage)) {
   Serial.println(F("Failed to send"));
 }
 else {
@@ -939,11 +938,11 @@ else {
 }
 ```
 ---
-## fona.deleteSMS()
+## modem.deleteSMS()
 ### Description
 Delete a stored SMS based on its index.
 ### Syntax
-fona.deleteSMS(index)
+modem.deleteSMS(index)
 ### Parameters
 - **index**: The index of the stored SMS.
 ### Returns
@@ -953,7 +952,7 @@ fona.deleteSMS(index)
 ```
 uint8_t sms_idx = 1;
 
-if (fona.deleteSMS(sms_idx)) {
+if (modem.deleteSMS(sms_idx)) {
   Serial.println(F("Deleted!"));
 }
 else {
@@ -961,11 +960,11 @@ else {
 }
 ```
 ---
-## fona.getSMSSender()
+## modem.getSMSSender()
 ### Description
 Retrieve the sender of a specified SMS message and copy it as a string to the buffer.
 ### Syntax
-fona.getSMSSender(sms_idx, sender, sender_len)
+modem.getSMSSender(sms_idx, sender, sender_len)
 ### Parameters
 - **sms_idx**: uint8_t index of the SMS (SMS "slot")
 - **sender**: char buffer holding the sender's info
@@ -980,18 +979,18 @@ uint8_t sms_idx = 3;
 char senderBuff[16];
 uint8_t maxlen = 30;
 
-if (! fona.getSMSSender(sms_idx, senderBuff, maxlen)) {
+if (! modem.getSMSSender(sms_idx, senderBuff, maxlen)) {
   Serial.println("Didn't find SMS message in the slot!");
 }
 
 Serial.print(F("FROM: ")); Serial.println(senderBuff);
 ```
 ---
-## fona.sendUSSD()
+## modem.sendUSSD()
 ### Description
 Send a USSD message.
 ### Syntax
-fona.sendUSSD(message, replybuffer, maxlen, &ussdlen)
+modem.sendUSSD(message, replybuffer, maxlen, &ussdlen)
 ### Parameters
 - **message**: char array of the USSD message
 - **replybuffer**: char buffer to hold the message reply
@@ -1006,7 +1005,7 @@ uint16_t ussdlen;
 const char * message = "All ur base ar belong 2 us!";
 char replybuffer[255];
 
-if (!fona.sendUSSD(message, replybuffer, 250, &ussdlen)) {
+if (!modem.sendUSSD(message, replybuffer, 250, &ussdlen)) {
   Serial.println(F("Failed"));
 }
 else {
@@ -1018,11 +1017,11 @@ else {
 }
 ```
 ---
-## fona.setAudio()
+## modem.setAudio()
 ### Description
 Set audio to headset or speaker phone (external). Works on voice-enabled modules only.
 ### Syntax
-fona.setAudio(option)
+modem.setAudio(option)
 ### Parameters
 - **option**: One of the following options:
   * 0 - Headset
@@ -1032,16 +1031,16 @@ fona.setAudio(option)
 - False if the AT command produced an error or timed out
 ### Example
 ```
-fona.setAudio(1); // Set to speaker phone for SIM800
+modem.setAudio(1); // Set to speaker phone for SIM800
 // OR, for different module:
-fona.setAudio(3); // Set to speaker phone for SIM7500
+modem.setAudio(3); // Set to speaker phone for SIM7500
 ```
 ---
-## fona.setVolume()
+## modem.setVolume()
 ### Description
 Set the speaker volume. Works on voice-enabled modules only.
 ### Syntax
-fona.setVolume(level)
+modem.setVolume(level)
 ### Parameters
 - **level**: uint8_t volume level (depends on the module):
   * For SIM800 volume level ranges from 0-100 (softest-loudest)
@@ -1052,30 +1051,30 @@ fona.setVolume(level)
 - False if the AT command produced an error or timed out
 ### Example
 ```
-fona.setVolume(80); // Set volume to 80% on SIM800
+modem.setVolume(80); // Set volume to 80% on SIM800
 // OR on a different module:
-fona.setVolume(5); // Max out volume for SIM7500
+modem.setVolume(5); // Max out volume for SIM7500
 ```
 ---
-## fona.getVolume()
+## modem.getVolume()
 ### Description
 Set the speaker volume. Works on voice-enabled modules only.
 ### Syntax
-fona.getVolume()
+modem.getVolume()
 ### Parameters
 None
 ### Returns
 uint8_t volume level as described in the previous function.
 ### Example
 ```
-uint8_t volume = fona.getVolume();
+uint8_t volume = modem.getVolume();
 ```
 ---
-## fona.playToolkitTone()
+## modem.playToolkitTone()
 ### Description
 Play toolkit tone (pre-defined tones unique to each module). Works on 2G and 3G voice-enabled modules only.
 ### Syntax
-fona.playToolkitTone(tone, length)
+modem.playToolkitTone(tone, length)
 ### Parameters
 - **tone**: See the corresponding AT command manual for a full list of the supported tones
 - **length**: uint16_t desired duration of the tone in milliseconds. The ranges differ between modules:
@@ -1086,14 +1085,14 @@ fona.playToolkitTone(tone, length)
 - False if the AT command produced an error or timed out
 ### Example
 ```
-fona.playToolkitTone(8, 5000); // Play ringing tone for SIM800 for 5s
+modem.playToolkitTone(8, 5000); // Play ringing tone for SIM800 for 5s
 ```
 ---
-## fona.setMicVolume()
+## modem.setMicVolume()
 ### Description
 Set the microphone gain. Works on 2G voice-enabled modules only.
 ### Syntax
-fona.setMicVolume(channel, level)
+modem.setMicVolume(channel, level)
 ### Parameters
 - **channel**: One of the following integers corresponding to the audio channel:
   * 0 - Main audio channel
@@ -1106,14 +1105,14 @@ fona.setMicVolume(channel, level)
 - False if the AT command produced an error or timed out
 ### Example
 ```
-fona.setMicVolume(1, 10); // Use aux audio channel and set mic gain to +15.0dB
+modem.setMicVolume(1, 10); // Use aux audio channel and set mic gain to +15.0dB
 ```
 ---
-## fona.playDTMF()
+## modem.playDTMF()
 ### Description
 Set the microphone gain. Works on 2G voice-enabled modules only.
 ### Syntax
-fona.playDTMF(tone)
+modem.playDTMF(tone)
 ### Parameters
 - **tone**: char tone to play (the "note" basically). It can be 0-9, A, B, C, D, E, F, *, or #
 ### Returns
@@ -1121,14 +1120,14 @@ fona.playDTMF(tone)
 - False if the AT command produced an error or timed out
 ### Example
 ```
-fona.playDTMF('B'); // Play the note 'B'
+modem.playDTMF('B'); // Play the note 'B'
 ```
 ---
-## fona.tuneFMradio()
+## modem.tuneFMradio()
 ### Description
 Set the FM radio frequency.
 ### Syntax
-fona.tuneFMradio(station)
+modem.tuneFMradio(station)
 ### Parameters
 - **station**: uint16_t ranging from 875-1080 (87.5MHz - 108.0MHz)
 ### Returns
@@ -1136,14 +1135,14 @@ fona.tuneFMradio(station)
 - False if the station is outside the acceptable range or if AT command produced an error or timed out
 ### Example
 ```
-fona.tuneFMradio(901); // Listen to WABE Atlanta (NPR's station)
+modem.tuneFMradio(901); // Listen to WABE Atlanta (NPR's station)
 ```
 ---
-## fona.FMradio()
+## modem.FMradio()
 ### Description
 Open or close FM radio.
 ### Syntax
-fona.FMradio(onoff, channel)
+modem.FMradio(onoff, channel)
 ### Parameters
 - **onoff**: True or false (enable or disable)
 - **channel**: Either 0 (main audio channel) or 1 (aux audio channel), 0 by default
@@ -1152,14 +1151,14 @@ fona.FMradio(onoff, channel)
 - False if the AT command produced an error or timed out
 ### Example
 ```
-fona.FMradio(true, 1); // Enable FM radio on external headset
+modem.FMradio(true, 1); // Enable FM radio on external headset
 ```
 ---
-## fona.setFMVolume()
+## modem.setFMVolume()
 ### Description
 Set the FM radio volume.
 ### Syntax
-fona.setFMVolume(volume)
+modem.setFMVolume(volume)
 ### Parameters
 - **volume**: Volume level, 0-6
 ### Returns
@@ -1167,28 +1166,28 @@ fona.setFMVolume(volume)
 - False if the AT command produced an error or timed out
 ### Example
 ```
-fona.setFMVolume(6); // Set the FM radio to max volume
+modem.setFMVolume(6); // Set the FM radio to max volume
 ```
 ---
-## fona.getFMVolume()
+## modem.getFMVolume()
 ### Description
 Get the current FM radio volume.
 ### Syntax
-fona.getFMVolume(volume)
+modem.getFMVolume(volume)
 ### Parameters
 None
 ### Returns
 int8_t FM volume as described in the previous function. Returns 0 if there was an error.
 ### Example
 ```
-int8_t FM_vol = fona.getFMVolume();
+int8_t FM_vol = modem.getFMVolume();
 ```
 ---
-## fona.getFMSignalLevel()
+## modem.getFMSignalLevel()
 ### Description
 Get the signal level of an FM station.
 ### Syntax
-fona.getFMSignalLevel(station)
+modem.getFMSignalLevel(station)
 ### Parameters
 - **station**: uint16_t station frequency ranging from 875-1080 (87.5MHz - 108.0MHz)
 ### Returns
@@ -1198,11 +1197,11 @@ int8_t signal level. Returns -1 if unsuccessful.
 int8_t signal_level = getFMSignalLevel(901); // Get signal level of WABE Atlanta
 ```
 ---
-## fona.enableGPRS()
+## modem.enableGPRS()
 ### Description
 Enable cellular data (2G, 3G, or 4G LTE depending on what module you're using).
 ### Syntax
-fona.enableGPRS(onoff)
+modem.enableGPRS(onoff)
 ### Parameters
 - **onoff**: True or false (enable or disable)
 ### Returns
@@ -1210,33 +1209,33 @@ fona.enableGPRS(onoff)
 - False if the AT command produced an error or timed out
 ### Example
 ```
-if (!fona.enableGPRS(true)) {
+if (!modem.enableGPRS(true)) {
   Serial.println(F("Failed to enable data"));
 }
 ```
 ---
-## fona.GPRSstate()
+## modem.GPRSstate()
 ### Description
 Read the current GPRS state (enabled or disabled) with the AT+CGATT? function.
 ### Syntax
-fona.GPRSstate()
+modem.GPRSstate()
 ### Parameters
 None
 ### Returns
 int8_t state. Returns -1 if there is an error.
 ### Example
 ```
-int8_t state = fona.GPRSstate();
+int8_t state = modem.GPRSstate();
 ```
 ---
-## fona.getGSMLoc()
+## modem.getGSMLoc()
 ### Description
 Get the GSM location based on cell tower triangulation. The first version of the function reads out the reply and the second one parses the reply for latitude and longitude.
 
 Note: Only works on 2G and requires GPRS (data) to be enabled first.
 ### Syntax
-- fona.getGSMLoc(&replycode, buff, maxlen)
-- fona.getGSMLoc(&lat, &long)
+- modem.getGSMLoc(&replycode, buff, maxlen)
+- modem.getGSMLoc(&lat, &long)
 ### Parameters
 - **replycode**: uint16_t to store the reply code
 - **buff**: char buffer to store the GSM location response
@@ -1249,13 +1248,13 @@ Note: Only works on 2G and requires GPRS (data) to be enabled first.
 ### Example
 ```
 // Enable GPRS first
-fona.enableGPRS(true);
+modem.enableGPRS(true);
 
 // Get GSM location
 uint16_t returncode;
 char replybuffer[255];
 
-if (!fona.getGSMLoc(&returncode, replybuffer, 250))
+if (!modem.getGSMLoc(&returncode, replybuffer, 250))
   Serial.println(F("Failed!"));
 if (returncode == 0) {
   Serial.println(replybuffer);
@@ -1267,7 +1266,7 @@ else {
 // Can also get lat/long directly
 float latitude, longitude;
 
-if (! fona.getGSMLoc(&latitude, &longitude) {
+if (! modem.getGSMLoc(&latitude, &longitude) {
   Serial.println(F("Failed!"));
 }
 else {
@@ -1276,12 +1275,12 @@ else {
 }
 ```
 ---
-## fona.postData()
+## modem.postData()
 ### Description
 Post data via HTTP or HTTPS (depending on the module) GET or POST requests. The first method is for 2G and SIM7000 modules, whereas the second is for SIM5320 and SIM7500 (3G and 4G) modules.
 ### Syntax
-- fona.postData(request_type, URL, body, token, bodylen)
-- fona.postData(server, port, connType, URL, body)
+- modem.postData(request_type, URL, body, token, bodylen)
+- modem.postData(server, port, connType, URL, body)
 ### Parameters
 For the first function usage (2G/SIM7000 modules):
 - **request_type**: char array containing the type of request, either "GET", "POST", or "HEAD"
@@ -1303,11 +1302,11 @@ For the second usage (SIM5320/SIM7500 modules):
 Please see the "2" and "3" commands in the [LTE_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/LTE_Demo/LTE_Demo.ino) and the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for example usage of this function.
 
 ---
-## fona.enableGPS()
+## modem.enableGPS()
 ### Description
 Enable or disable GPS. Only works on modules with GPS (SIM808, SIM5320, SIM7000, SIM7500).
 ### Syntax
-fona.enableGPS(onoff)
+modem.enableGPS(onoff)
 ### Parameters
 - **onoff**: True or false (enable or disable)
 ### Returns
@@ -1315,14 +1314,14 @@ fona.enableGPS(onoff)
 - False if the AT command produced an error or timed out
 ### Example
 ```
-fona.enableGPS(true); // Enable GPS
+modem.enableGPS(true); // Enable GPS
 ```
 ---
-## fona.GPSstatus()
+## modem.GPSstatus()
 ### Description
 Check whether or not the GPS has a fix on location.
 ### Syntax
-fona.GPSstatus()
+modem.GPSstatus()
 ### Parameters
 None
 ### Returns
@@ -1333,7 +1332,7 @@ int8_t status. Returns -1 if there was an error.
 - 3 - 3D fix
 ```
 // Let's say we're using SIM808 V2 or SIM7000
-int8_t GPS_status = fona.GPSstatus();
+int8_t GPS_status = modem.GPSstatus();
 if (GPS_status == 0) {
   Serial.println(F("GPS not even on!"));
 }
@@ -1342,12 +1341,12 @@ else if (GPS_status == 3) {
 }
 ```
 ---
-## fona.getGPS()
+## modem.getGPS()
 ### Description
 Query the GPS location. Only works on modules with GPS (SIM808, SIM5320, SIM7000, SIM7500). There are two function definitions for different applications.
 ### Syntax
-- fona.getGPS(arg, buffer, maxbuff)
-- fona.getGPS(&lat, &lon, &speed_kph, &heading, &altitude, &year, &month, &day, &hour, &min, &sec)
+- modem.getGPS(arg, buffer, maxbuff)
+- modem.getGPS(&lat, &lon, &speed_kph, &heading, &altitude, &year, &month, &day, &hour, &min, &sec)
 ### Parameters
 For the first function usage:
 - **arg**: uint8_t command argument (powers of 2, 0 by default) only for SIM808 V1. See SIM808 AT command manual for more details.
@@ -1374,7 +1373,7 @@ For the second usage:
 // Let's just read out the GPS info response and store it in the buffer
 char replybuffer[255];
 
-if (! fona.getGPS(0, replybuffer, 250)) {
+if (! modem.getGPS(0, replybuffer, 250)) {
   Serial.println(F("Error!"));
 }
 else {
@@ -1387,8 +1386,8 @@ uint16_t year;
 uint8_t month, day, hour, minute;
 
 // Use the top line if you want to parse UTC time data as well, the line below it if you don't care
-// if (! fona.getGPS(&latitude, &longitude, &speed_kph, &heading, &altitude, &year, &month, &day, &hour, &minute, &second)) {
-if (! fona.getGPS(&latitude, &longitude, &speed_kph, &heading, &altitude)) { // Use this line instead if you don't want UTC time
+// if (! modem.getGPS(&latitude, &longitude, &speed_kph, &heading, &altitude, &year, &month, &day, &hour, &minute, &second)) {
+if (! modem.getGPS(&latitude, &longitude, &speed_kph, &heading, &altitude)) { // Use this line instead if you don't want UTC time
   Serial.println(F("Error!"));
 }
 else {
@@ -1410,13 +1409,13 @@ else {
 }
 ```
 ---
-## fona.enableGPSNMEA()
+## modem.enableGPSNMEA()
 ### Description
 Enable NMEA output on USB's NMEA COM port. When you plug in the device via USB you should see this port.
 
 Note: You must [follow these instructions](https://github.com/botletics/SIM7000-LTE-Shield/wiki/USB-Drivers) to install the drivers before you can see the COM port.
 ### Syntax
-fona.enableGPSNMEA(option)
+modem.enableGPSNMEA(option)
 ### Parameters
 - **option**: For modules other than the SIM808 it can either be 0 to disable NMEA output or 1 to enable. For the SIM808 please reference the AT+CGPSOUT command in the AT command manual for all the available options.
 ### Returns
@@ -1424,16 +1423,16 @@ fona.enableGPSNMEA(option)
 - False if any AT command produced an error or timed out
 ### Example
 ```
-fona.enableGPSNMEA(1); // Turn on NMEA output
+modem.enableGPSNMEA(1); // Turn on NMEA output
 ```
 ---
-## fona.TCPconnect()
+## modem.TCPconnect()
 ### Description
 Connect to a server via TCP. Does not work on SIM5320.
 
 Note: Must enable GPRS/data before using TCP functions.
 ### Syntax
-fona.TCPconnect(server, port)
+modem.TCPconnect(server, port)
 ### Parameters
 - **server**: char array containing the server IP address or URL
 - **port**: uint16_t port number
@@ -1442,17 +1441,17 @@ fona.TCPconnect(server, port)
 - False otherwise
 ### Example
 ```
-fona.enableGPRS(true); // Enable data first
-if (! fona.TCPconnect("xxx.xxx.x.x", 80)) Serial.println(F("Failed to connect!")); // Connect to server via TCP
+modem.enableGPRS(true); // Enable data first
+if (! modem.TCPconnect("xxx.xxx.x.x", 80)) Serial.println(F("Failed to connect!")); // Connect to server via TCP
 ```
 ---
-## fona.TCPclose()
+## modem.TCPclose()
 ### Description
 Close TCP connection.
 
 Note: Must enable GPRS/data before using TCP functions.
 ### Syntax
-fona.TCPclose()
+modem.TCPclose()
 ### Parameters
 None
 ### Returns
@@ -1460,16 +1459,16 @@ None
 - False otherwise
 ### Example
 ```
-fona.TCPclose(); // Close TCP connection
+modem.TCPclose(); // Close TCP connection
 ```
 ---
-## fona.TCPconnected()
+## modem.TCPconnected()
 ### Description
 Check if currently connected to a TCP server.
 
 Note: Must enable GPRS/data before using TCP functions.
 ### Syntax
-fona.TCPconnected()
+modem.TCPconnected()
 ### Parameters
 None
 ### Returns
@@ -1477,16 +1476,16 @@ None
 - False otherwise
 ### Example
 ```
-bool isConnected = fona.TCPconnected();
+bool isConnected = modem.TCPconnected();
 ```
 ---
-## fona.TCPsend()
+## modem.TCPsend()
 ### Description
 Send data to the server over TCP connection. Must be already connected to a server to send data.
 
 Note: Must enable GPRS/data before using TCP functions.
 ### Syntax
-fona.TCPsend(packet, len)
+modem.TCPsend(packet, len)
 ### Parameters
 - **packet**: char array containing the data being sent
 - **len**: uint8_t packet length
@@ -1495,35 +1494,35 @@ fona.TCPsend(packet, len)
 - False otherwise
 ### Example
 ```
-fona.enableGPRS(true); // Enable data first
-if (! fona.TCPconnect("xxx.xxx.x.x", 80)) Serial.println(F("Failed to connect!")); // Connect to server via TCP
+modem.enableGPRS(true); // Enable data first
+if (! modem.TCPconnect("xxx.xxx.x.x", 80)) Serial.println(F("Failed to connect!")); // Connect to server via TCP
 
 // Now let's send data
 char packet[] = "testing 123!!!";
-if (! fona.TCPsend(packet, sizeof(packet))) Serial.println(F("Failed to send!"));
+if (! modem.TCPsend(packet, sizeof(packet))) Serial.println(F("Failed to send!"));
 
-fona.TCPclose(); // Close TCP connection
+modem.TCPclose(); // Close TCP connection
 ```
 ---
-## fona.TCPavailable()
+## modem.TCPavailable()
 ### Description
 Check how many bytes are available to read via TCP.
 ### Syntax
-fona.TCPavailable()
+modem.TCPavailable()
 ### Parameters
 None
 ### Returns
 uint16_t number of bytes available. Returns 0 if nothing is available.
 ### Example
 ```
-uint16_t numBytes = fona.TCPavailable();
+uint16_t numBytes = modem.TCPavailable();
 ```
 ---
-## fona.TCPread()
+## modem.TCPread()
 ### Description
 Read any available data via TCP.
 ### Syntax
-fona.TCPread(buffer, len)
+modem.TCPread(buffer, len)
 ### Parameters
 - **buffer**: char buffer to hold the contents
 - **len**: max length to read into the buffer
@@ -1531,12 +1530,12 @@ fona.TCPread(buffer, len)
 uint16_t number of bytes read
 ### Example
 ```
-fona.enableGPRS(true); // Enable data first
-if (! fona.TCPconnect("xxx.xxx.x.x", 80)) Serial.println(F("Failed to connect!")); // Connect to server via TCP
+modem.enableGPRS(true); // Enable data first
+if (! modem.TCPconnect("xxx.xxx.x.x", 80)) Serial.println(F("Failed to connect!")); // Connect to server via TCP
 
 // Now let's read data
 char replybuffer[255];
-uint16_t bytesRead = fona.TCPread(replybuffer, 250);
+uint16_t bytesRead = modem.TCPread(replybuffer, 250);
 
 if (bytesRead == 0) {
   Serial.println(F("Failed to read / nothing available!"));
@@ -1545,14 +1544,14 @@ else {
   Serial.print(F("Read ")); Serial.print(bytesRead); Serial.print(F(" bytes!"));
 }
 
-fona.TCPclose(); // Close TCP connection
+modem.TCPclose(); // Close TCP connection
 ```
 ---
-## fona.addRootCA()
+## modem.addRootCA()
 ### Description
-Add a root CA certificate for SSL to be used in TCP commands. To use it, set `#define SSL_FONA 1` in Adafruit_FONA.h. In Chrome, you can find a site's root CA by clicking on the padlock next to the URL / Certificate / Details / Copy to File / Base-64 encoded
+Add a root CA certificate for SSL to be used in TCP commands. To use it, set `#define BOTLETICS_SSL 1` in BotleticsSIM7000.h. In Chrome, you can find a site's root CA by clicking on the padlock next to the URL / Certificate / Details / Copy to File / Base-64 encoded
 ### Syntax
-fona.addRootCA(root_cert)
+modem.addRootCA(root_cert)
 ### Parameters
 - **root_cert**: char array of the root CA certificate
 ### Returns
@@ -1594,20 +1593,20 @@ const char root_ca = \
 "5DbjjjMwjAEy0ez47HL/FXZqJ5dzNc4PXPvL3ICMsQ/G/vYIFmqNXg==\n" \
 "-----END CERTIFICATE-----\n";
 
-fona.addRootCA(root_ca);
-fona.TCPconnect("dweet.io", 8883); // Connect with SSL
-fona.TCPsend("test", 5);
-fona.TCPclose();
+modem.addRootCA(root_ca);
+modem.TCPconnect("dweet.io", 8883); // Connect with SSL
+modem.TCPsend("test", 5);
+modem.TCPclose();
 // etc...
 ```
 ---
-## fona.MQTTconnect()
+## modem.MQTTconnect()
 ### Description
 Send the connect packet to the MQTT broker.
 
 Note: Must have data enabled and must connect to the server via TCP/UDP before using this command.
 ### Syntax
-fona.MQTTconnect(protocol, clientID, username, password)
+modem.MQTTconnect(protocol, clientID, username, password)
 ### Parameters
 - **protocol**: string defining the MQTT protocol. Ex: "MQTT" or "MQIsdp" (for CloudMQTT specifically)
 - **clientID**: string containing the client ID. This can be the device's IMEI number, custom name, etc.
@@ -1621,13 +1620,13 @@ fona.MQTTconnect(protocol, clientID, username, password)
 Please see the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for examples on how to use the MQTT functions.
 
 ---
-## fona.MQTTdisconnect()
+## modem.MQTTdisconnect()
 ### Description
 Send disconnect packet to the MQTT broker. **NOTE: FUNCTION IS UNDER CONSTRUCTION!**
 
 Note: Must have data enabled and must be connected to MQTT broker before using this command.
 ### Syntax
-fona.MQTTdisconnect()
+modem.MQTTdisconnect()
 ### Parameters
 None
 
@@ -1638,13 +1637,13 @@ None
 Please see the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for examples on how to use the MQTT functions.
 
 ---
-## fona.MQTTpublish()
+## modem.MQTTpublish()
 ### Description
 Publish data to an MQTT topic.
 
 Note: Must have data enabled and must be connected to MQTT broker before using this command.
 ### Syntax
-fona.MQTTpublish(topic, message)
+modem.MQTTpublish(topic, message)
 ### Parameters
 - **topic**: string MQTT topic (or channel) to publish data to
 - **message**: string packet content to send to the topic
@@ -1656,13 +1655,13 @@ fona.MQTTpublish(topic, message)
 Please see the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for examples on how to use the MQTT functions.
 
 ---
-## fona.MQTTsubscribe()
+## modem.MQTTsubscribe()
 ### Description
 Subscribe to an MQTT topic.
 
 Note: Must have data enabled and must be connected to MQTT broker before using this command.
 ### Syntax
-fona.MQTTsubscribe(topic, QoS)
+modem.MQTTsubscribe(topic, QoS)
 ### Parameters
 - **topic**: string MQTT topic (or channel) to publish data to
 - **QoS**: byte MQTT quality of service number
@@ -1674,13 +1673,13 @@ fona.MQTTsubscribe(topic, QoS)
 Please see the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for examples on how to use the MQTT functions.
 
 ---
-## fona.MQTTsubscribe()
+## modem.MQTTsubscribe()
 ### Description
 Unsubscribe to an MQTT topic. **NOTE: FUNCTION IS UNDER CONSTRUCTION!**
 
 Note: Must have data enabled and must be connected to MQTT broker before using this command.
 ### Syntax
-fona.MQTTunsubscribe(topic)
+modem.MQTTunsubscribe(topic)
 ### Parameters
 - **topic**: string MQTT topic (or channel) to unsubscribe from
 
@@ -1691,13 +1690,13 @@ fona.MQTTunsubscribe(topic)
 Please see the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for examples on how to use the MQTT functions.
 
 ---
-## fona.MQTTreceive()
+## modem.MQTTreceive()
 ### Description
 Unsubscribe to an MQTT topic. **NOTE: FUNCTION IS UNDER CONSTRUCTION!**
 
 Note: Must have data enabled and must be subscribed to an MQTT topic before using this command.
 ### Syntax
-fona.MQTTreceive(topic, buf, maxlen)
+modem.MQTTreceive(topic, buf, maxlen)
 ### Parameters
 - **topic**: string MQTT topic (or channel) to receive data from
 - **buf**: char buffer to hold the data content
@@ -1710,13 +1709,13 @@ fona.MQTTreceive(topic, buf, maxlen)
 Please see the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/IoT_Example/IoT_Example.ino) for examples on how to use the MQTT functions.
 
 ---
-## fona.MQTT_setParameter()
+## modem.MQTT_setParameter()
 ### Description
-Sets the MQTT parameters (see MQTT app note for more details on parameter values). One must use the fona.MQTT_connect(true) command to actually invoke the MQTT connection.
+Sets the MQTT parameters (see MQTT app note for more details on parameter values). One must use the modem.MQTT_connect(true) command to actually invoke the MQTT connection.
 
 Note: This is only for the SIM7000 and will not work on 2G or 3G modules.
 ### Syntax
-fona.MQTT_setParameter(parameterTag, parameterValue, serverPort)
+modem.MQTT_setParameter(parameterTag, parameterValue, serverPort)
 ### Parameters
 - **parameterTag**: string parameter tag. Can be "CLIENTID", "URL", "KEEPTIME", "CLEANSS", "USERNAME", "PASSWORD", "QOS", "TOPIC", "MESSAGE", or "RETAIN"
 - **parameterValue**: string parameter value corresponding to the parameter tag
@@ -1729,13 +1728,13 @@ fona.MQTT_setParameter(parameterTag, parameterValue, serverPort)
 Please see the [SIM7000_MQTT_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/SIM7000_MQTT_Demo/SIM7000_MQTT_Demo.ino) for how to use the MQTT functions.
 
 ---
-## fona.MQTT_connect()
+## modem.MQTT_connect()
 ### Description
-Connects to or disconnects from the MQTT server with the AT+SMCONN or AT+SMDISC commands after setting MQTT parameters with the fona.MQTT_setParameter() function.
+Connects to or disconnects from the MQTT server with the AT+SMCONN or AT+SMDISC commands after setting MQTT parameters with the modem.MQTT_setParameter() function.
 
 Note: This is only for the SIM7000 and will not work on 2G or 3G modules.
 ### Syntax
-fona.MQTT_connect(yesno)
+modem.MQTT_connect(yesno)
 ### Parameters
 - **yesno**: bool true or false for connect or disconnect
 
@@ -1746,13 +1745,13 @@ fona.MQTT_connect(yesno)
 Please see the [SIM7000_MQTT_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/SIM7000_MQTT_Demo/SIM7000_MQTT_Demo.ino) for how to use the MQTT functions.
 
 ---
-## fona.MQTT_connectionStatus()
+## modem.MQTT_connectionStatus()
 ### Description
 Gets the current MQTT connection status.
 
 Note: This is only for the SIM7000 and will not work on 2G or 3G modules.
 ### Syntax
-fona.MQTT_connectionStatus()
+modem.MQTT_connectionStatus()
 ### Parameters
 None
 
@@ -1763,13 +1762,13 @@ None
 Please see the [SIM7000_MQTT_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/SIM7000_MQTT_Demo/SIM7000_MQTT_Demo.ino) for how to use the MQTT functions.
 
 ---
-## fona.MQTT_subscribe()
+## modem.MQTT_subscribe()
 ### Description
 Subscribes to a specified MQTT topic with quality of service (QoS) setting.
 
 Note: This is only for the SIM7000 and will not work on 2G or 3G modules.
 ### Syntax
-fona.MQTT_subscribe(topic, QoS)
+modem.MQTT_subscribe(topic, QoS)
 ### Parameters
 - **topic**: string MQTT topic name to subscribe to
 - **QoS**: byte quality of service, from 0-2
@@ -1781,13 +1780,13 @@ fona.MQTT_subscribe(topic, QoS)
 Please see the [SIM7000_MQTT_Demo sketch]( https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/SIM7000_MQTT_Demo/SIM7000_MQTT_Demo.ino) for how to use the MQTT functions.
 
 ---
-## fona.MQTT_unsubscribe()
+## modem.MQTT_unsubscribe()
 ### Description
 Unsubscribe from MQTT topic.
 
 Note: This is only for the SIM7000 and will not work on 2G or 3G modules.
 ### Syntax
-fona.MQTT_unsubscribe(topic)
+modem.MQTT_unsubscribe(topic)
 ### Parameters
 - **topic**: string MQTT topic name to unsubscribe from
 
@@ -1798,13 +1797,13 @@ fona.MQTT_unsubscribe(topic)
 Please see the [SIM7000_MQTT_Demo sketch]( https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/SIM7000_MQTT_Demo/SIM7000_MQTT_Demo.ino) for how to use the MQTT functions.
 
 ---
-## fona.MQTT_publish()
+## modem.MQTT_publish()
 ### Description
 Publish a message to an MQTT topic.
 
 Note: This is only for the SIM7000 and will not work on 2G or 3G modules.
 ### Syntax
-fona.MQTT_publish(topic, message, contentLength, QoS, retain)
+modem.MQTT_publish(topic, message, contentLength, QoS, retain)
 ### Parameters
 - **topic**: string MQTT topic name to send message to
 - **message**: string message to send to the topic, up to 512 bytes long
@@ -1819,13 +1818,13 @@ fona.MQTT_publish(topic, message, contentLength, QoS, retain)
 Please see the [SIM7000_MQTT_Demo sketch]( https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/SIM7000_MQTT_Demo/SIM7000_MQTT_Demo.ino) for how to use the MQTT functions.
 
 ---
-## fona.MQTT_dataFormatHex()
+## modem.MQTT_dataFormatHex()
 ### Description
 Change MQTT data format to hex or back to normal.
 
 Note: This is only for the SIM7000 and will not work on 2G or 3G modules.
 ### Syntax
-fona.MQTT_dataFormatHex(yesno)
+modem.MQTT_dataFormatHex(yesno)
 ### Parameters
 - **yesno**: bool true or false (hex or normal)
 
@@ -1836,11 +1835,11 @@ fona.MQTT_dataFormatHex(yesno)
 Please see the [SIM7000_MQTT_Demo sketch]( https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/SIM7000_MQTT_Demo/SIM7000_MQTT_Demo.ino) for how to use the MQTT functions.
 
 ---
-## fona.FTP_connect()
+## modem.FTP_connect()
 ### Description
 Connect to FTP server.
 ### Syntax
-fona.FTP_connect(serverIP, port, username, password)
+modem.FTP_connect(serverIP, port, username, password)
 ### Parameters
 - **serverIP**: string of server IP address
 - **port**: uint16_t port number
@@ -1853,11 +1852,11 @@ fona.FTP_connect(serverIP, port, username, password)
 Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
 
 ---
-## fona.FTP_Quit()
+## modem.FTP_Quit()
 ### Description
 Quit FTP.
 ### Syntax
-fona.FTP_Quit()
+modem.FTP_Quit()
 ### Parameters
 None
 ### Returns
@@ -1867,11 +1866,11 @@ None
 Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
 
 ---
-## fona.FTP_Rename()
+## modem.FTP_Rename()
 ### Description
 Rename a file on FTP server.
 ### Syntax
-fona.FTP_Rename(filePath, oldName, newName)
+modem.FTP_Rename(filePath, oldName, newName)
 ### Parameters
 - **filePath**: string with file path. Ex: "/" for root directory, "/photos/cats/" to get into another directory, etc.
 - **oldName**: string with old name of file. Ex: "lame123"
@@ -1883,11 +1882,11 @@ fona.FTP_Rename(filePath, oldName, newName)
 Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
 
 ---
-## fona.FTP_Delete()
+## modem.FTP_Delete()
 ### Description
 Delete a file from FTP server.
 ### Syntax
-fona.FTP_Delete(fileName, filePath)
+modem.FTP_Delete(fileName, filePath)
 ### Parameters
 - **fileName**: string with name of the file to delete. Ex: "deleteMe.txt"
 - **filePath**: string with file path. Ex: "/" for root directory, "/photos/cats/" to get into another directory, etc.
@@ -1898,11 +1897,11 @@ fona.FTP_Delete(fileName, filePath)
 Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
 
 ---
-## fona.FTP_MDTM()
+## modem.FTP_MDTM()
 ### Description
 Get the last modification time (MDTM) of a file on the FTP server.
 ### Syntax
-fona.FTP_MDTM(fileName, filePath, &year, &month, &day, &hour, &minute, &second)
+modem.FTP_MDTM(fileName, filePath, &year, &month, &day, &hour, &minute, &second)
 ### Parameters
 - **fileName**: string with name of the file to get a timestamp of. Ex: "updated.txt"
 - **filePath**: string with file path. Ex: "/" for root directory, "/photos/cats/" to get into another directory, etc.
@@ -1919,13 +1918,13 @@ fona.FTP_MDTM(fileName, filePath, &year, &month, &day, &hour, &minute, &second)
 Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
 
 ---
-## fona.FTP_GET()
+## modem.FTP_GET()
 ### Description
 Perform an FTP GET request to read data from the server. Automatically uses extended GET when requested number of bytes exceeds 1024 bytes.
 
 **NOTE: Function not fully tested!**
 ### Syntax
-fona.FTP_GET(fileName, filePath, numBytes)
+modem.FTP_GET(fileName, filePath, numBytes)
 ### Parameters
 - **fileName**: string with name of the file to read data from. Ex: "plzdontread.txt"
 - **filePath**: string with file path. Ex: "/" for root directory, "/confidential/" to get into another directory, etc.
@@ -1936,13 +1935,13 @@ char buffer containing the data read from the file.
 Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
 
 ---
-## fona.FTP_PUT()
+## modem.FTP_PUT()
 ### Description
 Perform an FTP PUT request to write data to a file on the server. Automatically uses extended PUT when number of bytes exceeds 1024 bytes.
 
 **NOTE: Function not fully tested!**
 ### Syntax
-fona.FTP_PUT(fileName, filePath, content, numBytes)
+modem.FTP_PUT(fileName, filePath, content, numBytes)
 ### Parameters
 - **fileName**: string with name of the file to read data from. Ex: "plzdontread.txt"
 - **filePath**: string with file path. Ex: "/" for root directory, "/confidential/" to get into another directory, etc.
@@ -1956,11 +1955,11 @@ fona.FTP_PUT(fileName, filePath, content, numBytes)
 Please see the [FTP_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/FTP_Demo/FTP_Demo.ino) for examples on how to use the FTP functions.
 
 ---
-## fona.HTTP_init()
+## modem.HTTP_init()
 ### Description
 Initialize HTTP with AT+HTTPINIT command.
 ### Syntax
-fona.HTTP_init()
+modem.HTTP_init()
 ### Parameters
 None
 ### Returns
@@ -1968,14 +1967,14 @@ None
 - False otherwise
 ### Example
 ```
-fona.HTTP_init(); // Initialize HTTP
+modem.HTTP_init(); // Initialize HTTP
 ```
 ---
-## fona.HTTP_term()
+## modem.HTTP_term()
 ### Description
 Terminate HTTP with AT+HTTPTERM command.
 ### Syntax
-fona.HTTP_term()
+modem.HTTP_term()
 ### Parameters
 None
 ### Returns
@@ -1983,14 +1982,14 @@ None
 - False otherwise
 ### Example
 ```
-fona.HTTP_term(); // Terminate HTTP
+modem.HTTP_term(); // Terminate HTTP
 ```
 ---
-## fona.HTTP_para_start()
+## modem.HTTP_para_start()
 ### Description
 Start HTTP parameters with AT+HTTPPARA command. Note: this does not actually finish the AT command! See other HTTP functions for explanation.
 ### Syntax
-fona.HTTP_para_start(parameter, quoted)
+modem.HTTP_para_start(parameter, quoted)
 ### Parameters
 - **parameter**: flash string with parameter to set. Ex: F("URL") or F("CONTENT")
 - **quoted**: bool true or false for parameter to be in quotes or not
@@ -1999,14 +1998,14 @@ Nothing
 ### Example
 ```
 // The following line prints this: AT+HTTPPARA="URL","
-fona.HTTP_para_start(F("URL"), true);
+modem.HTTP_para_start(F("URL"), true);
 ```
 ---
-## fona.HTTP_para_end()
+## modem.HTTP_para_end()
 ### Description
 Low-level function to end the AT+HTTPPARA command based on quoted or not. Note: this is not a complete AT command! See next function for a function that runs a full command.
 ### Syntax
-fona.HTTP_para_end(quoted)
+modem.HTTP_para_end(quoted)
 ### Parameters
 - **quoted**: bool true or false for parameter to be in quotes or not
 ### Returns
@@ -2014,18 +2013,18 @@ fona.HTTP_para_end(quoted)
 - False otherwise
 ### Example
 ```
-fona.HTTP_init(); // Begin HTTP
-fona.HTTP_para_start(F("URL")); // Star the AT+HTTPPARA command
-fonaSS.println("dweet.io/dweet/for/device123?foo=bar"); // Print the actual value using software/hardware serial
-fona.HTTP_para_end(true); // Finish the AT command
+modem.HTTP_init(); // Begin HTTP
+modem.HTTP_para_start(F("URL")); // Star the AT+HTTPPARA command
+modemSS.println("dweet.io/dweet/for/device123?foo=bar"); // Print the actual value using software/hardware serial
+modem.HTTP_para_end(true); // Finish the AT command
 // In total, this sends the command AT+HTTPPARA="URL","dweet.io/dweet/for/device123?foo=bar"
 ```
 ---
-## fona.HTTP_para()
+## modem.HTTP_para()
 ### Description
 Set HTTP parameters with the AT+HTTPPARA command.
 ### Syntax
-fona.HTTP_para(parameter, value)
+modem.HTTP_para(parameter, value)
 ### Parameters
 - **parameter**: flash string with parameter to set. Ex: F("URL") or F("CONTENT")
 - **value**: (string, flash string, or int32_t) value of the parameter. Ex: "dweet.io/dweet/for/device123?foo=bar"
@@ -2034,14 +2033,14 @@ fona.HTTP_para(parameter, value)
 - False otherwise
 ### Example
 ```
-fona.HTTP_para(F("URL"), "dweet.io/dweet/for/device123?foo=bar"); // Set HTTP URL
+modem.HTTP_para(F("URL"), "dweet.io/dweet/for/device123?foo=bar"); // Set HTTP URL
 ```
 ---
-## fona.HTTP_data()
+## modem.HTTP_data()
 ### Description
 Input HTTP data with the AT+HTTPDATA command.
 ### Syntax
-fona.HTTP_data(size, maxTime)
+modem.HTTP_data(size, maxTime)
 ### Parameters
 - **size**: uint32_t size of the data to input
 - **maxTime**: uint32_t max time (in ms) before timing out, 10s by default
@@ -2050,14 +2049,14 @@ fona.HTTP_data(size, maxTime)
 - False otherwise
 ### Example
 ```
-fona.HTTP_data(120, 15000); // Run the command AT+HTTPDATA=32,15000
+modem.HTTP_data(120, 15000); // Run the command AT+HTTPDATA=32,15000
 ```
 ---
-## fona.HTTP_action()
+## modem.HTTP_action()
 ### Description
 Use the AT+HTTPACTION command.
 ### Syntax
-fona.HTTP_action(method, status, datalen, timeout)
+modem.HTTP_action(method, status, datalen, timeout)
 ### Parameters
 - **method**: uint8_t desired method, 0 for HTTP GET request or 1 for HTTP POST request.
 - **status**: uint16_t number to store the HTTP status code
@@ -2067,14 +2066,14 @@ fona.HTTP_action(method, status, datalen, timeout)
 - True if the AT command ran successfully
 - False otherwise
 ### Example
-See HTTP_GET_start() function in Adafruit_FONA.cpp library file.
+See HTTP_GET_start() function in BotleticsSIM7000.cpp library file.
 
 ---
-## fona.HTTP_readall()
+## modem.HTTP_readall()
 ### Description
 Read the HTTP server response with the AT+HTTPREAD command.
 ### Syntax
-fona.HTTP_readall(datalen)
+modem.HTTP_readall(datalen)
 ### Parameters
 - **datalen**: uint16_t expected length of the data to be read
 ### Returns
@@ -2082,14 +2081,14 @@ fona.HTTP_readall(datalen)
 - False otherwise
 ### Example
 ```
-fona.HTTP_readall(150); // Read server response, expecting to read exactly 150 bytes
+modem.HTTP_readall(150); // Read server response, expecting to read exactly 150 bytes
 ```
 ---
-## fona.HTTP_ssl()
+## modem.HTTP_ssl()
 ### Description
 Enable or disable SSL for HTTP using the AT+HTTPSSL command. Only works for SIM800.
 ### Syntax
-fona.HTTP_ssl(onoff)
+modem.HTTP_ssl(onoff)
 ### Parameters
 - **onoff**: True or false (enable or disable)
 ### Returns
@@ -2097,14 +2096,14 @@ fona.HTTP_ssl(onoff)
 - False otherwise
 ### Example
 ```
-fona.HTTP_ssl(true); // Set up HTTP to use SSL
+modem.HTTP_ssl(true); // Set up HTTP to use SSL
 ```
 ---
-## fona.HTTP_GET_start()
+## modem.HTTP_GET_start()
 ### Description
 High-level function to perform an HTTP GET request.
 ### Syntax
-fona.begin(url, status, datalen)
+modem.begin(url, status, datalen)
 ### Parameters
 - **url**: char array containing the URL
 - **status**: uint16_t for storing HTTP status code
@@ -2115,11 +2114,11 @@ fona.begin(url, status, datalen)
 ### Example
 See the "w" command in the [LTE_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/LTE_Demo/LTE_Demo.ino)
 ---
-## fona.HTTP_GET_end()
+## modem.HTTP_GET_end()
 ### Description
 End HTTP. Calls the function HTTP_term() and written by Adafruit probably just for the sake of naming the function to match the HTTP_GET_start() command.
 ### Syntax
-fona.HTTP_GET_end()
+modem.HTTP_GET_end()
 ### Parameters
 None
 ### Returns
@@ -2127,14 +2126,14 @@ None
 - False otherwise
 ### Example
 ```
-fona.HTTP_GET_end(); // Quit HTTP
+modem.HTTP_GET_end(); // Quit HTTP
 ```
 ---
-## fona.HTTP_POST_start()
+## modem.HTTP_POST_start()
 ### Description
 High-level function to perform an HTTP POST request.
 ### Syntax
-fona.HTTP_POST_start(url, contenttype, postdata, postdatalen, status, datalen)
+modem.HTTP_POST_start(url, contenttype, postdata, postdatalen, status, datalen)
 ### Parameters
 - **url**: string containing the URL
 - **contenttype**: flash string value of the HTTP Conten-Type header. Ex: F("text/plain")
@@ -2148,11 +2147,11 @@ fona.HTTP_POST_start(url, contenttype, postdata, postdatalen, status, datalen)
 ### Example
 See the "W" command in the [LTE_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/LTE_Demo/LTE_Demo.ino)
 ---
-## fona.HTTP_POST_end()
+## modem.HTTP_POST_end()
 ### Description
 End HTTP. Calls the function HTTP_term() and written by Adafruit probably just for the sake of naming the function to match the HTTP_POST_start() command.
 ### Syntax
-fona.HTTP_POST_end()
+modem.HTTP_POST_end()
 ### Parameters
 None
 ### Returns
@@ -2160,28 +2159,28 @@ None
 - False otherwise
 ### Example
 ```
-fona.HTTP_POST_end(); // Quit HTTP
+modem.HTTP_POST_end(); // Quit HTTP
 ```
 ---
-## fona.setUserAgent()
+## modem.setUserAgent()
 ### Description
-Set the user agent, "FONA" by default if not explicitly set.
+Set the user agent, "modem" by default if not explicitly set.
 ### Syntax
-fona.setUserAgent(useragent)
+modem.setUserAgent(useragent)
 ### Parameters
 - **useragent**: flash string user agent
 ### Returns
 Nothing
 ### Example
 ```
-fona.setUserAgent(F("myAmazingDevice"));
+modem.setUserAgent(F("myAmazingDevice"));
 ```
 ---
-## fona.setHTTPSRedirect()
+## modem.setHTTPSRedirect()
 ### Description
 Enables redirects by setting the "REDIR" parameter to 1 in the AT+HTTPPARA command.
 ### Syntax
-fona.setHTTPSRedirect(onoff)
+modem.setHTTPSRedirect(onoff)
 ### Parameters
 - **onoff**: True or false (enable or disable)
 ### Returns
@@ -2189,16 +2188,16 @@ fona.setHTTPSRedirect(onoff)
 - False otherwise
 ### Example
 ```
-fona.setHTTPSRedirect(true); // Enable redirects
+modem.setHTTPSRedirect(true); // Enable redirects
 ```
 ---
-## fona.HTTP_connect()
+## modem.HTTP_connect()
 ### Description
 Connects to a server via HTTP
 
 Note: This is only for the LTE class and will not work on 2G or 3G modules. By default, sets max body length to 1024 bytes and max header length to 350 bytes
 ### Syntax
-fona.HTTP_connect(server)
+modem.HTTP_connect(server)
 ### Parameters
 - **server**: char array containing the server IP address or URL. Ex: "http://dweet.io" or "http://httpbin.org"
 ### Returns
@@ -2206,16 +2205,16 @@ fona.HTTP_connect(server)
 - False otherwise
 ### Example
 ```
-fona.HTTP_connect("http://httpbin.org");
+modem.HTTP_connect("http://httpbin.org");
 ```
 ---
-## fona.HTTP_addHeader()
+## modem.HTTP_addHeader()
 ### Description
 Add HTTP header.
 
 Note: This is only for the LTE class and will not work on 2G or 3G modules.
 ### Syntax
-fona.HTTP_addHeader(type, value, maxlen)
+modem.HTTP_addHeader(type, value, maxlen)
 ### Parameters
 - **type**: string with the HTTP header. Ex: "User-Agent", "Connection", etc.
 - **value**: string with the value corresponding to the header
@@ -2225,19 +2224,19 @@ fona.HTTP_addHeader(type, value, maxlen)
 - False otherwise
 ### Example
 ```
-fona.HTTP_addHeader("User-Agent", "SIM7070", 7);
-fona.HTTP_addHeader("Cache-control", "no-cache", 8);
-fona.HTTP_addHeader("Connection", "keep-alive", 10);
-fona.HTTP_addHeader("Accept", "*\"*", 3);
+modem.HTTP_addHeader("User-Agent", "SIM7070", 7);
+modem.HTTP_addHeader("Cache-control", "no-cache", 8);
+modem.HTTP_addHeader("Connection", "keep-alive", 10);
+modem.HTTP_addHeader("Accept", "*\"*", 3);
 ```
 ---
-## fona.HTTP_addPara()
+## modem.HTTP_addPara()
 ### Description
 Add HTTP parameter.
 
 Note: This is only for the LTE class and will not work on 2G or 3G modules.
 ### Syntax
-fona.HTTP_addPara(key, value, maxlen)
+modem.HTTP_addPara(key, value, maxlen)
 ### Parameters
 - **key**: string with the HTTP parameter
 - **value**: string with the value corresponding to the parameter
@@ -2248,17 +2247,17 @@ fona.HTTP_addPara(key, value, maxlen)
 ### Example
 ```
 // Add JSON body parameters for HTTP POST
-fona.HTTP_addPara("temperature", "21.8", 11);
-fona.HTTP_addPara("humidity", "57.5", 8);
+modem.HTTP_addPara("temperature", "21.8", 11);
+modem.HTTP_addPara("humidity", "57.5", 8);
 ```
 ---
-## fona.HTTP_GET()
+## modem.HTTP_GET()
 ### Description
 Perform HTTP GET request.
 
 Note: This is only for the LTE class and will not work on 2G or 3G modules.
 ### Syntax
-fona.HTTP_GET(URI)
+modem.HTTP_GET(URI)
 ### Parameters
 - **URI**: query string with name/value pairs
 ### Returns
@@ -2266,17 +2265,17 @@ fona.HTTP_GET(URI)
 - False otherwise
 ### Example
 ```
-fona.HTTP_connect("http://dweet.io");
-fona.HTTP_GET("/dweet/for/{device_ID}?temperature=21.3&humidity=56.7");
+modem.HTTP_connect("http://dweet.io");
+modem.HTTP_GET("/dweet/for/{device_ID}?temperature=21.3&humidity=56.7");
 ```
 ---
-## fona.HTTP_POST()
+## modem.HTTP_POST()
 ### Description
 Perform HTTP POST request.
 
 Note: This is only for the LTE class and will not work on 2G or 3G modules.
 ### Syntax
-fona.HTTP_POST(URI, body, bodylen)
+modem.HTTP_POST(URI, body, bodylen)
 ### Parameters
 - **URI**: string with the URI
 - **body**: string with the JSON body
@@ -2286,17 +2285,17 @@ fona.HTTP_POST(URI, body, bodylen)
 - False otherwise
 ### Example
 ```
-fona.HTTP_connect("http://dweet.io"); // Connect to server
-fona.HTTP_addHeader("Content-Type", "application/json", 16); // Add header if needed
+modem.HTTP_connect("http://dweet.io"); // Connect to server
+modem.HTTP_addHeader("Content-Type", "application/json", 16); // Add header if needed
 char body[100] = "{\"temp\":21.3,\"humidity\":56.7}"; // Format JSON body
-fona.HTTP_POST("/dweet/for/{device_ID}", body, strlen(body)); // HTTP POST
+modem.HTTP_POST("/dweet/for/{device_ID}", body, strlen(body)); // HTTP POST
 ```
 ---
-## fona.setPWM()
+## modem.setPWM()
 ### Description
 Generate pulse width modulation (PWM) for buzzer. Only works for SIM800 and SIM808.
 ### Syntax
-fona.setPWM(freq, duty)
+modem.setPWM(freq, duty)
 ### Parameters
 - **freq**: uint16_t frequency, 0-2000 Hz (0 turns it off)
 - **duty**: uint8_t PWM duty cycle, 50% by default
@@ -2305,14 +2304,14 @@ fona.setPWM(freq, duty)
 - False otherwise
 ### Example
 ```
-fona.setPWM(1000); // Set to 1kHz
+modem.setPWM(1000); // Set to 1kHz
 ```
 ---
-## fona.callPhone()
+## modem.callPhone()
 ### Description
 Call a phone!
 ### Syntax
-fona.callPhone(phonenum)
+modem.callPhone(phonenum)
 ### Parameters
 - **phonenum**: string with the phone number, including country code but only digits (excluding "+" sign or dashes). Ex: if your phone number is +1 222-333-4444 then you should use "12223334444"
 ### Returns
@@ -2322,7 +2321,7 @@ fona.callPhone(phonenum)
 ```
 const char * phone_number = "12223334444"; // Include country code but only numbers!
 
-if (!fona.callPhone(phone_number)) {
+if (!modem.callPhone(phone_number)) {
   Serial.println(F("Call failed"));
 }
 else {
@@ -2330,11 +2329,11 @@ else {
 }
 ```
 ---
-## fona.getCallStatus()
+## modem.getCallStatus()
 ### Description
 Get the current call status.
 ### Syntax
-fona.getCallStatus()
+modem.getCallStatus()
 ### Parameters
 None
 ### Returns
@@ -2345,7 +2344,7 @@ uint8_t call status, either one of the values below. Returns 1 if failed.
 - 4 - Call in progress
 ### Example
 ```
-uint8_t callstat = fona.getCallStatus();
+uint8_t callstat = modem.getCallStatus();
 
 switch (callstat) {
   case 0: Serial.println(F("Ready")); break;
@@ -2356,11 +2355,11 @@ switch (callstat) {
 }
 ```
 ---
-## fona.hangUp()
+## modem.hangUp()
 ### Description
 Hang up from a call.
 ### Syntax
-fona.hangUp()
+modem.hangUp()
 ### Parameters
 None
 ### Returns
@@ -2368,7 +2367,7 @@ None
 - False otherwise
 ### Example
 ```
-if (! fona.hangUp()) {
+if (! modem.hangUp()) {
   Serial.println(F("Failed"));
 }
 else {
@@ -2376,11 +2375,11 @@ else {
 }
 ```
 ---
-## fona.pickUp()
+## modem.pickUp()
 ### Description
 Pick up an incoming phone call.
 ### Syntax
-fona.pickUp()
+modem.pickUp()
 ### Parameters
 None
 ### Returns
@@ -2388,7 +2387,7 @@ None
 - False otherwise
 ### Example
 ```
-if (! fona.pickUp()) {
+if (! modem.pickUp()) {
   Serial.println(F("Failed"));
 }
 else {
@@ -2396,11 +2395,11 @@ else {
 }
 ```
 ---
-## fona.callerIdNotification()
+## modem.callerIdNotification()
 ### Description
 Set calling line identification presentation parameters. This feature allows you to set up an interrupt whenever the modem receives a phone call.
 ### Syntax
-fona.callerIdNotification(onoff, interrupt)
+modem.callerIdNotification(onoff, interrupt)
 ### Parameters
 - **onoff**: True or false (enable or disable)
 - **interrupt**: uint8_t interrupt pin number. See the Arduino [attachInterrupt() function](https://www.arduino.cc/reference/en/language/functions/external-interrupts/attachinterrupt/) for more details.
@@ -2413,11 +2412,11 @@ fona.callerIdNotification(onoff, interrupt)
 callerIdNotification(true, 0); // Enable interrupt on digital pin 2 (INT0)
 ```
 ---
-## fona.incomingCallNumber()
+## modem.incomingCallNumber()
 ### Description
 Extract the number of the caller.
 ### Syntax
-fona.incomingCallNumber(phonenum)
+modem.incomingCallNumber(phonenum)
 ### Parameters
 - **phonenum**: char buffer to hold the caller's number
 ### Returns
@@ -2427,7 +2426,7 @@ fona.incomingCallNumber(phonenum)
 ```
 char callerNumber[12]; // Buffer to hold the phone number
 
-if (! fona.incomingCallNumber() ) {
+if (! modem.incomingCallNumber() ) {
   Serial.println(F("No incoming call!"));
 }
 else {
@@ -2436,11 +2435,11 @@ else {
 }
 ```
 ---
-## fona.expectReply()
+## modem.expectReply()
 ### Description
 Read available lines into the buffer and check for a specific reply from the module. Use this command after sending an AT command to the module.
 ### Syntax
-fona.expectReply(reply, timeout)
+modem.expectReply(reply, timeout)
 ### Parameters
 - **reply**: flash string of the expected reply. Ex: F("OK") or F("DOWNLOAD")
 - **timeout**: uint16_t timeout in milliseconds, 10s by default
@@ -2455,11 +2454,11 @@ fona.expectReply(reply, timeout)
 // several parts.
 const char * APN = "hologram";
 
-fonaSS.print("AT+CGDCONT=1,\"IP\",");
-fonaSS.println(APN);
+modemSS.print("AT+CGDCONT=1,\"IP\",");
+modemSS.println(APN);
 
 // Read the reply and see if it matches "OK"
-if (! fona.expectReply(F("OK")) ) {
+if (! modem.expectReply(F("OK")) ) {
   Serial.println(F("Command failed!"));
 }
 else {
@@ -2467,11 +2466,11 @@ else {
 }
 ```
 ---
-## fona.sendCheckReply()
+## modem.sendCheckReply()
 ### Description
 Send a command and check the reply for a specific response.
 ### Syntax
-fona.sendCheckReply(send, reply, timeout)
+modem.sendCheckReply(send, reply, timeout)
 ### Parameters
 - **send**: string or flash string of the command being sent
 - **reply**: string or flash string of the expected reply
@@ -2482,7 +2481,7 @@ fona.sendCheckReply(send, reply, timeout)
 ### Example
 ```
 // Send command "AT+CREG?" and expect "OK" reply with 1s timeout
-if (! fona.sendCheckReply("AT+CREG?", "OK", 1000) ) {
+if (! modem.sendCheckReply("AT+CREG?", "OK", 1000) ) {
   Serial.println(F("Command failed!"));
 }
 else {
