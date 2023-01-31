@@ -1,4 +1,4 @@
-Here I'll attempt to concisely describe all available Arduino functions provided by the library, categorized by function.
+Here I'll attempt to concisely describe all available Arduino functions provided by the library, categorized by function. The source code has moved from this repo to [another repo](https://github.com/botletics/Botletics-SIM7000) to meet Arduino's library manager specifications.
 
 Some notes:
 - All the functions below can be modified in the BotleticsSIM7000.cpp and BotleticsSIM7000.h library files. The example snippets of code below may or may not be fully functional to be directly compiled and are only for reference. Relevant parts of code may need to be included and should be inferred from the example and comments provided.
