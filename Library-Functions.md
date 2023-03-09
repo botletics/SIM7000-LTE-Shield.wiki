@@ -927,7 +927,7 @@ modem.sendSMS(phoneNum, message)
 - False if unsuccessful
 ### Example
 ```
-const char * phone_number = "12223334567"; // Include country code, only numbers
+const char * phone_number = "0012223334567"; // Include 3-digit country code, only numbers
 const char * text_message = "All ur base ar belong 2 us!";
 
 if (!modem.sendSMS(phoneNum, textMessage)) {
