@@ -1,14 +1,14 @@
-**UPDATE (7/22/19)**: Please see the [SIM7000_MQTT_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/SIM7000_MQTT_Demo/SIM7000_MQTT_Demo.ino) for an example on how to implement the newly-added dedicated MQTT functions for the SIM7000. Tested on SIM7000A running 1351B03SIM7000A firmware and also on 1351B04SIM7000A firmware.
+**UPDATE (7/22/19)**: Please see the [SIM70X0_MQTT_Demo sketch](https://github.com/botletics/Botletics-SIM7000/blob/main/examples/SIM70X0_MQTT_Demo/SIM70X0_MQTT_Demo.ino) for an example on how to implement the newly-added dedicated MQTT functions for the SIM7000. Tested on SIM7000A running 1351B03SIM7000A firmware and also on 1351B04SIM7000A firmware.
 
 **HTTPS NOTE (12/3/22)**: For more info on HTTPS commands, please check out [this page](https://gist.github.com/baconcheese113/1f0264727fce3fa51a5bb06fa031aed2)
 
 ## Intro
 A great way to use the SIM7000 shield is for asset tracking. This can be used in many situations for things like fleet management (like seeing where pizza delivery vehicles are) and is a great way to test the GPS and remote capabilities of your device!
 
-In this tutorial we'll be going over the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/tree/master/Code/examples/IoT_Example) which you can find on Github. This example allows you to send GPS, temperature, and supply voltage data to the cloud with HTTP GET and POST requests as well as via MQTT. If you're only interested in sending to Adafruit IO via MQTT then please take a look at the [AdafruitIO_MQTT_Demo](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/AdafruitIO_MQTT_Demo/AdafruitIO_MQTT_Demo.ino) example sketch.
+In this tutorial we'll be going over the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/tree/master/Code/examples/IoT_Example) which you can find on Github. This example allows you to send GPS, temperature, and supply voltage data to the cloud with HTTP GET and POST requests as well as via MQTT. If you're only interested in sending to Adafruit IO via MQTT then please take a look at the [AdafruitIO_MQTT_Demo](https://github.com/botletics/Botletics-SIM7000/blob/main/examples/AdafruitIO_MQTT_Demo/AdafruitIO_MQTT_Demo.ino) example sketch.
 
 ## Prerequisite
-If you haven't already, please see the previous tutorials to get your shield set up with the [LTE_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/tree/master/Code/examples/LTE_Demo) and make sure it's connecting to the network and successfully sending data to the cloud using the "2" command!
+If you haven't already, please see the previous tutorials to get your shield set up with the [LTE_Demo sketch](https://github.com/botletics/Botletics-SIM7000/blob/main/examples/LTE_Demo/LTE_Demo.ino) and make sure it's connecting to the network and successfully sending data to the cloud using the "2" command!
 
 ## Defining Transfer Protocol
 Before we move on, let's briefly talk about the different methods of sending data. Currently there are three main methods of sending data to the cloud with the example sketch:
