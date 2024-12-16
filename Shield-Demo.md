@@ -1,6 +1,6 @@
 Go back to File -> Examples -> Adafruit FONA Library and choose the appropriate demo sketch:
 
-* If you are using Arduino Uno, Mega, or other AVR microcontroller choose the [LTE_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/LTE_Demo/LTE_Demo.ino).
+* If you are using Arduino Uno, Mega, or other AVR microcontroller choose the [LTE_Demo sketch](https://github.com/botletics/Botletics-SIM7000/blob/main/examples/LTE_Demo/LTE_Demo.ino).
 * If you're using an ESP8266 you should also select the LTE_Demo sketch above but follow the comments to make some very minor changes for the software serial initialization!
 * If you're using a SAMD microcontroller (like Arduino Zero, Adafruit M0, or other ATSAMD21 microcontroller) then use the [SAMD_LTE_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/tree/master/Code/examples/SAMD_LTE_Demo) and physically wire up the TX/RX of the shield to hardware serial port on the SAMD microcontroller board.
 * If you're concerned about the sketch taking up too much memory on your microcontroller (like on the ATmega32u4 boards like Arduino Leonardo), you can use the [SIM7XXX_LTE_Demo sketch](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Code/examples/SIM7XXX_LTE_Demo/SIM7XXX_LTE_Demo.ino) instead, but note that this sketch only supports the LTE modems (SIM7000/SIM7500).
