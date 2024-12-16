@@ -5,7 +5,7 @@
 ## Intro
 A great way to use the SIM7000 shield is for asset tracking. This can be used in many situations for things like fleet management (like seeing where pizza delivery vehicles are) and is a great way to test the GPS and remote capabilities of your device!
 
-In this tutorial we'll be going over the [IoT_Example sketch](https://github.com/botletics/SIM7000-LTE-Shield/tree/master/Code/examples/IoT_Example) which you can find on Github. This example allows you to send GPS, temperature, and supply voltage data to the cloud with HTTP GET and POST requests as well as via MQTT. If you're only interested in sending to Adafruit IO via MQTT then please take a look at the [AdafruitIO_MQTT_Demo](https://github.com/botletics/Botletics-SIM7000/blob/main/examples/AdafruitIO_MQTT_Demo/AdafruitIO_MQTT_Demo.ino) example sketch.
+In this tutorial we'll be going over the [IoT_Example sketch](https://github.com/botletics/Botletics-SIM7000/blob/main/examples/IoT_Example/IoT_Example.ino) which you can find on Github. This example allows you to send GPS, temperature, and supply voltage data to the cloud with HTTP GET and POST requests as well as via MQTT. If you're only interested in sending to Adafruit IO via MQTT then please take a look at the [AdafruitIO_MQTT_Demo](https://github.com/botletics/Botletics-SIM7000/blob/main/examples/AdafruitIO_MQTT_Demo/AdafruitIO_MQTT_Demo.ino) example sketch.
 
 ## Prerequisite
 If you haven't already, please see the previous tutorials to get your shield set up with the [LTE_Demo sketch](https://github.com/botletics/Botletics-SIM7000/blob/main/examples/LTE_Demo/LTE_Demo.ino) and make sure it's connecting to the network and successfully sending data to the cloud using the "2" command!
