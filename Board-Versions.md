@@ -1,7 +1,7 @@
-**NOTE:** Prior to Feb 2020, connection with the SIM7000 using the Hologram SIM on the Verizon LTE CAT-M network in the US worked, but since then Verizon has stopped allowing devices that are not officially Verizon-certified onto their network.
+**NOTE:** Prior to Feb 2020, connection with the SIM7000 using the Hologram SIM on the Verizon LTE CAT-M network in the US worked, but since then Verizon has stopped allowing devices that are not officially Verizon-certified onto their network. Also, as of Jan 2026, SIMCOM has stopped selling the SIM7000A, replacing it with the SIM7000G.
 
 ## Module Variants
-An important thing to know when buying the LTE CAT-M/NB-IoT shield is which one to choose! The first thing to note is that the shield doesn't operate on traditional LTE but uses LTE CAT-M which is based on the existing LTE networks but the networks must support LTE CAT-M1 in order for the shield to work with that mode. However, SIM7000C and SIM7000E versions can also "fall back" to 2G or 2.5G as appropriate. The shield comes in three version to cater to different parts of the world using the following SIM7000 module variations:
+An important thing to know is module version to choose! The first thing to note is that the shield doesn't operate on traditional LTE but uses LTE CAT-M which is based on the existing LTE networks, but the networks must support LTE CAT-M1 in order for the shield to work with that mode. However, SIM7000C and SIM7000E versions can also "fall back" to 2G or 2.5G as appropriate. The shield comes in three version to cater to different parts of the world using the following SIM7000 module variations:
 
 - [SIM7000A](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/SIM7000%20Documentation/Spec%20Overview%20Docs/SIM7000A_SPEC_2017-9-21.pdf)
 - [SIM7000C](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/SIM7000%20Documentation/Spec%20Overview%20Docs/SIM7000C_SPEC_EN-2017-9-21.pdf)
