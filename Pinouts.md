@@ -5,7 +5,7 @@ The LTE Shield simply connects to the Arduino's (host board) pins and allows it 
 
 The complete setup needed to get this shield to work properly should look something like the picture below, with a SIM card and antenna connected:
 
-[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000%20Shield%20v5%20Complete%20Setup.jpg]]
+[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000%20Arduino%20Assembly%20v6.jpg]]
 
 NOTE: A LiPo battery is required for proper operation, otherwise you will run into rebooting or instability issues. **It is also VERY important that your LiPo is wired up with the correct polarity!** The red wire should be on the left when you insert it into the JST connector, and the board is also marked with a "+" sign.
 
@@ -64,7 +64,7 @@ The logic pins are the same as the host Arduino board but some are reserved for 
 - **SIM7000 I2C** - On revision v6 and later there are solder pads on the back of the board that allow users to tap into the I2C port of the SIM7000 module itself. This should not be confused with the I2C SDA/SCL pins above, which are for an external microcontroller.
 - **SIM7000 UART3** - Revision v6 and later boards also break out the TX3/RX3 pins of the SIM7000 which can be used as general purpose GPIO or for running standalone DAM applications.
 
-[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000%20Shield%20v6%20Back%20Cover%20Photo.jpg]]
+<img src="https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000%20Shield%20v6%20Back%20Cover%20Photo.jpg" width="75%" />
 
 ### Software Serial Note
 Software serial is used in place of hardware serial for cases in which there is only a single hardware serial used for debugging (like the Arduino Uno) or when hardware serial is otherwise not available. Software serial emulates hardware serial by using two digital pins and interrupts. However, there are limitations to using software serial, including a lower maximum baud rate (57600 on Arduino Uno) which means that you will need to set the default 115200 baud rate of the SIM7000 module to a lower value in order to communicate reliably using software serial. Moreover, on some Arduino boards (like Arduino Mega and Leonardo) software serial is only available on certain pins for RX. Fortunately the LTE shield (version 4 and later) is designed to use RX on pin 10 for compatibility with these boards. You can find more information about the library [here](https://www.arduino.cc/en/Reference/SoftwareSerial).
@@ -75,35 +75,29 @@ If you are using hardware serial you will need to wire up TX and RX of the hardw
 ## Connectors
 - **Battery Connector** - This connector is meant for standard single-cell, 3.7V LiPo batteries with a 2mm JST connector, like the ones found at Sparkfun and Adafruit. The battery is needed to prevent the module from rebooting under high-current modes during which the module might constantly reboot due to voltage drops from the current spikes. However, if you really want to avoid the LiPo battery, you could try using a *strong* 5V source capable of 2A spikes and use a diode with a similar current rating to drop the voltage slightly to meet the SIM7000's operating voltage range. For example, [this diode](https://www.digikey.com/en/products/detail/smc-diode-solutions/SF28GTA/6023027) could be used in series with the 5V source to drop the voltage down before supplying it to the VBAT pin; since it has a forward voltage of 1.3V at 2A current, it should drop the 5V to around 3.3V to the SIM7000. Please see [this schematic](https://www.circuitlab.com/editor/#?id=zcy3fv) but note that you may want to use large resistor and capacitor values than those shown. Note that if a LiPo battery is used, it should be a *bare minimum* of 500mAH capacity (1AH or more is recommended) because the charging circuitry is set to charge the battery at 500mA and also because it needs to be able to handle larger current spikes.
 
-[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/JST%20Connector%20Closeup%20v6.jpg]]
+<img src="https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/JST%20Connector%20Closeup%20v6.jpg" width="75%" />
 
 - **Micro USB** - The micro USB connector is for communication and debugging for the SIM7000 module.
 - **SIM Card Holder** - This SIM card holder accepts micro SIM cards only! Most SIM cards come in a standard SIM size but also allow you to break out a smaller size. Break out the intermediate size (you should still have a "nano" size inside the "micro" one you're using). Insert the SIM card into the holder as shown below while the Arduino is off, trying not to touch the metal connections with your fingers!
 
-[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM%20Card%20Insertion%20v6.jpg]]
+<img src="https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM%20Card%20Insertion%20v6.jpg" width="75%" />
 
-- **LTE/GNSS Antenna** - On the right side of the board there are two standard uFL connectors for the LTE antenna and GPS antenna. Both of these antennas are actually combined in a single dual LTE/GPS antenna that is included in the shield kit. This is absolutely essential for proper operation so go ahead and snap the antenna on!
+- **LTE/GNSS Antenna** - On the right side of the board there are two standard uFL connectors for the LTE antenna and GPS antenna. Both of these antennas are combined in a single dual LTE/GPS antenna that is included in the shield kit. This is absolutely essential for proper operation so go ahead and snap that antenna on! The antenna also has adhesive on the back in case you want to stick it onto something. NOTE: For v5 boards, the antenna is different and the wires need to be crisscrossed.
 
-[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Antenna%20Front.jpg]]
-
-The antenna also has 3M adhesive on the back if in case you want to stick it onto something.
-
-[[https://github.com/botletics/NB-IoT-Shield/blob/master/Media/Antenna%20Back.jpg]]
-
-The botletics SIM7000 shield version v6 and later have a solder jumper labeled "ACTV" for enabling the use of an active GPS antenna. Please note that this will, however, that this will continuously drain power even when the module is off (as long as the antenna is connected) and therefore is not suitable for low-power applications.
+The Botletics SIM7000 shield version v6 and later have a solder jumper labeled "ACTV" for enabling the use of an active GPS antenna. Please note that this will, however, that this will continuously drain power even when the module is off (as long as the antenna is connected) and therefore is not suitable for low-power applications.
 
 ## LED's
 - **Done Charging LED** - This green LED lights up if the battery if fully-charged, or in the case where you don't have a battery connected, is normally on when you power the shield. This LED indicates that the voltage being supplied to the module is around 4.2V. If you don't have the battery plugged in you might see this LED start flashing, especially during data transmission. This is because it's meant to charge a LiPo battery and if it's not there, the voltage dipping because of current draw spikes from the cellular module can trick it into thinking that the battery is not fully-charged. This is by no means a matter of concern unless the module starts rebooting, in which case you'll want to attach a LiPo battery. In fact, it's actually quite cool because you can see when the module is drawing more current!
 
-[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/DONE%20LED%20Closeup%20v6.jpg]]
+<img src="https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/DONE%20LED%20Closeup%20v6.jpg" width="75%" />
 
 - **SIM7000 Power** - This green LED (labeled "PWR") indicates the power state of the SIM7000 module. Just because this LED is off doesn't mean that the module doesn't have power, because you can command the SIM7000 to shut down. If you want to disable this LED you can cut the jumper trace next to it on the board using a razor blade. On version v6 boards (like the one in the picture below) and later, you can manually press and hold the button for at least 72ms to turn on the module on (takes about 4.2s) and hold it for at least 1.2s and release to turn it back off (see pin D6 in the [Logic Pins section above](https://github.com/botletics/SIM7000-LTE-Shield/wiki/Pinouts#logic-pins)).
 
-[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/PWR%20LED%20Closeup%20v6.jpg]]
+<img src="https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/PWR%20LED%20Closeup%20v6.jpg" width="75%" />
 
 - **Network Status** - This blue LED indicates the cellular network connection status. Per the SIM7000 Hardware Design Document, 64ms ON/800ms OFF indicates no connection, 64ms ON/3000ms OFF indicates registered to network, 64ms ON/300ms OFF indicates transmission of data, and OFF indicates power-off or power-saving mode. If you really don't want this LED (maybe for power-saving reasons) you can disable it with "AT+CNETLIGHT=0" or re-enable it with "AT+CNETLIGHT=1".
 
-[[https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/NET%20LED%20Closeup%20v6.jpg]]
+<img src="https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/NET%20LED%20Closeup%20v6.jpg" width="75%" />
 
 ## Voice & Audio
 The SIM7000 shield does not have voice, but check out the [Botletics SIM7500 LTE CAT-1 shield](https://github.com/botletics/SIM7500-LTE-Shield) if you do want voice features!
