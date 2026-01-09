@@ -10,7 +10,7 @@ To use this shield, you'll need a host microcontroller board (like an Arduino UN
 
 Here's what the shield looks like when all set up with an Arduino UNO R3:
 
-<img src="https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000G%20Complete%20Setup.jpg" width="75%" />
+<img src="https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000%20Arduino%20Assembly%20v6.jpg" width="75%" />
 
 [Click here for the legacy version (v5) of the Botletics SIM7000 shield](https://github.com/botletics/SIM7000-LTE-Shield/blob/master/Media/SIM7000%20Shield%20Annotated%20Diagram%20Production%20v5.jpg)
 
